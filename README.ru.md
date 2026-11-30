@@ -4,7 +4,7 @@
 
 [Основное руководство](README.md) · [English](README.en.md) · [Исходники](https://github.com/LIghtJUNction/magicnet-android)
 
-Версия рецепта: 0.3.40; текущий gitlink: `d35ccffba60d8db84f7dc75f93904413b40d0369`; текущий выпуск Android: [v1.9.3 / 10621](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.3). [Установка и изменения](docs/releases/v1.9.3.md).
+Версия рецепта: 0.3.41; текущий gitlink: `dd003f9467659b31f72476c50c59326c1c71a79f`; текущий выпуск Android: [v1.9.3 / 10621](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.3). [Установка и изменения](docs/releases/v1.9.3.md).
 
 Модуль [Astra Pro](generated/magicnet-astra-pro) использует TUN при новой установке. Сетевое ядро [MagicBox](generated/magicbox) закреплено на коммите из `core.lock` модуля. Оба компонента можно собирать и проверять отдельно.
 

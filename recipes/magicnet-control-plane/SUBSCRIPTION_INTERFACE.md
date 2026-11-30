@@ -90,7 +90,7 @@ sources 的 index 永远属于该 generation 的候选列表，失败后可以�
 
 generation 与本次 UI 任务的绑定必须来自受控任务回执：同一 task/operation 标识、被接受的执行者身份与其公布的 generation 有可验证关联。不能仅轮询到最新 last.generation_id、比较数量或看到一次更新发生就把它认作自己的任务。缺少可信关联时继续匿名显示，不丢草稿、不宣布本次保存已确认；可提示重新读取最终配置核对。此要求可由现有受控后台结果通道实现，不授权新增任意机器写命令或把私密候选公开。
 
-批量提交不可丢掉失败来源后只保存成功子集。任一来源无可接受的新内容也无可信同源缓存，整批失败；旧已提交来源、有效配置及选择保留，outcome 为 rolled_back 或 recovery_pending。逐源下载成功与整批提交成功分开。已提交后的 selector replay 若失败，沿用旧完成函数的成功退出码 0 与独立 stderr 警告，同时 batch 保持 committed、error_code=none、warning_code=selector_replay_failed；UI 显示“订阅已提交，选择恢复待重试”。不能把已提交来源伪装为回滚，重试只恢复选择，不重复提交订阅。
+批量提交不可丢掉失败来源后只保存成功子集。任一来源返回 HTTP 404/410，或既无可接受的新内容也无可信同源缓存，整批在下载阶段失败；旧已提交来源、有效配置及选择保留，outcome 为 rolled_back 或 recovery_pending。逐源下载成功与整批提交成功分开。已提交后的 selector replay 若失败，沿用旧完成函数的成功退出码 0 与独立 stderr 警告，同时 batch 保持 committed、error_code=none、warning_code=selector_replay_failed；UI 显示“订阅已提交，选择恢复待重试”。不能把已提交来源伪装为回滚，重试只恢复选择，不重复提交订阅。
 
 ## C-SUB-006：读取失败和代次一致性
 
