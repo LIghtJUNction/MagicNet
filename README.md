@@ -3,7 +3,7 @@
   <h1>MagicNet</h1>
   <p>A transparent networking control plane for rooted Android.</p>
 
-  [![Android release](https://img.shields.io/badge/Android-v1.9.4%20%2F%2010622-111111?style=flat-square&logo=android)](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.4)
+  [![Android release](https://img.shields.io/badge/Android-v1.9.5%20%2F%2010623-111111?style=flat-square&logo=android)](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.5)
   [![Recipe](https://img.shields.io/badge/recipe-0.3.43-111111?style=flat-square)](recipes/magicnet/BUILD_PROMPT.md)
   [![License](https://img.shields.io/github/license/LIghtJUNction/MagicNet?style=flat-square)](LICENSE)
 
@@ -18,7 +18,7 @@ The Astra Pro Android module lives in [generated/magicnet-astra-pro](generated/m
 
 | Goal | Entry point |
 | --- | --- |
-| Install and use MagicNet | [Releases](https://github.com/LIghtJUNction/MagicNet/releases) and [v1.9.4 installation notes](docs/releases/v1.9.4.md) |
+| Install and use MagicNet | [Releases](https://github.com/LIghtJUNction/MagicNet/releases) and [v1.9.5 installation notes](docs/releases/v1.9.5.md) |
 | Build the maintained implementation | [Source repository](https://github.com/LIghtJUNction/magicnet-android) and [build guide](generated/magicnet-android/docs/build.md) |
 | Rebuild from requirements | [Product recipe](recipes/magicnet/BUILD_PROMPT.md) and [acceptance](recipes/magicnet/ACCEPTANCE.md) |
 | Publish a version | [Release guide](docs/releasing.md) |
@@ -27,7 +27,7 @@ The Astra Pro Android module lives in [generated/magicnet-astra-pro](generated/m
 
 | Layer | Current state |
 | --- | --- |
-| Published Android package | [`v1.9.4 / 10622`](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.4) |
+| Published Android package | [`v1.9.5 / 10623`](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.5) |
 | Recipe | `0.3.43` |
 | Fixed implementation commit | `84e675410cbbcd8dc4dc280af506af3e419de0f0` |
 | Fixed sing-box core | `3a155d21872b22e6b9b75326c98d11f7ff159a2e` / `1.15.0-alpha.13` |
