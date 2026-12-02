@@ -5,7 +5,7 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet-control-plane"
-version = "0.2.15"
+version = "0.2.16"
 kind = "software"
 description = "MagicNet 版本化 CLI、机器接口与认证 MCP"
 entry = "BUILD_PROMPT.md"
@@ -15,6 +15,8 @@ source = "../magicnet-network-runtime"
 ~~~
 
 交付单一 CLI、schema-1 机器接口、认证 MCP 与文件状态面；进程、订阅和网络事务委托 runtime。[BUILD_PROMPT.md](BUILD_PROMPT.md) 索引人类、机器、订阅、诊断、MCP、状态与资源合同，[ACCEPTANCE.md](ACCEPTANCE.md) 定义验收。
+
+0.2.16 新增策略组保留设置与私密机器接口回读。
 
 0.2.15 明确节点身份与空成员语义：真实代理类型的标签不因包含“选择”“策略”或 Selector、URLTest、Fallback 等文字而被隐藏；内部保留标签与生成链路节点仍排除。存在但无成员的 proxy 选择器保持空，新鲜配置与缓存回退使用一致的标签规则。共享 JSON 编码器须兼容 Android awk；转换结果逐项检查普通代理节点，保留既有公告和保留标签过滤，失败沿用完整原生回退。
 

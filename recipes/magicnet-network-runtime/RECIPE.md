@@ -5,7 +5,7 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet-network-runtime"
-version = "0.1.22"
+version = "0.1.23"
 kind = "software"
 description = "MagicNet Android 网络策略与可恢复运行时"
 entry = "BUILD_PROMPT.md"
@@ -16,6 +16,8 @@ source = "../magicnet-packet-engine"
 [dependencies.policy]
 source = "../magicnet-routing-policy"
 ~~~
+
+0.1.23 新增 SUB-017，按用户选择导入单来源订阅策略组。
 
 0.1.22 按 SUB-004 处理订阅 HTTP 404/410：在下载阶段终止，保留当前配置与服务状态，临时网络故障仍可使用已验证同源缓存。
 

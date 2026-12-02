@@ -5,13 +5,15 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet-web-console"
-version = "0.2.16"
+version = "0.2.17"
 kind = "software"
 description = "MagicNet 移动网络控制界面"
 entry = "BUILD_PROMPT.md"
 ~~~
 
 交付保留 14 页、三语、浅深主题与现有设备操作的移动界面。当前流程见 [BUILD_PROMPT.md](BUILD_PROMPT.md)，视觉规范见 [DESIGN.md](DESIGN.md)，订阅合同见 [SUBSCRIPTION_FLOW.md](SUBSCRIPTION_FLOW.md)，全部验收见 [ACCEPTANCE.md](ACCEPTANCE.md)。
+
+0.2.17 新增订阅策略组设置，节点页优先显示主代理与订阅组。
 
 0.2.16 修复停止完成判定与状态响应乱序；UI-STOP-460 要求命令成功和新鲜停止证据同时成立，未知继续对账，运行或命令失败不能误报成功。
 

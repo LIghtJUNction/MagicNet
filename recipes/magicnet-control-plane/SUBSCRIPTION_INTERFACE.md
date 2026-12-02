@@ -131,3 +131,7 @@ set/clear 不触发下载、重启、清空订阅来源或删除有效配置。�
 这些人类 CLI 命令不新增 schema=1 能力或机器写例外。带 `--json` 时由机器 dispatcher 完整接管并返回结构化 unsupported，零授权写入、零下载。公共 sub.status、canonical、MCP 自动资源与支持包不返回信任清单，也不新增第二套订阅状态。
 
 以上是重建与维护验收，不是本轮对全部接口的运行结果。实际提取与执行证据统一记于根 VERIFICATION.md。
+
+## C-SUB-010 保留策略组
+
+`cli sub groups set on|off` 在订阅锁下原子保存下次拉取的意图，命令本身不拉取、不重启。设备本地 `sub.inspect` 增加可选布尔字段 `configuration.preserve_groups`，旧版缺少字段表示不提供此设置。公共状态不输出组名。

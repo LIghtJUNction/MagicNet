@@ -168,3 +168,9 @@ Recipe validation passed: `recipkg check`, pack, archive check and complete Chin
 
 
 Source `ad77c2bb8825840a65632c4b07fe55c33b487db5` independently corrects test-only Kamfw instance enumeration. An 8-second Ubuntu 26.04 process sampler captured 22 distinct multiple-PID sets: live shell descendants shared the loop argv with their parent. These snapshots establish a reproduced false instance count mechanism, not the identities of the historic hosted PIDs. mksh 59c-43 matches the failed job log; container BusyBox is 1:1.37.0-7ubuntu1 (historic hosted version was not logged), kernel is the cloud host 6.18.57 rather than the hosted 7.0.0-1020-azure. Bounded unchanged test repetition passed 10/10; corrected suite passed 4/4 across all four shells and both backends. A deterministic inventory regression fails against the old enumerator and passes fixed; two independent live service trees remain two instances, and an orphan remains visible after its parent exits. No lifecycle or signaling code changed. Latest hosted CI remains pending.
+
+## 2026-12-02 — #463 订阅策略组导入
+
+Android 源码 `8710b9d537bd55979de7eabb0cbcc39c32790e4c` 增加默认关闭的策略组保留设置。宿主合成 Clash 配置覆盖组名、节点顺序、组间引用、HTTP 测速地址、订阅路由不导入、坏成员失败及关闭后的移除。候选由同一固定版本的 Linux sing-box 核心执行配置校验，并通过代理链重建。更新配置的宿主检查使用合成数据，未连接服务商。
+
+Rust CLI 测试最终通过 926 个单元测试及 96 个集成测试，1 个现有测试跳过。高并发首轮出现已有生命周期和管道夹具的间歇失败，降为四线程后整套通过。Clippy、WebUI 407 个单元测试、类型检查、生产构建与六种视口上的 66 个相关浏览器用例通过。WebUI 设备命令使用模拟桥接。未进行 Android 真机验收或发行新安装包。

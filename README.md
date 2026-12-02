@@ -4,7 +4,7 @@
   <p>A transparent networking control plane for rooted Android.</p>
 
   [![Android release](https://img.shields.io/badge/Android-v1.9.4%20%2F%2010622-111111?style=flat-square&logo=android)](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.4)
-  [![Recipe](https://img.shields.io/badge/recipe-0.3.41-111111?style=flat-square)](recipes/magicnet/BUILD_PROMPT.md)
+  [![Recipe](https://img.shields.io/badge/recipe-0.3.42-111111?style=flat-square)](recipes/magicnet/BUILD_PROMPT.md)
   [![License](https://img.shields.io/github/license/LIghtJUNction/MagicNet?style=flat-square)](LICENSE)
 
   [English](README.en.md) · [Русский](README.ru.md) · [Download](https://github.com/LIghtJUNction/MagicNet/releases) · [Evidence](recipes/magicnet/VERIFICATION.md)
@@ -28,8 +28,8 @@ The Astra Pro Android module lives in [generated/magicnet-astra-pro](generated/m
 | Layer | Current state |
 | --- | --- |
 | Published Android package | [`v1.9.4 / 10622`](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.4) |
-| Recipe | `0.3.41` |
-| Fixed implementation commit | `dd003f9467659b31f72476c50c59326c1c71a79f` |
+| Recipe | `0.3.42` |
+| Fixed implementation commit | `8710b9d537bd55979de7eabb0cbcc39c32790e4c` |
 | Fixed sing-box core | `3a155d21872b22e6b9b75326c98d11f7ff159a2e` / `1.15.0-alpha.13` |
 
 The recipe defines required behavior; the pinned source provides the maintained implementation; Releases provide installable artifacts. [Verification](recipes/magicnet/VERIFICATION.md) records source tests, package checks, Android emulator results and physical-device observations separately.

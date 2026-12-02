@@ -1,13 +1,13 @@
-# 重建 MagicNet（配方 0.3.41）
+# 重建 MagicNet（配方 0.3.42）
 
-为 Android root 用户实现完整网络工作台：安装、订阅、应用/Wi-Fi/热点分流、节点、DNS、诊断与自动化控制。保留 [BEHAVIOR.md](BEHAVIOR.md) 的用户流程和 [ACCEPTANCE.md](ACCEPTANCE.md) 的 M01–M88；交付可运行产品。
+为 Android root 用户实现完整网络工作台：安装、订阅、应用/Wi-Fi/热点分流、节点、DNS、诊断与自动化控制。保留 [BEHAVIOR.md](BEHAVIOR.md) 的用户流程和 [ACCEPTANCE.md](ACCEPTANCE.md) 的 M01–M89；交付可运行产品。
 
 ## 平台、材料与布局
 
 - 生产目标为 Android root/arm64，支持 Magisk、KernelSU、APatch；WebUI 使用模块管理器的 WebView/浏览器桥。Linux 与 x86_64 模拟器用于开发验证。最低 Android/WebView 版本未知；Java 桥的 API 26 目标不构成全产品兼容承诺。
 - 语言、框架由实现者按特权边界、协议兼容和维护成本选择。WebUI 保留 zh-CN/en/ru；安装向导和菜单保留已有中、英、俄、日、韩及回退。机器 token、参数、配置和日志不翻译。
 - 项目名保持 MagicNet。`recipes/` 为主要输入；实现放在独立小写连字符源码仓库，并以同名固定子模块接入 `generated/`。跟踪 `.gitmodules` 和 gitlink，不向容器提交普通源码。
-- 当前维护实现为 `LIghtJUNction/magicnet-android@dd003f9467659b31f72476c50c59326c1c71a79f`；全部固定依赖见 [DEPENDENCIES.md](DEPENDENCIES.md)，来源归属见 [PROVENANCE.md](PROVENANCE.md)。源码和观察 checkout 不属于 Recipkg 依赖或归档负载。
+- 当前维护实现为 `LIghtJUNction/magicnet-android@8710b9d537bd55979de7eabb0cbcc39c32790e4c`；全部固定依赖见 [DEPENDENCIES.md](DEPENDENCIES.md)，来源归属见 [PROVENANCE.md](PROVENANCE.md)。源码和观察 checkout 不属于 Recipkg 依赖或归档负载。
 - 完整阅读本文件、BEHAVIOR、ACCEPTANCE、FEEDBACK、SOURCE_AUDIT、PERFORMANCE、REWRITE_CONTRACT、PROVENANCE、DEPENDENCIES、LICENSE，以及四个直接依赖和所有递归依赖的全部 Markdown。归档按 alias 展开，完整闭包为八包。
 
 ## Astra Pro 本地候选
@@ -54,6 +54,8 @@ CON-A09 先验证模拟器身份与 adb 控制链路，保存原 Wi-Fi 启用状
 ## 订阅下载失败（M88）
 
 按 runtime SUB-004，来源返回 HTTP 404/410 时，本次更新在下载阶段失败，报告 HTTP 状态并提示检查链接。即使存在可信同源缓存，也不启动转换、配置提交或核心重启；保留既有配置、缓存与服务状态。临时故障沿用同源缓存规则。
+
+- **M89 订阅策略组**：按 runtime SUB-017、控制面 C-SUB-010 与 WebUI 订阅流程，从单个 Clash/Mihomo 来源导入用户明确选择保留的策略组，复用订阅事务。
 
 ## 故障恢复一致性（M70）
 
