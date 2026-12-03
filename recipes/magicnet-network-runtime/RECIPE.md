@@ -5,7 +5,7 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet-network-runtime"
-version = "0.1.23"
+version = "0.1.24"
 kind = "software"
 description = "MagicNet Android 网络策略与可恢复运行时"
 entry = "BUILD_PROMPT.md"
@@ -16,6 +16,8 @@ source = "../magicnet-packet-engine"
 [dependencies.policy]
 source = "../magicnet-routing-policy"
 ~~~
+
+0.1.24 按 CON-007、CON-A12 让有界故障转移跨轮续查同组候选。
 
 0.1.23 新增 SUB-017，按用户选择导入单来源订阅策略组。
 
