@@ -5,7 +5,7 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet-network-runtime"
-version = "0.1.24"
+version = "0.1.25"
 kind = "software"
 description = "MagicNet Android 网络策略与可恢复运行时"
 entry = "BUILD_PROMPT.md"
@@ -16,6 +16,8 @@ source = "../magicnet-packet-engine"
 [dependencies.policy]
 source = "../magicnet-routing-policy"
 ~~~
+
+0.1.25 增加 CON-009 和 CON-A15，允许用户为订阅节点域名配置独立 TCP 引导解析。SUB-004 将 HTTP 522 纳入现有订阅下载重试预算。
 
 0.1.24 按 CON-007、CON-A12 让有界故障转移跨轮续查同组候选。
 
