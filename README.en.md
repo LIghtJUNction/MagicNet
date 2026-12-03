@@ -8,8 +8,6 @@ Recipe version: 0.3.45; current gitlink: `465457bbb72e98abd9f0133beb189efb1d6161
 
 The primary repository stores Markdown product contracts; `generated/magicnet-android/` pins the maintained implementation. Start with [requirements](recipes/magicnet/BUILD_PROMPT.md), [acceptance](recipes/magicnet/ACCEPTANCE.md) and [verification](recipes/magicnet/VERIFICATION.md). Independent reconstruction uses an empty implementation directory and the full recipe closure. Source, secrets and device state stay outside recipe archives.
 
-The Astra Pro Android module lives in [generated/magicnet-astra-pro](generated/magicnet-astra-pro). New installations use TUN. Its transport core lives in [generated/magicbox](generated/magicbox), pinned to the revision in the module’s `core.lock`. The two source trees can be inspected and tested independently.
-
 Clone with `git clone --recurse-submodules https://github.com/LIghtJUNction/MagicNet.git`. For an existing checkout, run `git submodule update --init --recursive generated/magicnet-android`. Follow the [source build guide](generated/magicnet-android/docs/build.md), then run `kam build -j 2` inside the source submodule. The [main guide](README.md#rebuild-from-the-recipe) provides recipe validation and prompt generation commands.
 
 [Build and release MagicNet](https://github.com/LIghtJUNction/MagicNet/actions/workflows/release.yml) supports `build`, `verify` and `publish`, `patch/minor/major` bumps, exact versions and an optional `source_ref`. Build and Android acceptance use the same immutable source and version. Publication verifies uploaded assets before updating the stable index; prereleases preserve it. See [release instructions and recovery](docs/releasing.md).

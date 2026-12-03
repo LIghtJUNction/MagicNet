@@ -18,7 +18,7 @@ PHK110 / Android 16 / v1.9.3 的原更新日志记录 HTTP 404 后从缓存导�
 
 ## 配方 0.3.40 的验收范围
 
-公开的 Android 包为 [v1.9.3 / 10621](../../docs/releases/v1.9.3.md)，发布源码为 `a27f2889d236d2ffa36e1970a4d9f9e1a4baab1b`。当前维护源码与树见 [DEPENDENCIES.md](DEPENDENCIES.md)。以下规则和依赖结果属于单独测试的源码候选。Astra Pro 的 Android 15 前台 TUN 验收属于其模块提交 `45c2c520f53896e616c02bfc2ea12733e4b46a7e`，使用该模块的 core.lock 固定 MagicBox。
+公开的 Android 包为 [v1.9.3 / 10621](../../docs/releases/v1.9.3.md)，发布源码为 `a27f2889d236d2ffa36e1970a4d9f9e1a4baab1b`。当前维护源码与树见 [DEPENDENCIES.md](DEPENDENCIES.md)。以下规则和依赖结果属于单独测试的源码候选。
 
 主仓本地提交 `9ee3d620` 将 11 月 20 日的依赖回归绑定到源码 `97543ae821ce41c6024b300e65148542f2f35627`。该记录报告校验 116 个 SRS，生产钩子安装模板引用的 54 个规则，20 项规则安装和 3 项下载重试测试通过。Rust CLI 931 项通过、1 项忽略。npm 干净安装、Bun 冻结锁安装、399 项 WebUI 测试、类型检查与生产构建通过。最终整合提交仍需独立的 Android 安装和发布验收。
 
@@ -190,3 +190,7 @@ Android 源码 `e30968abb4a9a6cce9c3746d0a82f8879fd13058`。CLI 测试及 Clippy
 Android 源码 `465457bbb72e98abd9f0133beb189efb1d6161b5`。主机 DNS 配置、真实 sing-box 检查、文件权限与订阅下载测试通过。PHK110 隔离核心验证同源八个节点均通过双 HTTPS 204。真机配置应用后撤销临时出站覆盖，并激活原订阅节点，25 个出站使用按后缀匹配的解析器，mixed 代理双探测通过。首次禁止缓存的真实订阅更新在源站返回 HTTP 522 时退出，保留既有配置。
 
 真机正常停止并重启核心后复核了新的核心身份、25 个节点的专用解析、已选订阅节点及普通应用 HTTPS。Google 与 Cloudflare 为 204，百度为 200。撤掉的出站覆盖没有复现。无缓存实测遇到提供方 522 后保留既有节点，重验普通应用仍通过，未取得可导入的新一代远程内容。正式发布运行 [47076192821](https://github.com/LIghtJUNction/MagicNet/actions/runs/47076192821) 在启动前被 GitHub 账单锁阻止。
+
+## 主仓源码入口整理
+
+移除两个独立候选的子模块登记及配方入口。主仓 `generated/` 只跟踪 `magicnet-android` 的固定提交。Recipkg check、归档检查和完整 build prompt 核对通过，闭包仍为八包与 62 个 Markdown 文件。

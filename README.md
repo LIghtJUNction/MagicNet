@@ -12,8 +12,6 @@
 
 MagicNet manages subscriptions, app/domain/Wi-Fi/hotspot routing, DNS, selectors and Tailscale through a multilingual web console and CLI. It supports explicit `tun|ebpf` modes, defaults to TUN, and packages a sing-box-compatible runtime for Android root/arm64 with Magisk, KernelSU or APatch.
 
-The Astra Pro Android module lives in [generated/magicnet-astra-pro](generated/magicnet-astra-pro). New installations use TUN. Its transport core lives in [generated/magicbox](generated/magicbox), pinned to the revision in the module’s `core.lock`. The two source trees can be inspected and tested independently.
-
 ## Start here
 
 | Goal | Entry point |

@@ -6,8 +6,6 @@
 
 Версия рецепта: 0.3.45; текущий gitlink: `465457bbb72e98abd9f0133beb189efb1d6161b5`; текущий выпуск Android: [v1.9.6 / 10624](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.6). [Установка и изменения](docs/releases/v1.9.6.md).
 
-Модуль [Astra Pro](generated/magicnet-astra-pro) использует TUN при новой установке. Сетевое ядро [MagicBox](generated/magicbox) закреплено на коммите из `core.lock` модуля. Оба компонента можно собирать и проверять отдельно.
-
 Основной репозиторий хранит Markdown-контракты продукта; `generated/magicnet-android/` закрепляет реализацию отдельным Git-подмодулем. Начните с [требований](recipes/magicnet/BUILD_PROMPT.md), [приёмки](recipes/magicnet/ACCEPTANCE.md) и [проверок](recipes/magicnet/VERIFICATION.md). Независимое восстановление начинается в пустом каталоге и использует полный набор рецептов. Исходники, секреты и данные устройства не входят в архив рецептов.
 
 Клонирование: `git clone --recurse-submodules https://github.com/LIghtJUNction/MagicNet.git`. В существующей копии выполните `git submodule update --init --recursive generated/magicnet-android`. Подготовьте инструменты по [руководству сборки](generated/magicnet-android/docs/build.md), затем выполните `kam build -j 2` в подмодуле. Команды проверки рецепта и создания инструкции приведены в [основном руководстве](README.md#rebuild-from-the-recipe).
