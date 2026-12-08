@@ -5,7 +5,7 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet-network-runtime"
-version = "0.1.25"
+version = "0.1.26"
 kind = "software"
 description = "MagicNet Android 网络策略与可恢复运行时"
 entry = "BUILD_PROMPT.md"
@@ -16,6 +16,8 @@ source = "../magicnet-packet-engine"
 [dependencies.policy]
 source = "../magicnet-routing-policy"
 ~~~
+
+0.1.26 增加 SUB-018 与 LIFE-015：受管自动组默认 10 分钟、配置扫描默认 60 秒，保留旧缓存离线启动及现有恢复周期。
 
 0.1.25 增加 CON-009 和 CON-A15，允许用户为订阅节点域名配置独立 TCP 引导解析。SUB-004 将 HTTP 522 纳入现有订阅下载重试预算。
 

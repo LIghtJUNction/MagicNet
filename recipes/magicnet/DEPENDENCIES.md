@@ -4,9 +4,9 @@
 
 | 包 | 版本 | 职责 |
 | --- | --- | --- |
-| magicnet | 0.3.45 | 产品集成、M01–M91 与完整验收 |
+| magicnet | 0.3.46 | 产品集成、M01–M92 与完整验收 |
 | magicnet-control-plane | 0.2.16 | CLI/JSON/MCP、文件状态、本地面板就绪与诊断 |
-| magicnet-network-runtime | 0.1.25 | 订阅事务、生命周期、退出后清理与低频联网检查 |
+| magicnet-network-runtime | 0.1.26 | 订阅事务、生命周期、退出后清理与低频联网检查 |
 | magicnet-web-console | 0.2.18 | 首页首屏快捷入口、模态快捷键、日常导航与设备操作 |
 | magicnet-packet-engine | 0.2.4 | 协议、Encryption、连接清理与原生 TUN |
 | magicnet-routing-policy | 0.2.7 | 路由次序、指定拒绝目标、教育分类与 DNS 出口 |
@@ -29,7 +29,7 @@ WebUI 的静态路径、简化导航和公共视觉组件沿用 schema=1 机器�
 
 ## 维护实现的固定来源
 
-`generated/magicnet-android/` 固定独立源码仓库 [LIghtJUNction/magicnet-android](https://github.com/LIghtJUNction/magicnet-android) 的实现提交 `465457bbb72e98abd9f0133beb189efb1d6161b5`，tree `26eb1b2b39981ec424ebc9656b506a8a3a6d4c6d`。gitlink、可复用工作流和三语 README 使用同一固定值；既有严格联网检查与选择补偿的验证见[连接恢复验收](../../docs/connectivity-recovery-2026-11-18.md)。历史 2026-11-15 的七次增量提交修复 watcher 生命周期、分流编辑、TUN 冲突观察、配置事务及卸载中断恢复，完整复现、七个提交和验证范围见[11-15 检查报告](../../docs/comprehensive-audit-2026-11-15.md)与 [VERIFICATION.md](VERIFICATION.md)。
+`generated/magicnet-android/` 固定独立源码仓库 [LIghtJUNction/magicnet-android](https://github.com/LIghtJUNction/magicnet-android) 的实现提交 `b2510c8a4fa6a8dd8ef3b4140ced0be197029370`，tree `aa594a5eaa1d8021bcac2e761f443d0e2cf56c91`。gitlink、可复用工作流和三语 README 使用同一固定值；既有严格联网检查与选择补偿的验证见[连接恢复验收](../../docs/connectivity-recovery-2026-11-18.md)。历史 2026-11-15 的七次增量提交修复 watcher 生命周期、分流编辑、TUN 冲突观察、配置事务及卸载中断恢复，完整复现、七个提交和验证范围见[11-15 检查报告](../../docs/comprehensive-audit-2026-11-15.md)与 [VERIFICATION.md](VERIFICATION.md)。
 
 11-15 检查从源码 `73722038ab527c8d9926bc2ab532ba212bfab31e` 继续，保留此前已合入的可信本地订阅、克制 WebUI、规则次序、mDNS 和固定发行资产。此前 `af72e043` 及其对应 PR/构建/Android 结果继续按原始身份保存在 [VERIFICATION.md](VERIFICATION.md)，不用于替代本轮验证。
 
@@ -84,3 +84,5 @@ Android 路由恢复验收使用现有 netd 与 ip 的只读观测。全局及�
 证书禁用默认关闭且开机无操作，接口与依赖继续遵守 runtime/CERTIFICATE_POLICY.md 合同；实现复用已有 Android app_process/Java bridge 构建链，无新增网络依赖或 CA 注入。
 
 M89 需要能解析标准 YAML 映射、序列与合并键的宿主库。当前 Rust 实现通过 Cargo.lock 固定 serde_yaml_ng 0.10.0 及传递依赖，发布时由现有 CLI 工具链编译。
+
+0.3.46 的省电调度复用已有 Shell、jq、固定核心和监督器；schema=1、机器命令、公共状态字段与运行依赖保持。完整旧缓存仍可离线启动，新订阅生成使用 10 分钟受管测速默认值。

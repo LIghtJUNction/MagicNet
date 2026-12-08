@@ -194,3 +194,35 @@ Android 源码 `465457bbb72e98abd9f0133beb189efb1d6161b5`。主机 DNS 配置、
 ## 主仓源码入口整理
 
 移除两个独立候选的子模块登记及配方入口。主仓 `generated/` 只跟踪 `magicnet-android` 的固定提交。Recipkg check、归档检查和完整 build prompt 核对通过，闭包仍为八包与 62 个 Markdown 文件。
+
+## 2026-12-09 省电配置试用
+
+实现固定到 `b2510c8a4fa6a8dd8ef3b4140ced0be197029370`，沿用 sing-box
+`3a155d21872b22e6b9b75326c98d11f7ff159a2e`。主/链式受管自动组由 3 分钟
+改为 10 分钟，配置扫描由 15 秒改为 60 秒。说明见
+[省电配置](../../generated/magicnet-android/docs/power-saving.md)。
+
+开发机从固定源码和已有缓存构建同版 Linux 核心；service-selectors、singbox-chain、
+anthropic-routing 三组回归通过，包含真实核心校验和本地实际转发。新增覆盖旧 3 分钟
+缓存离线就绪、非法周期拒绝、受管组迁移、自定义组与选择保留。五个生产 Shell 文件
+的针对性 ShellCheck 和 diff 检查通过。
+
+真实 fswatch 集成中，Bash/sh 与 util-linux/BusyBox 的四种组合，以及 BusyBox shell
+配合 BusyBox backend 均通过。该主机的 standalone BusyBox shell 会将裸 `flock`
+解析为内部 applet，强制 util-linux backend 的组合因此拒绝 `-E`；该组合未通过。
+主机缺少 mksh，要求 mksh 的完整 lifecycle 脚本未执行。设备使用实际自带 Shell 和
+已安装框架完成启动及 60 秒 worker 间隔回读，宿主环境限制与设备结果分别记录。
+
+一台 Android root/arm64 手机在已安装的 v1.9.6 / 10624 上应用了五个文本脚本补丁。
+应用前以设备核心校验私密候选，再调用现有 `cli config apply` 与监督器入口。
+实际主自动组为 10m/10m、25 个成员，四个 AI 自动组继续 10m/10m；
+懒启动保持启用，运行中的配置监视器为 60 秒。核心已重新加载，
+overall/dataplane readiness 均为 true；严格联网检查主目标 HTTP 204，
+secondary 和 mixed 路径均 online。订阅、已保存选择及覆写内容保持。
+
+主仓完成 check → pack → 归档 check → build，8 个包、62 份 Markdown 的闭包与完整提示词通过校验；固定源码、三语 README 和复用工作流一致。
+
+本轮公开 Release 和 update.json 仍为 v1.9.6，设备使用上述文本配置补丁；
+源码默认值、配方与固定工作流同步供后续正式构建使用。手机检查时接电，
+本轮没有断电长时间续航对照。240→60 次/小时扫描与 20→6 轮/小时测速
+是持续运行时的调度频率计算；电池改善百分比需独立续航对照。

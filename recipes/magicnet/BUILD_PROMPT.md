@@ -1,13 +1,13 @@
-# 重建 MagicNet（配方 0.3.45）
+# 重建 MagicNet（配方 0.3.46）
 
-为 Android root 用户实现完整网络工作台：安装、订阅、应用/Wi-Fi/热点分流、节点、DNS、诊断与自动化控制。保留 [BEHAVIOR.md](BEHAVIOR.md) 的用户流程和 [ACCEPTANCE.md](ACCEPTANCE.md) 的 M01–M91；交付可运行产品。
+为 Android root 用户实现完整网络工作台：安装、订阅、应用/Wi-Fi/热点分流、节点、DNS、诊断与自动化控制。保留 [BEHAVIOR.md](BEHAVIOR.md) 的用户流程和 [ACCEPTANCE.md](ACCEPTANCE.md) 的 M01–M92；交付可运行产品。
 
 ## 平台、材料与布局
 
 - 生产目标为 Android root/arm64，支持 Magisk、KernelSU、APatch；WebUI 使用模块管理器的 WebView/浏览器桥。Linux 与 x86_64 模拟器用于开发验证。最低 Android/WebView 版本未知；Java 桥的 API 26 目标不构成全产品兼容承诺。
 - 语言、框架由实现者按特权边界、协议兼容和维护成本选择。WebUI 保留 zh-CN/en/ru；安装向导和菜单保留已有中、英、俄、日、韩及回退。机器 token、参数、配置和日志不翻译。
 - 项目名保持 MagicNet。`recipes/` 为主要输入；实现放在独立小写连字符源码仓库，并以同名固定子模块接入 `generated/`。跟踪 `.gitmodules` 和 gitlink，不向容器提交普通源码。
-- 当前维护实现为 `LIghtJUNction/magicnet-android@465457bbb72e98abd9f0133beb189efb1d6161b5`；全部固定依赖见 [DEPENDENCIES.md](DEPENDENCIES.md)，来源归属见 [PROVENANCE.md](PROVENANCE.md)。源码和观察 checkout 不属于 Recipkg 依赖或归档负载。
+- 当前维护实现为 `LIghtJUNction/magicnet-android@b2510c8a4fa6a8dd8ef3b4140ced0be197029370`；全部固定依赖见 [DEPENDENCIES.md](DEPENDENCIES.md)，来源归属见 [PROVENANCE.md](PROVENANCE.md)。源码和观察 checkout 不属于 Recipkg 依赖或归档负载。
 - 完整阅读本文件、BEHAVIOR、ACCEPTANCE、FEEDBACK、SOURCE_AUDIT、PERFORMANCE、REWRITE_CONTRACT、PROVENANCE、DEPENDENCIES、LICENSE，以及四个直接依赖和所有递归依赖的全部 Markdown。归档按 alias 展开，完整闭包为八包。
 
 ## 依赖与合同入口
@@ -163,3 +163,12 @@ M77 提供人类 cli connectivity check 显式重测，解决长退避中仅显�
 ## 停服完成与状态刷新（#460）
 
 后台 `service stop` 的成功必须同时具备本次命令退出码 0 和随后新鲜、未被取代的机器 `service.status` 停止观测。仍运行时报告完成条件失败；不能仅凭该快照断言进程未退出还是被外部重启。读取失败、unknown 或过期响应保持等待对账，不复用旧的停止快照；命令非零即使核心已停止也保留失败，因为网络清理可能失败。相同前台 ownership 内也按请求顺序淘汰旧状态响应，不能让旧运行状态覆盖新停止状态。不新增机器接口或状态文件，不改变生命周期锁、进程所有权与网络清理策略。此合同不声称已复现反馈者设备环境，刷新页面后的后台任务恢复另行验收。
+
+## 默认省电调度（M92）
+
+runtime 0.1.26 将受管 `proxy-auto` 和 `chain-auto` 的测速间隔设为 10 分钟，
+空闲超时保持 10 分钟，保留懒启动和已有连接策略。四个 AI 自动组保持 10 分钟；
+自定义与导入组的参数、节点选择和覆写按原合同保留。旧 3 分钟完整配置继续可离线
+启动，重新生成订阅时采用新默认。配置目录扫描默认 60 秒，现有显式间隔覆盖和
+WebUI/CLI 立即应用保留；正常联网检查与 TUN 路由恢复周期保持。调度次数和续航
+实测分开记录，不从次数比例推算电池改善。

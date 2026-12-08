@@ -5,7 +5,7 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet"
-version = "0.3.45"
+version = "0.3.46"
 kind = "software"
 description = "MagicNet Android root 透明网络工作台"
 entry = "BUILD_PROMPT.md"
@@ -23,7 +23,9 @@ source = "../magicnet-module-delivery"
 source = "../software-quality"
 ~~~
 
-[BUILD_PROMPT.md](BUILD_PROMPT.md) 定义产品， [ACCEPTANCE.md](ACCEPTANCE.md) 定义 M01–M88。四个直接依赖组成八包 Markdown 闭包，源码和二进制不进入配方。
+[BUILD_PROMPT.md](BUILD_PROMPT.md) 定义产品， [ACCEPTANCE.md](ACCEPTANCE.md) 定义 M01–M92。四个直接依赖组成八包 Markdown 闭包，源码和二进制不进入配方。
+
+0.3.46 按 M92 和 runtime 0.1.26 减少后台测速与配置扫描，并保留旧缓存离线就绪。
 
 0.3.45 按 M91 与 runtime 0.1.25 支持订阅节点专用引导 DNS。
 
