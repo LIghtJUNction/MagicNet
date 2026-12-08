@@ -92,7 +92,8 @@
         "decision": "keep",
         "observation": "The official icon, name and short Chinese line have separate hierarchy; identity remains readable through the final frame."
       }
-    ]
+    ],
+    "readme_animation": "Observed the public GitHub README at full content width in a live browser; distinct splitter and brand frames displayed, confirming animation. Full-film continuous playback and heard audio are not claimed."
   },
   "evidence": {
     "cg": "Original illustrative network metaphor, not hardware or device measurements.",

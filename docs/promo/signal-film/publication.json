@@ -24,5 +24,22 @@
       "digest": "sha256:a1b9738b0da48049ab2621dbcecd8373c45f7637563adf498988c9e40017755d",
       "state": "uploaded"
     }
-  ]
+  ],
+  "verification": {
+    "readme_commit": "b461ff230c05385f2ae47fdbf71d9f1a72329eca",
+    "readmes": [
+      "README.md",
+      "README.en.md",
+      "README.ru.md"
+    ],
+    "full_width_image": true,
+    "mp4_href_checked": true,
+    "gif_public_status": 200,
+    "gif_frames": 96,
+    "gif_duration_seconds": 6.0,
+    "gif_infinite_loop": true,
+    "all_public_downloads_match_delivery_sha256": true,
+    "live_readme_animation_observed": true,
+    "browser_url": "https://github.com/LIghtJUNction/MagicNet#film"
+  }
 }
