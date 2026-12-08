@@ -12,6 +12,12 @@
 
 MagicNet manages subscriptions, app/domain/Wi-Fi/hotspot routing, DNS, selectors and Tailscale through a multilingual web console and CLI. It supports explicit `tun|ebpf` modes, defaults to TUN, and packages a sing-box-compatible runtime for Android root/arm64 with Magisk, KernelSU or APatch.
 
+## Film
+
+https://github.com/user-attachments/assets/c9963e26-f4e2-417b-8235-880475707314
+
+[Download MP4](https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-08/magicnet-promo.mp4) · [Animation source](docs/promo/)
+
 ## Start here
 
 | Goal | Entry point |

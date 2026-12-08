@@ -1,0 +1,18 @@
+{
+  "name": "magicnet-promo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reproducible MagicNet promotional film, built with motion-skills.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "render": "node tools/render.mjs",
+    "audio": "node tools/soundtrack.mjs dist/soundtrack.wav"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  }
+}

@@ -2,6 +2,10 @@
 
 Управление сетью на Android с root/arm64: подписки, маршрутизация приложений и доменов, DNS, TUN/eBPF и многоязычный веб-интерфейс.
 
+https://github.com/user-attachments/assets/c9963e26-f4e2-417b-8235-880475707314
+
+[Скачать MP4](https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-08/magicnet-promo.mp4) · [Исходники ролика](docs/promo/)
+
 [Основное руководство](README.md) · [English](README.en.md) · [Исходники](https://github.com/LIghtJUNction/magicnet-android)
 
 Версия рецепта: 0.3.45; текущий gitlink: `465457bbb72e98abd9f0133beb189efb1d6161b5`; текущий выпуск Android: [v1.9.6 / 10624](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.6). [Установка и изменения](docs/releases/v1.9.6.md).

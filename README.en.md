@@ -2,6 +2,10 @@
 
 A transparent networking control plane for Android root/arm64: subscriptions, app/domain routing, DNS, TUN/eBPF and a multilingual web console.
 
+https://github.com/user-attachments/assets/c9963e26-f4e2-417b-8235-880475707314
+
+[Download MP4](https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-08/magicnet-promo.mp4) · [Animation source](docs/promo/)
+
 [Main guide](README.md) · [Русский](README.ru.md) · [Source](https://github.com/LIghtJUNction/magicnet-android)
 
 Recipe version: 0.3.45; current gitlink: `465457bbb72e98abd9f0133beb189efb1d6161b5`; current Android release: [v1.9.6 / 10624](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.6). [Release and installation notes](docs/releases/v1.9.6.md).
