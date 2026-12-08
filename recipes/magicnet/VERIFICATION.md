@@ -226,3 +226,5 @@ secondary 和 mixed 路径均 online。订阅、已保存选择及覆写内容�
 源码默认值、配方与固定工作流同步供后续正式构建使用。手机检查时接电，
 本轮没有断电长时间续航对照。240→60 次/小时扫描与 20→6 轮/小时测速
 是持续运行时的调度频率计算；电池改善百分比需独立续航对照。
+
+2026-12-09 07:50 CST：源仓构建 [48185482704](https://github.com/LIghtJUNction/magicnet-android/actions/runs/48185482704) 的 fake-magisk-smoke.sh 第 1251 行仍断言旧 3m 周期。提交 `614a8feaeac41d8c1addc7604fbcdf08d6fd4fdc` 仅同步该断言为 10m；使用真实生成及归一化函数输出的合成 VLESS 配置执行完整 jq 断言，旧版退出 1、新版退出 0。bash -n 和 diff 检查通过。完整打包 smoke 尚未复验；无设备配置变更。
