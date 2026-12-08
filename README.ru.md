@@ -2,9 +2,9 @@
 
 Управление сетью на Android с root/arm64: подписки, маршрутизация приложений и доменов, DNS, TUN/eBPF и многоязычный веб-интерфейс.
 
-https://github.com/user-attachments/assets/c9963e26-f4e2-417b-8235-880475707314
+<a href="https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-09-signal-v1/magicnet-signal-film.mp4"><img src="https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-09-signal-v1/magicnet-signal-preview.gif" alt="MagicNet: пути сигнала и управление маршрутами приложений. Открыть полный ролик." width="100%" /></a>
 
-[Скачать MP4](https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-08/magicnet-promo.mp4) · [Исходники ролика](docs/promo/)
+[Скачать MP4](https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-09-signal-v1/magicnet-signal-film.mp4) · [Исходники ролика](docs/promo/signal-film/)
 
 [Основное руководство](README.md) · [English](README.en.md) · [Исходники](https://github.com/LIghtJUNction/magicnet-android)
 

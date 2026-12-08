@@ -14,9 +14,9 @@ MagicNet manages subscriptions, app/domain/Wi-Fi/hotspot routing, DNS, selectors
 
 ## Film
 
-https://github.com/user-attachments/assets/c9963e26-f4e2-417b-8235-880475707314
+<a href="https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-09-signal-v1/magicnet-signal-film.mp4"><img src="https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-09-signal-v1/magicnet-signal-preview.gif" alt="MagicNet: signal paths become per-app Proxy, Direct and Bypass choices. Open the full film." width="100%" /></a>
 
-[Download MP4](https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-08/magicnet-promo.mp4) · [Animation source](docs/promo/)
+[Download MP4](https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-09-signal-v1/magicnet-signal-film.mp4) · [Animation source](docs/promo/signal-film/)
 
 ## Start here
 
