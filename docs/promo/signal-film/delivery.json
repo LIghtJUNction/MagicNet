@@ -1,0 +1,101 @@
+{
+  "title": "MagicNet — 让连接，有方向",
+  "duration_seconds": 20,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "frames": 480,
+    "codec": "H.264",
+    "pixel_format": "yuv420p",
+    "color": "Rec.709",
+    "native_cg_frames": 300
+  },
+  "audio": {
+    "codec": "AAC",
+    "sample_rate": 48000,
+    "channels": 2,
+    "integrated_lufs": -19.0,
+    "true_peak_dbtp": -2.4,
+    "loudness_range_lu": 6.4,
+    "music": "Original authored additive synthesis and signal cues; no reference audio copied."
+  },
+  "render": {
+    "application": "Blender 5.3.0",
+    "engine": "EEVEE",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "backend": "VULKAN",
+    "samples": 32,
+    "upscaled": false
+  },
+  "assets": [
+    {
+      "name": "magicnet-signal-film.mp4",
+      "bytes": 8926754,
+      "sha256": "6a1de4a53c4ded62273e95834260b2912289067c37588e74f5323424d32e5d09"
+    },
+    {
+      "name": "magicnet-signal-preview.gif",
+      "bytes": 5634380,
+      "sha256": "a1b9738b0da48049ab2621dbcecd8373c45f7637563adf498988c9e40017755d"
+    },
+    {
+      "name": "magicnet-signal-poster.jpg",
+      "bytes": 107215,
+      "sha256": "88aacb1f9e208a602181d89417efcb0f743f404f500da0c254782bfd1ccaa1b6"
+    }
+  ],
+  "review": {
+    "encoded_frames": "reviewed full-timeline contact sheet and selected cut-adjacent frames",
+    "independent_visual_review": "completed; no blocking static visual issue",
+    "full_motion_playback": "pending",
+    "heard_audio": "pending",
+    "decode": "All 480 video frames and full audio stream decoded during encoded analysis.",
+    "curation": [
+      {
+        "shot": "fiber",
+        "decision": "keep",
+        "observation": "The small title sits in the dark upper area; moving blue and amber signals remain visible on intact metal fibers."
+      },
+      {
+        "shot": "fiber-end",
+        "decision": "keep",
+        "observation": "The end-on view resolves individual physical cores and changes scale without changing the flow theme."
+      },
+      {
+        "shot": "terrain",
+        "decision": "keep",
+        "observation": "Paths remain separate from the ceramic surface, with visible bends and moving signals."
+      },
+      {
+        "shot": "slice",
+        "decision": "keep",
+        "observation": "The same-frame color region preserves underlying line contours across its edge."
+      },
+      {
+        "shot": "splitter",
+        "decision": "keep",
+        "observation": "One incoming bundle divides coherently into three exits within the camera frame."
+      },
+      {
+        "shot": "interface",
+        "decision": "keep",
+        "observation": "The released UI establishes product identity and the crop enlarges real per-app route controls. Fixture status is explicit."
+      },
+      {
+        "shot": "sigil",
+        "decision": "keep",
+        "observation": "A small four-node and wand motif leaves deliberate negative space before the brand."
+      },
+      {
+        "shot": "brand",
+        "decision": "keep",
+        "observation": "The official icon, name and short Chinese line have separate hierarchy; identity remains readable through the final frame."
+      }
+    ]
+  },
+  "evidence": {
+    "cg": "Original illustrative network metaphor, not hardware or device measurements.",
+    "ui": "Official v1.9.6 release WebUI with read-only browser fixture, visibly labeled."
+  }
+}

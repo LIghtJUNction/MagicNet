@@ -1,0 +1,31 @@
+{
+  "source_commit": "465457bbb72e98abd9f0133beb189efb1d6161b5",
+  "source_release": "MagicNet v1.9.6",
+  "source_asset": "MagicNet-component-webui-cc9326fc3a81619d640f2ce6513f197e3ce9261da36f40d59a92469748519ae3.zip",
+  "source_repo": "LIghtJUNction/magicnet-android",
+  "renderer": "Chromium 158.0.8127.88 Omarchy",
+  "layout": "Official released Vue component HTML/CSS/JS; no controls redrawn. Browser bridge supplied by the local capture server.",
+  "fixture_notice": "App names, policy choices, service state, subscription counts and connectivity fields are illustrative fixture data, not a live-device observation.",
+  "device_access": false,
+  "captures": [
+    {
+      "file": "ui-routing.png",
+      "bytes": 102998,
+      "sha256": "2deb5837e5fe27655f34139df8afe2caf3225782414164423b0a33d2f3b8498b"
+    },
+    {
+      "file": "ui-overview.png",
+      "bytes": 108170,
+      "sha256": "779fda6a1387b8387ed71ab1768d1e531b878be364e8c475d6cc93939eabe489"
+    }
+  ],
+  "visual_review": {
+    "status": "performed",
+    "scope": "captured image",
+    "observations": [
+      "Official application list and Proxy/Direct/Bypass controls are visible.",
+      "No loading placeholder or error dialog is present.",
+      "The public film explicitly labels the fixture data."
+    ]
+  }
+}
