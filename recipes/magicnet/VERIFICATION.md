@@ -238,6 +238,16 @@ secondary 和 mixed 路径均 online。订阅、已保存选择及覆写内容�
 
 WebUI 的 subscription-failure、subscription-state、i18n 三组单元测试合计 13 项通过。subscription-recovery 与 subscription-sources 的失败场景分别在 320px 窄屏和桌面运行，共 8 项 Playwright 回归通过：读取失败保留草稿、下载阶段说明与来源编辑、重试当前 URL 草稿及空草稿禁用、本地失败重新选择文件。npm run typecheck 与生产构建通过；构建保留既有 bundle 体积提示。
 
-发行快照改为 release-run-<run_id> 辅助标签，准备发布不增加分支。scripts/test-release-plan.py 的 43 项宿主回归通过，包括远程分支集合保持、恢复身份检查及拒绝普通快进改写已有标签。业务配方升级为 magicnet 0.3.47、runtime 0.1.27、control 0.2.17、webui 0.2.19、delivery 0.2.14；首次完整 check、pack、归档 check 与提示词 build 通过，闭包为 8 个包、62 份 Markdown，LOCK 在打包时重新生成。最终 gitlink 提交后须再次运行活动固定点校验。
+发行快照改为 release-run-<run_id> 辅助标签，准备发布不增加分支。scripts/test-release-plan.py 的 43 项宿主回归通过，包括远程分支集合保持、恢复身份检查及拒绝普通快进改写已有标签。业务配方升级为 magicnet 0.3.47、runtime 0.1.27、control 0.2.17、webui 0.2.19、delivery 0.2.14；首次完整 check、pack、归档 check 与提示词 build 通过，闭包为 8 个包、62 份 Markdown，LOCK 在打包时重新生成。最终 gitlink 提交后的活动固定点校验已通过。
 
 本轮没有复现反馈者的原始订阅和设备环境，也没有新增物理手机或 Android WebView 验收。上述浏览器与真实 TLS 宿主结果不替代设备证据；正式发布的质量、构建、Android 和资产报告按同一固定源码独立核对。发布前稳定入口仍指向 v1.9.6，v1.9.7 的软件身份与稳定索引由正式发布事务推进。
+
+## 2026-12-10 订阅导入修复正式发布（v1.9.7）
+
+[v1.9.7 / 10625](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.7) 已正式发布。实现固定到 `faf48e5e18f9745c29c96b6d8b66cb29d5c3f1f0`，发行配方快照为 `f600af416ce572dd2933874d24bf1e521bfc0b99`。[发布运行 48329846593](https://github.com/LIghtJUNction/MagicNet/actions/runs/48329846593) 的构建、完整质量检查、Android Simulation Gate、资产验证和发布均成功。
+
+最终源码保留分阶段失败说明、当前草稿重试和本地文件重新选择，并仅在已有配置时提示“当前仍保留原有配置”。开发机复核通过 12 个浅色/深色与六视口组合、8 个失败恢复场景和 13 项相关单元测试，类型检查及生产构建通过。正式质量检查中的 rust-fmt、rust-clippy、rust-test、Shell、组件、webui-check 和全量 webui-browser 均通过；Android 15 / KernelSU / x86_64 模拟器验收通过。验证范围为受控网络、浏览器和 Android 模拟器。
+
+发布后独立核对了 20 个已上传资产：SHA256SUMS 的 19 条记录与相应资产的 GitHub SHA-256 digest 完全一致；清单自身及 build-source.json、发布 update.json 的内容摘要也与 API 一致。build-source.json 的源码、配方、版本和版本码与正式标签一致，普通安装包、离线完整包及 latest 入口均指向 v1.9.7。
+
+主线三语 README 与稳定 update.json 已同步 v1.9.7 / 10625；最终固定点检查使用同一源码，配方闭包保持 8 个包、62 份 Markdown。
