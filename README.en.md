@@ -8,7 +8,7 @@ A transparent networking control plane for Android root/arm64: subscriptions, ap
 
 [Main guide](README.md) · [Русский](README.ru.md) · [Source](https://github.com/LIghtJUNction/magicnet-android)
 
-Recipe version: 0.3.47; current gitlink: `faf48e5e18f9745c29c96b6d8b66cb29d5c3f1f0`; current Android release: [v1.9.6 / 10624](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.6). [Release and installation notes](docs/releases/v1.9.6.md).
+Recipe version: 0.3.47; current gitlink: `faf48e5e18f9745c29c96b6d8b66cb29d5c3f1f0`; current Android release: [v1.9.7 / 10625](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.7). [Release and installation notes](docs/releases/v1.9.7.md).
 
 The primary repository stores Markdown product contracts; `generated/magicnet-android/` pins the maintained implementation. Start with [requirements](recipes/magicnet/BUILD_PROMPT.md), [acceptance](recipes/magicnet/ACCEPTANCE.md) and [verification](recipes/magicnet/VERIFICATION.md). Independent reconstruction uses an empty implementation directory and the full recipe closure. Source, secrets and device state stay outside recipe archives.
 
