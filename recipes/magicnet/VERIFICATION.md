@@ -228,3 +228,16 @@ secondary 和 mixed 路径均 online。订阅、已保存选择及覆写内容�
 是持续运行时的调度频率计算；电池改善百分比需独立续航对照。
 
 2026-12-09 07:50 CST：源仓构建 [48185482704](https://github.com/LIghtJUNction/magicnet-android/actions/runs/48185482704) 的 fake-magisk-smoke.sh 第 1251 行仍断言旧 3m 周期。提交 `614a8feaeac41d8c1addc7604fbcdf08d6fd4fdc` 仅同步该断言为 10m；使用真实生成及归一化函数输出的合成 VLESS 配置执行完整 jq 断言，旧版退出 1、新版退出 0。bash -n 和 diff 检查通过。完整打包 smoke 尚未复验；无设备配置变更。
+
+
+## 2026-12-09 订阅 DNS 与失败恢复（#464，发布前）
+
+实现固定到 [`a76cc0eaf7b8039c570701a88d983a5cf6c53a9b`](https://github.com/LIghtJUNction/magicnet-android/commit/a76cc0eaf7b8039c570701a88d983a5cf6c53a9b)。普通公网 HTTPS 来源的系统解析最多使用 3 秒；失败或地址集合不合格时，在原 DNS 与来源总预算内使用固定 AliDNS HTTPS 引导解析。A 与 AAAA 整组校验、原主机 TLS、逐跳授权和完整事务保留。安全清空信任策略后可回到默认公网路径，显式可信内网路径保持原解析。
+
+开发机最终通过 10 项真实 HTTPS 网络回归、9 组引导解析回归和 15 项可信来源回归，以及订阅用量脚本；最终源码文本检查覆盖 869 个跟踪文件。引导夹具使用实际 TLS 请求，覆盖系统解析失败与特殊地址、完整 A/AAAA、TLS 拒绝、预算和隐私边界、清空与异常信任文件；这些结果验证的是受控宿主网络条件。另以原始 Location authority 覆盖用户名、用户名密码和 scheme-relative userinfo 拒绝，并保留路径中的合法 @；原始响应头未作为公开证据保存。
+
+WebUI 的 subscription-failure、subscription-state、i18n 三组单元测试合计 13 项通过。subscription-recovery 与 subscription-sources 的失败场景分别在 320px 窄屏和桌面运行，共 8 项 Playwright 回归通过：读取失败保留草稿、下载阶段说明与来源编辑、重试当前 URL 草稿及空草稿禁用、本地失败重新选择文件。npm run typecheck 与生产构建通过；构建保留既有 bundle 体积提示。
+
+发行快照改为 release-run-<run_id> 辅助标签，准备发布不增加分支。scripts/test-release-plan.py 的 43 项宿主回归通过，包括远程分支集合保持、恢复身份检查及拒绝普通快进改写已有标签。业务配方升级为 magicnet 0.3.47、runtime 0.1.27、control 0.2.17、webui 0.2.19、delivery 0.2.14；首次完整 check、pack、归档 check 与提示词 build 通过，闭包为 8 个包、62 份 Markdown，LOCK 在打包时重新生成。最终 gitlink 提交后须再次运行活动固定点校验。
+
+本轮没有复现反馈者的原始订阅和设备环境，也没有新增物理手机或 Android WebView 验收。上述浏览器与真实 TLS 宿主结果不替代设备证据；正式发布的质量、构建、Android 和资产报告按同一固定源码独立核对。发布前稳定入口仍指向 v1.9.6，v1.9.7 的软件身份与稳定索引由正式发布事务推进。

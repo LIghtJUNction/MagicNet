@@ -5,11 +5,13 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet-web-console"
-version = "0.2.18"
+version = "0.2.19"
 kind = "software"
 description = "MagicNet 移动网络控制界面"
 entry = "BUILD_PROMPT.md"
 ~~~
+
+0.2.19 增加 UI-SUB-014：中英俄失败提示使用既有 lastResult/lastPhase，重试提交当前 URL 草稿，检查来源保留编辑，本地导入失败重新选择文件；内部原因 token 和私密 URL 不进入错误文案。
 
 交付保留 14 页、三语、浅深主题与现有设备操作的移动界面。当前流程见 [BUILD_PROMPT.md](BUILD_PROMPT.md)，视觉规范见 [DESIGN.md](DESIGN.md)，订阅合同见 [SUBSCRIPTION_FLOW.md](SUBSCRIPTION_FLOW.md)，全部验收见 [ACCEPTANCE.md](ACCEPTANCE.md)。
 

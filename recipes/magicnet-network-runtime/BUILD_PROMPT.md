@@ -40,7 +40,7 @@ config apply 对有效配置和规则指纹无变化时不重启；transparent a
 
 ## 订阅
 
-URL 来源每行一个，最多五个；默认要求公网 HTTPS，显式授权的本地 HTTP/HTTPS 来源遵守 SUB-016；与本地文件来源互斥。完整定义和来源证据以 SUBSCRIPTION_CONTRACT.md 的 SUB-001–SUB-016 为准；所有入口统一规范化、去重与缓存身份，同一主机的不同 path/query 不能误并。支持 sing-box JSON、Clash/Mihomo YAML、base64 与分享链接/文本；原生 VLESS/VMess/Trojan/SS/SOCKS/Hysteria2/AnyTLS/TUIC；复杂 TLS/transport、别名、块标量与转义需要完整转换器，缺转换器明确拒绝，不猜内容。VLESS encryption 必须遵循 engine 的完整字段合同，不能静默剥离，也不能用短字段限制截断长密钥。
+URL 来源每行一个，最多五个；默认要求公网 HTTPS，显式授权的本地 HTTP/HTTPS 来源遵守 SUB-016；与本地文件来源互斥。完整定义和来源证据以 SUBSCRIPTION_CONTRACT.md 的 SUB-001–SUB-019 为准；所有入口统一规范化、去重与缓存身份，同一主机的不同 path/query 不能误并。支持 sing-box JSON、Clash/Mihomo YAML、base64 与分享链接/文本；原生 VLESS/VMess/Trojan/SS/SOCKS/Hysteria2/AnyTLS/TUIC；复杂 TLS/transport、别名、块标量与转义需要完整转换器，缺转换器明确拒绝，不猜内容。VLESS encryption 必须遵循 engine 的完整字段合同，不能静默剥离，也不能用短字段限制截断长密钥。
 下载每次请求、重试和跳转均验证 URL/TLS、全部解析地址与下载链边界，并钉选已核对的数值 IP，防 DNS rebinding。公网链保持 HTTPS/public；受信任链限定同一 scheme、主机、端口，全部地址须属于该 origin 的明确 CIDR，公网跳转不能借信任清单升权。用受控路径，不读用户 curl 配置或危险 loader/proxy 环境。IPv4-mapped 解析结果按嵌入 IPv4 校验并钉选。未配置 UA 时，默认标识遇 HTTP 403 在同一预算内改用 `clash.meta` 重试一次，不落盘、不覆盖用户 UA（#434，SUB-A21）。
 
 runtime 0.1.13 的私密 `.config/sing-box/subscription-trust.list` 仅由设备 CLI 明确管理，按 SUB-016 限定 origin、本地 CIDR 与可选 literal loopback SOCKS5；缺失或空清单保持默认拒绝 HTTP/本地地址。CLI、WebUI、安装向导和定时刷新共用授权，界面接受 HTTP 语法不产生授权。复用现有受管 curl、锁与事务；信任更新不下载、不重启。升级保留设备已有授权和订阅历史，发布包不携带构建机授权；历史结果与当前运行证据分别报告。
@@ -116,3 +116,9 @@ DNS capture 按 LIFE-014 在同一次重建中只完整 detach 一次，新建�
 保留旧有效 3 分钟缓存的只读就绪判定，并将配置目录默认扫描间隔设为 60 秒。
 更新复用现有生成、校验、生命周期与配置覆盖入口；schema=1、公共字段、依赖及
 进程集合保持。显式应用、手动测速、故障退避与本地 TUN 恢复继续按原合同执行。
+
+## 0.1.27 普通公网订阅的引导解析
+
+SUB-019 在默认公网 HTTPS 下载链中提供有界解析回退：先给系统解析最多 3 秒，失败或整组地址不合格时，在同一 DNS 截止时间内通过固定且校验证书的 AliDNS HTTPS 请求 A 和 AAAA。两类结果全部通过格式、问题身份和公网地址检查后才输出固定连接地址；任一必要响应不可信或预算耗尽即失败，不能只保留有效 A 而忽略危险 AAAA。沿用现有 IPv6 引导选择，不使用环境代理或用户 curl 配置，DNS 请求只含主机名和查询类型。
+
+缺失信任清单或安全确认已清空的普通零字节文件使用默认公网路径；最终路径必须为可读、非 symlink 普通文件，且现有 check-source 对当前 scheme/host/port 的安全读取成功。其他路径继续由原 Rust 信任读取和授权校验处理，不把目录、symlink 或不可读文件当成未配置。显式信任来源沿用原解析与 CIDR/同源约束，不发送内网名称到公网 DNS。所有下载继续保留 TLS、全地址钉选、重试与逐跳验证；原始 Location 的 authority 含 userinfo 时拒绝，不能依赖可能省略凭据的 curl redirect_url。

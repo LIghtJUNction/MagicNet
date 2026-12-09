@@ -106,3 +106,7 @@ AVD 的 yq 从生产 release lock 读取固定 tag；eCapture 的 Android ARM64/
 MagicNet 的核心构建在固定 fork 默认能力之外显式加入 `with_lx_probe`；生产 ARM64、Linux 主机验收及 Android x86_64 验收使用同一审核源码和标签合同。核心默认构建配置保持可选，不能通过默认启用新功能改变其他消费者。构建元数据、版本来源与组件摘要必须对应实际二进制，不用文件名或文档声明代替能力证明。
 
 正式包执行器需要实际支持 expected_status=204 严格 HTTPS GET 和 strict_probe 标记。缺少标签的旧核心应保持旧 API 兼容，但 MagicNet 运行时必须报告严格能力不可用而非成功。组件复用、构建和正式发布验证覆盖该能力及 TLS/204 正反控制，原质量、Android、隐私、全部 ZIP 内容、摘要与 provenance 门禁不变。
+
+## 0.2.14 发行快照的辅助标签
+
+按 RELEASE_CONTRACT.md 使用 refs/tags/release-run-<run_id> 固定同次发行快照，准备阶段保持远程分支集合不变。恢复时核对标签、快照父提交、源码身份和计划摘要；已有标签不能由普通推送快进改写，不以重新生成计划覆盖冲突。该标签只固定构建输入，正式版本标签、质量门禁、Android 验收、附件验证和稳定索引更新继续按原发布事务执行。

@@ -4,7 +4,7 @@
   <p>A transparent networking control plane for rooted Android.</p>
 
   [![Android release](https://img.shields.io/badge/Android-v1.9.6%20%2F%2010624-111111?style=flat-square&logo=android)](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.6)
-  [![Recipe](https://img.shields.io/badge/recipe-0.3.46-111111?style=flat-square)](recipes/magicnet/BUILD_PROMPT.md)
+  [![Recipe](https://img.shields.io/badge/recipe-0.3.47-111111?style=flat-square)](recipes/magicnet/BUILD_PROMPT.md)
   [![License](https://img.shields.io/github/license/LIghtJUNction/MagicNet?style=flat-square)](LICENSE)
 
   [English](README.en.md) · [Русский](README.ru.md) · [Download](https://github.com/LIghtJUNction/MagicNet/releases) · [Evidence](recipes/magicnet/VERIFICATION.md)
@@ -32,8 +32,8 @@ MagicNet manages subscriptions, app/domain/Wi-Fi/hotspot routing, DNS, selectors
 | Layer | Current state |
 | --- | --- |
 | Published Android package | [`v1.9.6 / 10624`](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.6) |
-| Recipe | `0.3.46` |
-| Fixed implementation commit | `614a8feaeac41d8c1addc7604fbcdf08d6fd4fdc` |
+| Recipe | `0.3.47` |
+| Fixed implementation commit | `a76cc0eaf7b8039c570701a88d983a5cf6c53a9b` |
 | Fixed sing-box core | `3a155d21872b22e6b9b75326c98d11f7ff159a2e` / `1.15.0-alpha.13` |
 
 The recipe defines required behavior; the pinned source provides the maintained implementation; Releases provide installable artifacts. [Verification](recipes/magicnet/VERIFICATION.md) records source tests, package checks, Android emulator results and physical-device observations separately.
