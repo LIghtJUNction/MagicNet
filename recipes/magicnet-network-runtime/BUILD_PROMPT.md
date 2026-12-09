@@ -41,7 +41,7 @@ config apply 对有效配置和规则指纹无变化时不重启；transparent a
 ## 订阅
 
 URL 来源每行一个，最多五个；默认要求公网 HTTPS，显式授权的本地 HTTP/HTTPS 来源遵守 SUB-016；与本地文件来源互斥。完整定义和来源证据以 SUBSCRIPTION_CONTRACT.md 的 SUB-001–SUB-016 为准；所有入口统一规范化、去重与缓存身份，同一主机的不同 path/query 不能误并。支持 sing-box JSON、Clash/Mihomo YAML、base64 与分享链接/文本；原生 VLESS/VMess/Trojan/SS/SOCKS/Hysteria2/AnyTLS/TUIC；复杂 TLS/transport、别名、块标量与转义需要完整转换器，缺转换器明确拒绝，不猜内容。VLESS encryption 必须遵循 engine 的完整字段合同，不能静默剥离，也不能用短字段限制截断长密钥。
-下载每次请求、重试和跳转均验证 URL/TLS、全部解析地址与下载链边界，并钉选已核对的数值 IP，防 DNS rebinding。公网链保持 HTTPS/public；受信任链限定同一 scheme、主机、端口，全部地址须属于该 origin 的明确 CIDR，公网跳转不能借信任清单升权。用受控路径，不读用户 curl 配置或危险 loader/proxy 环境。IPv4-mapped 解析结果按嵌入 IPv4 校验并钉选。未配置 UA 时，默认标识遇 HTTP 403 在同一预算内改用 `clash.meta` 重试一次，不落盘、不覆盖用户 UA（#434，SUB-A21）。
+下载每次请求、重试和跳转均验证 URL/TLS、全部解析地址与下载链边界，并钉选已核对的数值 IP，防 DNS rebinding。系统解析没有答案时，公网 HTTPS 主机名可再查钉死的公共 DoH（先 `dns.alidns.com` 的 `223.5.5.5`/`223.6.6.6`，再 `doh.pub` 的 `1.12.12.12`/`120.53.53.53`），只采用 A 记录；任一答案不是公网地址则失败，成功后直连仍钉选。root 直连失败且不是 HTTP 错误或缺少 curl 时，仅当当前配置有无认证 loopback mixed/http 入站，才按同一预算上限再取一次：由核心解析原主机名并校验 TLS，不钉地址、不跟重定向。环境代理、`MAGICNET_SUB_PROXY` 和其他代理仍然拒绝。公网链保持 HTTPS/public；受信任链限定同一 scheme、主机、端口，全部地址须属于该 origin 的明确 CIDR，公网跳转不能借信任清单升权。用受控路径，不读用户 curl 配置或危险 loader/proxy 环境。IPv4-mapped 解析结果按嵌入 IPv4 校验并钉选。未配置 UA 时，默认标识遇 HTTP 403 在同一预算内改用 `clash.meta` 重试一次，不落盘、不覆盖用户 UA（#434，SUB-A21）。
 
 runtime 0.1.13 的私密 `.config/sing-box/subscription-trust.list` 仅由设备 CLI 明确管理，按 SUB-016 限定 origin、本地 CIDR 与可选 literal loopback SOCKS5；缺失或空清单保持默认拒绝 HTTP/本地地址。CLI、WebUI、安装向导和定时刷新共用授权，界面接受 HTTP 语法不产生授权。复用现有受管 curl、锁与事务；信任更新不下载、不重启。升级保留设备已有授权和订阅历史，发布包不携带构建机授权；历史结果与当前运行证据分别报告。
 
