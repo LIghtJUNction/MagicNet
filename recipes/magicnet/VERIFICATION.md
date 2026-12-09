@@ -2,7 +2,7 @@
 
 ## 2026-12-09 公网订阅导入回退
 
-源码候选 `e69133744c0fa11dd113883a354eb77e406ae84b`。宿主执行 `scripts/test-subscription-fetch-policy.sh` 通过：系统解析无答案时使用钉死的公共 DoH，私网答案失败，IP 字面量不查 DoH；直连传输失败只经无认证 loopback mixed/http 重试一次且不钉 DNS；HTTP 404 不走该重试。没有在真机上复测透明 DNS 重定向或被阻断的直连路线，不能把这次宿主夹具写成设备导入已通过。
+实现位于 [magicnet-android#15](https://github.com/LIghtJUNction/magicnet-android/pull/15) 的 `50695f118feb6d5863e0f5803bc877bc2149b848`，目前只在 fork 上，规范远程还不能获取。因此这次不推进 gitlink，live pin 仍是 `465457bbb72e98abd9f0133beb189efb1d6161b5`。评审后的宿主 `scripts/test-subscription-fetch-policy.sh` 通过：无答案时只查询操作者提交的主机名，私网、超限和 IP 字面量按合同失败；传输失败只在模块持有的 `mixed-in` 上重试一次，并钉选已校验地址。HTTP 错误、自定义入站、无人持有的端口和环境代理不重试。没有真机复测，不能写成设备导入已通过。
 
 ## 2026-11-30 订阅 404/410
 
