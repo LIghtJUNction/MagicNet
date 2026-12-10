@@ -33,7 +33,7 @@ MagicNet manages subscriptions, app/domain/Wi-Fi/hotspot routing, DNS, selectors
 | --- | --- |
 | Published Android package | [`v1.9.7 / 10625`](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.7) |
 | Recipe | `0.3.48` |
-| Fixed implementation commit | `e375159efd38085ae75654fe42dee1973a725faf` |
+| Fixed implementation commit | `ab13b4a29c70324fb7d3c371a8f11cf05f30c62b` |
 | Fixed sing-box core | `3a155d21872b22e6b9b75326c98d11f7ff159a2e` / `1.15.0-alpha.13` |
 
 The recipe defines required behavior; the pinned source provides the maintained implementation; Releases provide installable artifacts. [Verification](recipes/magicnet/VERIFICATION.md) records source tests, package checks, Android emulator results and physical-device observations separately.
