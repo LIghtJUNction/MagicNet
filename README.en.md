@@ -2,9 +2,9 @@
 
 A transparent networking control plane for Android root/arm64: subscriptions, app/domain routing, DNS, TUN/eBPF and a multilingual web console.
 
-<a href="https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-09-signal-v1/magicnet-signal-film.mp4"><img src="https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-09-signal-v1/magicnet-signal-preview.gif" alt="MagicNet: signal paths become per-app Proxy, Direct and Bypass choices. Open the full film." width="100%" /></a>
+<a href="https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-11-switchyard-v1/magicnet-switchyard.mp4"><img src="https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-11-switchyard-v1/magicnet-switchyard-preview.gif" alt="MagicNet · Switchyard. The browser switches from proxy to direct while the player and chat app stay on their own tracks." width="100%" /></a>
 
-[Download MP4](https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-09-signal-v1/magicnet-signal-film.mp4) · [Animation source](docs/promo/signal-film/)
+[Download the film with sound · 32 s, MP4](https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-11-switchyard-v1/magicnet-switchyard.mp4) · [Animation source](docs/promo/switchyard/)
 
 [Main guide](README.md) · [Русский](README.ru.md) · [Source](https://github.com/LIghtJUNction/magicnet-android)
 
