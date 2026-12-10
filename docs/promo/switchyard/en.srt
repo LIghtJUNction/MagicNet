@@ -1,0 +1,36 @@
+1
+00:00:04,180 --> 00:00:06,450
+MagicNet routes traffic by app.
+
+2
+00:00:06,600 --> 00:00:08,000
+Browser via proxy
+
+3
+00:00:08,240 --> 00:00:11,880
+Switch the browser to a direct connection.
+
+4
+00:00:12,180 --> 00:00:15,940
+Wi-Fi example: direct at home,
+routing rules elsewhere.
+
+5
+00:00:16,200 --> 00:00:19,930
+Choose a node. MagicNet remembers your choice.
+
+6
+00:00:20,140 --> 00:00:21,850
+Public HTTPS subscription: direct fetch failed.
+
+7
+00:00:21,900 --> 00:00:23,960
+One retry via the module’s eligible local proxy.
+
+8
+00:00:25,500 --> 00:00:27,950
+One phone, multiple routes.
+
+9
+00:00:28,520 --> 00:00:31,950
+MagicNet for rooted Android

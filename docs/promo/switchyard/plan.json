@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 32,
+    "audio": "required",
+    "codec": "h264",
+    "pixel_format": "yuv420p"
+  },
+  "shots": [
+    {
+      "id": "drop",
+      "start": 0,
+      "end": 4,
+      "purpose": "Falling traffic becomes a circulating field",
+      "focal_subject": "orange marble",
+      "camera_reason": "Follow the bounce then widen to the complete network"
+    },
+    {
+      "id": "apps",
+      "start": 4,
+      "end": 6.5,
+      "purpose": "Identify traffic by application",
+      "focal_subject": "browser, player, chat",
+      "camera_reason": "Drift along three outgoing lanes"
+    },
+    {
+      "id": "routes",
+      "start": 6.5,
+      "end": 12,
+      "purpose": "Change one app from proxy to direct",
+      "focal_subject": "pivoting channel",
+      "camera_reason": "Level off to compare destinations"
+    },
+    {
+      "id": "wifi",
+      "start": 12,
+      "end": 16,
+      "purpose": "Show a configured Wi-Fi policy",
+      "focal_subject": "three radial channels",
+      "camera_reason": "Lift above the arcs to read their silhouette"
+    },
+    {
+      "id": "nodes",
+      "start": 16,
+      "end": 20,
+      "purpose": "Show manual selection",
+      "focal_subject": "three detents",
+      "camera_reason": "Preserve the selected letter while turning"
+    },
+    {
+      "id": "retry",
+      "start": 20,
+      "end": 24,
+      "purpose": "Recover one failed direct fetch through an eligible local listener",
+      "focal_subject": "red stop and alternate route",
+      "camera_reason": "Settle above the route to show the extra attempt"
+    },
+    {
+      "id": "handset",
+      "start": 24,
+      "end": 28,
+      "purpose": "Reveal the miniature network as Android controls",
+      "focal_subject": "three app icons",
+      "camera_reason": "Pull away until the phone fits"
+    },
+    {
+      "id": "wordmark",
+      "start": 28,
+      "end": 32,
+      "purpose": "Identify the product and supported managers",
+      "focal_subject": "MagicNet icon and name",
+      "camera_reason": "Lock the title for reading"
+    }
+  ],
+  "events": [
+    {
+      "id": "drop",
+      "at": 0,
+      "kind": "drop"
+    },
+    {
+      "id": "impact",
+      "at": 0.55,
+      "kind": "impact"
+    },
+    {
+      "id": "flood",
+      "at": 2,
+      "kind": "flood"
+    },
+    {
+      "id": "split",
+      "at": 4,
+      "kind": "split"
+    },
+    {
+      "id": "switch",
+      "at": 8,
+      "kind": "switch"
+    },
+    {
+      "id": "network",
+      "at": 12,
+      "kind": "network"
+    },
+    {
+      "id": "selector",
+      "at": 16,
+      "kind": "selector"
+    },
+    {
+      "id": "import",
+      "at": 20,
+      "kind": "import"
+    },
+    {
+      "id": "recovery",
+      "at": 22,
+      "kind": "recovery"
+    },
+    {
+      "id": "hero",
+      "at": 24,
+      "kind": "hero"
+    },
+    {
+      "id": "brand",
+      "at": 28,
+      "kind": "brand"
+    },
+    {
+      "id": "tail",
+      "at": 30,
+      "kind": "tail"
+    }
+  ],
+  "sound_cues": [
+    {
+      "id": "score-drop",
+      "event": "drop",
+      "duration": 0.2
+    },
+    {
+      "id": "score-impact",
+      "event": "impact",
+      "duration": 0.2
+    },
+    {
+      "id": "score-flood",
+      "event": "flood",
+      "duration": 0.2
+    },
+    {
+      "id": "score-split",
+      "event": "split",
+      "duration": 0.2
+    },
+    {
+      "id": "score-switch",
+      "event": "switch",
+      "duration": 0.2
+    },
+    {
+      "id": "score-network",
+      "event": "network",
+      "duration": 0.2
+    },
+    {
+      "id": "score-selector",
+      "event": "selector",
+      "duration": 0.2
+    },
+    {
+      "id": "score-import",
+      "event": "import",
+      "duration": 0.2
+    },
+    {
+      "id": "score-recovery",
+      "event": "recovery",
+      "duration": 0.2
+    },
+    {
+      "id": "score-hero",
+      "event": "hero",
+      "duration": 0.2
+    },
+    {
+      "id": "score-brand",
+      "event": "brand",
+      "duration": 0.2
+    },
+    {
+      "id": "score-tail",
+      "event": "tail",
+      "duration": 0.2
+    }
+  ],
+  "text": [
+    {
+      "id": "apps",
+      "text": "应用分流",
+      "enter": 4,
+      "readable_from": 4.33,
+      "readable_until": 6.38,
+      "exit": 6.5,
+      "min_hold": 1.6,
+      "bounds": {
+        "x": 100,
+        "y": 346,
+        "width": 580,
+        "height": 345
+      }
+    },
+    {
+      "id": "browser",
+      "text": "浏览器",
+      "enter": 6.5,
+      "readable_from": 6.78,
+      "readable_until": 11.8,
+      "exit": 12,
+      "min_hold": 3,
+      "bounds": {
+        "x": 120,
+        "y": 96,
+        "width": 580,
+        "height": 212
+      }
+    },
+    {
+      "id": "proxy",
+      "text": "代理",
+      "enter": 6.5,
+      "readable_from": 6.78,
+      "readable_until": 7.9,
+      "exit": 8.07,
+      "min_hold": 1,
+      "bounds": {
+        "x": 110,
+        "y": 748,
+        "width": 600,
+        "height": 192
+      }
+    },
+    {
+      "id": "direct",
+      "text": "直连",
+      "enter": 8,
+      "readable_from": 8.32,
+      "readable_until": 11.85,
+      "exit": 12,
+      "min_hold": 2,
+      "bounds": {
+        "x": 110,
+        "y": 748,
+        "width": 600,
+        "height": 192
+      }
+    },
+    {
+      "id": "wifi",
+      "text": "按 Wi-Fi 切换",
+      "enter": 12,
+      "readable_from": 12.46,
+      "readable_until": 15.84,
+      "exit": 16,
+      "min_hold": 2,
+      "bounds": {
+        "x": 115,
+        "y": 252,
+        "width": 780,
+        "height": 172
+      }
+    },
+    {
+      "id": "policy",
+      "text": "家中直连，其他网络按规则分流",
+      "enter": 12.28,
+      "readable_from": 12.82,
+      "readable_until": 15.84,
+      "exit": 16,
+      "min_hold": 2.3,
+      "bounds": {
+        "x": 115,
+        "y": 485,
+        "width": 770,
+        "height": 299
+      }
+    },
+    {
+      "id": "select",
+      "text": "切换节点",
+      "enter": 16,
+      "readable_from": 16.4,
+      "readable_until": 19.8,
+      "exit": 20,
+      "min_hold": 2,
+      "bounds": {
+        "x": 113,
+        "y": 348,
+        "width": 725,
+        "height": 182
+      }
+    },
+    {
+      "id": "save",
+      "text": "保留上次选择",
+      "enter": 16.38,
+      "readable_from": 16.8,
+      "readable_until": 19.8,
+      "exit": 20,
+      "min_hold": 2,
+      "bounds": {
+        "x": 113,
+        "y": 590,
+        "width": 740,
+        "height": 168
+      }
+    },
+    {
+      "id": "sub",
+      "text": "公网 HTTPS 订阅",
+      "enter": 20,
+      "readable_from": 20.29,
+      "readable_until": 23.9,
+      "exit": 24,
+      "min_hold": 3,
+      "bounds": {
+        "x": 120,
+        "y": 258,
+        "width": 672,
+        "height": 98
+      }
+    },
+    {
+      "id": "failed",
+      "text": "直连失败",
+      "enter": 20.18,
+      "readable_from": 20.56,
+      "readable_until": 21.73,
+      "exit": 21.91,
+      "min_hold": 1,
+      "bounds": {
+        "x": 120,
+        "y": 407,
+        "width": 670,
+        "height": 241
+      }
+    },
+    {
+      "id": "recover",
+      "text": "本地代理可用时，重试一次",
+      "enter": 21.77,
+      "readable_from": 22.13,
+      "readable_until": 23.9,
+      "exit": 24,
+      "min_hold": 1.7,
+      "bounds": {
+        "x": 114,
+        "y": 410,
+        "width": 690,
+        "height": 310
+      }
+    },
+    {
+      "id": "hero",
+      "text": "一台手机，多条路线",
+      "enter": 25.32,
+      "readable_from": 25.93,
+      "readable_until": 27.85,
+      "exit": 28,
+      "min_hold": 1.65,
+      "bounds": {
+        "x": 175,
+        "y": 298,
+        "width": 732,
+        "height": 478
+      }
+    },
+    {
+      "id": "brand",
+      "text": "MagicNet",
+      "enter": 28,
+      "readable_from": 28.6,
+      "readable_until": 32,
+      "exit": 32,
+      "min_hold": 3,
+      "bounds": {
+        "x": 300,
+        "y": 281,
+        "width": 1320,
+        "height": 399
+      }
+    },
+    {
+      "id": "managers",
+      "text": "Magisk / KernelSU / APatch",
+      "enter": 28.48,
+      "readable_from": 28.97,
+      "readable_until": 32,
+      "exit": 32,
+      "min_hold": 2.6,
+      "bounds": {
+        "x": 270,
+        "y": 690,
+        "width": 1380,
+        "height": 174
+      }
+    }
+  ]
+}

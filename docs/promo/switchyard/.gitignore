@@ -1,0 +1,8 @@
+/draft/
+/frames/
+/__pycache__/
+*.so
+*.wav
+*.gif
+*.mp4
+/testboard.jpg
