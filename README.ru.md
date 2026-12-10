@@ -2,9 +2,13 @@
 
 Управление сетью на Android с root/arm64: подписки, маршрутизация приложений и доменов, DNS, TUN/eBPF и многоязычный веб-интерфейс.
 
+<a href="https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-09-signal-v1/magicnet-signal-film.mp4"><img src="https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-09-signal-v1/magicnet-signal-preview.gif" alt="MagicNet: пути сигнала и управление маршрутами приложений. Открыть полный ролик." width="100%" /></a>
+
+[Скачать MP4](https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-09-signal-v1/magicnet-signal-film.mp4) · [Исходники ролика](docs/promo/signal-film/)
+
 [Основное руководство](README.md) · [English](README.en.md) · [Исходники](https://github.com/LIghtJUNction/magicnet-android)
 
-Версия рецепта: 0.3.45; текущий gitlink: `465457bbb72e98abd9f0133beb189efb1d6161b5`; текущий выпуск Android: [v1.9.6 / 10624](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.6). [Установка и изменения](docs/releases/v1.9.6.md).
+Версия рецепта: 0.3.47; текущий gitlink: `faf48e5e18f9745c29c96b6d8b66cb29d5c3f1f0`; текущий выпуск Android: [v1.9.7 / 10625](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.7). [Установка и изменения](docs/releases/v1.9.7.md).
 
 Основной репозиторий хранит Markdown-контракты продукта; `generated/magicnet-android/` закрепляет реализацию отдельным Git-подмодулем. Начните с [требований](recipes/magicnet/BUILD_PROMPT.md), [приёмки](recipes/magicnet/ACCEPTANCE.md) и [проверок](recipes/magicnet/VERIFICATION.md). Независимое восстановление начинается в пустом каталоге и использует полный набор рецептов. Исходники, секреты и данные устройства не входят в архив рецептов.
 

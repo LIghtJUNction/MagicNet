@@ -198,3 +198,60 @@ Android 源码 `465457bbb72e98abd9f0133beb189efb1d6161b5`。主机 DNS 配置、
 ## 主仓源码入口整理
 
 移除两个独立候选的子模块登记及配方入口。主仓 `generated/` 只跟踪 `magicnet-android` 的固定提交。Recipkg check、归档检查和完整 build prompt 核对通过，闭包仍为八包与 62 个 Markdown 文件。
+
+## 2026-12-09 省电配置试用
+
+实现固定到 `b2510c8a4fa6a8dd8ef3b4140ced0be197029370`，沿用 sing-box
+`3a155d21872b22e6b9b75326c98d11f7ff159a2e`。主/链式受管自动组由 3 分钟
+改为 10 分钟，配置扫描由 15 秒改为 60 秒。说明见
+[省电配置](../../generated/magicnet-android/docs/power-saving.md)。
+
+开发机从固定源码和已有缓存构建同版 Linux 核心；service-selectors、singbox-chain、
+anthropic-routing 三组回归通过，包含真实核心校验和本地实际转发。新增覆盖旧 3 分钟
+缓存离线就绪、非法周期拒绝、受管组迁移、自定义组与选择保留。五个生产 Shell 文件
+的针对性 ShellCheck 和 diff 检查通过。
+
+真实 fswatch 集成中，Bash/sh 与 util-linux/BusyBox 的四种组合，以及 BusyBox shell
+配合 BusyBox backend 均通过。该主机的 standalone BusyBox shell 会将裸 `flock`
+解析为内部 applet，强制 util-linux backend 的组合因此拒绝 `-E`；该组合未通过。
+主机缺少 mksh，要求 mksh 的完整 lifecycle 脚本未执行。设备使用实际自带 Shell 和
+已安装框架完成启动及 60 秒 worker 间隔回读，宿主环境限制与设备结果分别记录。
+
+一台 Android root/arm64 手机在已安装的 v1.9.6 / 10624 上应用了五个文本脚本补丁。
+应用前以设备核心校验私密候选，再调用现有 `cli config apply` 与监督器入口。
+实际主自动组为 10m/10m、25 个成员，四个 AI 自动组继续 10m/10m；
+懒启动保持启用，运行中的配置监视器为 60 秒。核心已重新加载，
+overall/dataplane readiness 均为 true；严格联网检查主目标 HTTP 204，
+secondary 和 mixed 路径均 online。订阅、已保存选择及覆写内容保持。
+
+主仓完成 check → pack → 归档 check → build，8 个包、62 份 Markdown 的闭包与完整提示词通过校验；固定源码、三语 README 和复用工作流一致。
+
+本轮公开 Release 和 update.json 仍为 v1.9.6，设备使用上述文本配置补丁；
+源码默认值、配方与固定工作流同步供后续正式构建使用。手机检查时接电，
+本轮没有断电长时间续航对照。240→60 次/小时扫描与 20→6 轮/小时测速
+是持续运行时的调度频率计算；电池改善百分比需独立续航对照。
+
+2026-12-09 07:50 CST：源仓构建 [48185482704](https://github.com/LIghtJUNction/magicnet-android/actions/runs/48185482704) 的 fake-magisk-smoke.sh 第 1251 行仍断言旧 3m 周期。提交 `614a8feaeac41d8c1addc7604fbcdf08d6fd4fdc` 仅同步该断言为 10m；使用真实生成及归一化函数输出的合成 VLESS 配置执行完整 jq 断言，旧版退出 1、新版退出 0。bash -n 和 diff 检查通过。完整打包 smoke 尚未复验；无设备配置变更。
+
+
+## 2026-12-09 订阅 DNS 与失败恢复（#464，发布前）
+
+实现固定到 [`a76cc0eaf7b8039c570701a88d983a5cf6c53a9b`](https://github.com/LIghtJUNction/magicnet-android/commit/a76cc0eaf7b8039c570701a88d983a5cf6c53a9b)。普通公网 HTTPS 来源的系统解析最多使用 3 秒；失败或地址集合不合格时，在原 DNS 与来源总预算内使用固定 AliDNS HTTPS 引导解析。A 与 AAAA 整组校验、原主机 TLS、逐跳授权和完整事务保留。安全清空信任策略后可回到默认公网路径，显式可信内网路径保持原解析。
+
+开发机最终通过 10 项真实 HTTPS 网络回归、9 组引导解析回归和 15 项可信来源回归，以及订阅用量脚本；最终源码文本检查覆盖 869 个跟踪文件。引导夹具使用实际 TLS 请求，覆盖系统解析失败与特殊地址、完整 A/AAAA、TLS 拒绝、预算和隐私边界、清空与异常信任文件；这些结果验证的是受控宿主网络条件。另以原始 Location authority 覆盖用户名、用户名密码和 scheme-relative userinfo 拒绝，并保留路径中的合法 @；原始响应头未作为公开证据保存。
+
+WebUI 的 subscription-failure、subscription-state、i18n 三组单元测试合计 13 项通过。subscription-recovery 与 subscription-sources 的失败场景分别在 320px 窄屏和桌面运行，共 8 项 Playwright 回归通过：读取失败保留草稿、下载阶段说明与来源编辑、重试当前 URL 草稿及空草稿禁用、本地失败重新选择文件。npm run typecheck 与生产构建通过；构建保留既有 bundle 体积提示。
+
+发行快照改为 release-run-<run_id> 辅助标签，准备发布不增加分支。scripts/test-release-plan.py 的 43 项宿主回归通过，包括远程分支集合保持、恢复身份检查及拒绝普通快进改写已有标签。业务配方升级为 magicnet 0.3.47、runtime 0.1.27、control 0.2.17、webui 0.2.19、delivery 0.2.14；首次完整 check、pack、归档 check 与提示词 build 通过，闭包为 8 个包、62 份 Markdown，LOCK 在打包时重新生成。最终 gitlink 提交后的活动固定点校验已通过。
+
+本轮没有复现反馈者的原始订阅和设备环境，也没有新增物理手机或 Android WebView 验收。上述浏览器与真实 TLS 宿主结果不替代设备证据；正式发布的质量、构建、Android 和资产报告按同一固定源码独立核对。发布前稳定入口仍指向 v1.9.6，v1.9.7 的软件身份与稳定索引由正式发布事务推进。
+
+## 2026-12-10 订阅导入修复正式发布（v1.9.7）
+
+[v1.9.7 / 10625](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.7) 已正式发布。实现固定到 `faf48e5e18f9745c29c96b6d8b66cb29d5c3f1f0`，发行配方快照为 `f600af416ce572dd2933874d24bf1e521bfc0b99`。[发布运行 48329846593](https://github.com/LIghtJUNction/MagicNet/actions/runs/48329846593) 的构建、完整质量检查、Android Simulation Gate、资产验证和发布均成功。
+
+最终源码保留分阶段失败说明、当前草稿重试和本地文件重新选择，并仅在已有配置时提示“当前仍保留原有配置”。开发机复核通过 12 个浅色/深色与六视口组合、8 个失败恢复场景和 13 项相关单元测试，类型检查及生产构建通过。正式质量检查中的 rust-fmt、rust-clippy、rust-test、Shell、组件、webui-check 和全量 webui-browser 均通过；Android 15 / KernelSU / x86_64 模拟器验收通过。验证范围为受控网络、浏览器和 Android 模拟器。
+
+发布后独立核对了 20 个已上传资产：SHA256SUMS 的 19 条记录与相应资产的 GitHub SHA-256 digest 完全一致；清单自身及 build-source.json、发布 update.json 的内容摘要也与 API 一致。build-source.json 的源码、配方、版本和版本码与正式标签一致，普通安装包、离线完整包及 latest 入口均指向 v1.9.7。
+
+主线三语 README 与稳定 update.json 已同步 v1.9.7 / 10625；最终固定点检查使用同一源码，配方闭包保持 8 个包、62 份 Markdown。

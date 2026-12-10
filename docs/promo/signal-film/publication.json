@@ -1,0 +1,45 @@
+{
+  "release_url": "https://github.com/LIghtJUNction/MagicNet/releases/tag/promo-2026-12-09-signal-v1",
+  "tag": "promo-2026-12-09-signal-v1",
+  "draft": false,
+  "assets": [
+    {
+      "name": "magicnet-signal-film.mp4",
+      "size": 8926754,
+      "browser_download_url": "https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-09-signal-v1/magicnet-signal-film.mp4",
+      "digest": "sha256:6a1de4a53c4ded62273e95834260b2912289067c37588e74f5323424d32e5d09",
+      "state": "uploaded"
+    },
+    {
+      "name": "magicnet-signal-poster.jpg",
+      "size": 107215,
+      "browser_download_url": "https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-09-signal-v1/magicnet-signal-poster.jpg",
+      "digest": "sha256:88aacb1f9e208a602181d89417efcb0f743f404f500da0c254782bfd1ccaa1b6",
+      "state": "uploaded"
+    },
+    {
+      "name": "magicnet-signal-preview.gif",
+      "size": 5634380,
+      "browser_download_url": "https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-09-signal-v1/magicnet-signal-preview.gif",
+      "digest": "sha256:a1b9738b0da48049ab2621dbcecd8373c45f7637563adf498988c9e40017755d",
+      "state": "uploaded"
+    }
+  ],
+  "verification": {
+    "readme_commit": "b461ff230c05385f2ae47fdbf71d9f1a72329eca",
+    "readmes": [
+      "README.md",
+      "README.en.md",
+      "README.ru.md"
+    ],
+    "full_width_image": true,
+    "mp4_href_checked": true,
+    "gif_public_status": 200,
+    "gif_frames": 96,
+    "gif_duration_seconds": 6.0,
+    "gif_infinite_loop": true,
+    "all_public_downloads_match_delivery_sha256": true,
+    "live_readme_animation_observed": true,
+    "browser_url": "https://github.com/LIghtJUNction/MagicNet#film"
+  }
+}

@@ -61,3 +61,8 @@
 1. 使用引号、反斜线、中文、换行与制表符检查共享编码器的 text/csv/lines；逐个运行可用 awk 实现，断言退出码及解析后的实际内容，并单独记录目标 Android awk。宿主通过不能替代设备记录。
 2. 合成 1 个 VMess 与 2 个正常标签 legacy SS（含标准/URL-safe Base64、有/无 padding）；原生语义计数为 3，SS 的服务器、数值端口、aes-256-gcm 与假密码完整。令转换器仍退出零但把两个 SS 输出为端口 0 或空认证，必须拒绝该转换并由完整原生回退保留 3 个节点；原生不支持整批语义时保留旧配置。
 3. 在原生下界未知的输入中分别注入端口 0、空 method、空 password 的普通 SS，与有效 VMess 混合仍拒绝；同样坏字段用于既有公告“剩余流量”、保留名 proxy 或 magicnet-chain- 生成名时，保留有效节点并沿用原过滤。direct/selector 不当作协议节点检查。记录原始、有效、过滤后与导入数量，不把不同阶段的计数混用。
+
+## 0.2.17 订阅恢复接口
+
+1. 以 fetch、convert、validate、activate、prepare、commit、interrupted 和未知阶段生成既有 sub.status；核对 schema=1、命令、能力和脱敏字段保持，私密 canary 不进入公共 JSON。WebUI 的详细下一步来自本地阶段映射，不依赖新增原因字段。
+2. 执行 trust clear 后验证空策略保留原锁与权限，check-source 不发 DNS；将最终文件或父目录改为不安全路径，再执行普通来源检查，必须按原读取语义拒绝。对正常清空与非空显式授权做 runtime SUB-A31 联合验收，确认内网名称不会进入公网引导解析。

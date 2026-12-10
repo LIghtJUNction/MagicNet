@@ -3,8 +3,8 @@
   <h1>MagicNet</h1>
   <p>A transparent networking control plane for rooted Android.</p>
 
-  [![Android release](https://img.shields.io/badge/Android-v1.9.6%20%2F%2010624-111111?style=flat-square&logo=android)](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.6)
-  [![Recipe](https://img.shields.io/badge/recipe-0.3.45-111111?style=flat-square)](recipes/magicnet/BUILD_PROMPT.md)
+  [![Android release](https://img.shields.io/badge/Android-v1.9.7%20%2F%2010625-111111?style=flat-square&logo=android)](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.7)
+  [![Recipe](https://img.shields.io/badge/recipe-0.3.47-111111?style=flat-square)](recipes/magicnet/BUILD_PROMPT.md)
   [![License](https://img.shields.io/github/license/LIghtJUNction/MagicNet?style=flat-square)](LICENSE)
 
   [English](README.en.md) · [Русский](README.ru.md) · [Download](https://github.com/LIghtJUNction/MagicNet/releases) · [Evidence](recipes/magicnet/VERIFICATION.md)
@@ -12,11 +12,17 @@
 
 MagicNet manages subscriptions, app/domain/Wi-Fi/hotspot routing, DNS, selectors and Tailscale through a multilingual web console and CLI. It supports explicit `tun|ebpf` modes, defaults to TUN, and packages a sing-box-compatible runtime for Android root/arm64 with Magisk, KernelSU or APatch.
 
+## Film
+
+<a href="https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-09-signal-v1/magicnet-signal-film.mp4"><img src="https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-09-signal-v1/magicnet-signal-preview.gif" alt="MagicNet: signal paths become per-app Proxy, Direct and Bypass choices. Open the full film." width="100%" /></a>
+
+[Download MP4](https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-09-signal-v1/magicnet-signal-film.mp4) · [Animation source](docs/promo/signal-film/)
+
 ## Start here
 
 | Goal | Entry point |
 | --- | --- |
-| Install and use MagicNet | [Releases](https://github.com/LIghtJUNction/MagicNet/releases) and [v1.9.6 installation notes](docs/releases/v1.9.6.md) |
+| Install and use MagicNet | [Releases](https://github.com/LIghtJUNction/MagicNet/releases) and [v1.9.7 installation notes](docs/releases/v1.9.7.md) |
 | Build the maintained implementation | [Source repository](https://github.com/LIghtJUNction/magicnet-android) and [build guide](generated/magicnet-android/docs/build.md) |
 | Rebuild from requirements | [Product recipe](recipes/magicnet/BUILD_PROMPT.md) and [acceptance](recipes/magicnet/ACCEPTANCE.md) |
 | Publish a version | [Release guide](docs/releasing.md) |
@@ -25,9 +31,9 @@ MagicNet manages subscriptions, app/domain/Wi-Fi/hotspot routing, DNS, selectors
 
 | Layer | Current state |
 | --- | --- |
-| Published Android package | [`v1.9.6 / 10624`](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.6) |
-| Recipe | `0.3.45` |
-| Fixed implementation commit | `465457bbb72e98abd9f0133beb189efb1d6161b5` |
+| Published Android package | [`v1.9.7 / 10625`](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.7) |
+| Recipe | `0.3.47` |
+| Fixed implementation commit | `faf48e5e18f9745c29c96b6d8b66cb29d5c3f1f0` |
 | Fixed sing-box core | `3a155d21872b22e6b9b75326c98d11f7ff159a2e` / `1.15.0-alpha.13` |
 
 The recipe defines required behavior; the pinned source provides the maintained implementation; Releases provide installable artifacts. [Verification](recipes/magicnet/VERIFICATION.md) records source tests, package checks, Android emulator results and physical-device observations separately.

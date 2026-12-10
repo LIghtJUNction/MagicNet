@@ -1,0 +1,418 @@
+{
+  "duration": 20,
+  "sampleRate": 48000,
+  "tempoBpm": 96,
+  "peakDb": -3,
+  "fadeIn": 0.02,
+  "fadeOut": 0.35,
+  "seed": 1209,
+  "cues": [
+    {
+      "id": "deep-current",
+      "stem": "music",
+      "voice": "sine",
+      "at": 0,
+      "duration": 7.95,
+      "gainDb": -25,
+      "attack": 0.5,
+      "release": 1.1,
+      "notes": [
+        38,
+        45
+      ]
+    },
+    {
+      "id": "upper-glass",
+      "stem": "music",
+      "voice": "triangle",
+      "at": 0.7,
+      "duration": 5.6,
+      "gainDb": -35,
+      "attack": 1.2,
+      "release": 1.5,
+      "pan": -0.18,
+      "notes": [
+        62,
+        69,
+        76
+      ]
+    },
+    {
+      "id": "air-entry",
+      "stem": "sfx",
+      "voice": "noise",
+      "at": 0,
+      "duration": 3.0,
+      "gainDb": -34,
+      "cutoffHz": 1800,
+      "attack": 0.65,
+      "release": 1.1,
+      "pan": 0.25
+    },
+    {
+      "id": "current-note-0",
+      "stem": "music",
+      "voice": "pluck",
+      "at": 0.3,
+      "duration": 1.3,
+      "gainDb": -23,
+      "decay": 0.32,
+      "pan": -0.3,
+      "attack": 0.006,
+      "release": 0.25,
+      "notes": [
+        62
+      ]
+    },
+    {
+      "id": "current-note-1",
+      "stem": "music",
+      "voice": "pluck",
+      "at": 1.05,
+      "duration": 1.2,
+      "gainDb": -27,
+      "decay": 0.32,
+      "pan": 0.3,
+      "attack": 0.006,
+      "release": 0.25,
+      "notes": [
+        69
+      ]
+    },
+    {
+      "id": "current-note-2",
+      "stem": "music",
+      "voice": "pluck",
+      "at": 2.3,
+      "duration": 0.9,
+      "gainDb": -27,
+      "decay": 0.32,
+      "pan": -0.3,
+      "attack": 0.006,
+      "release": 0.25,
+      "notes": [
+        65
+      ]
+    },
+    {
+      "id": "current-note-3",
+      "stem": "music",
+      "voice": "pluck",
+      "at": 3.0,
+      "duration": 1.1,
+      "gainDb": -23,
+      "decay": 0.32,
+      "pan": 0.3,
+      "attack": 0.006,
+      "release": 0.25,
+      "notes": [
+        74
+      ]
+    },
+    {
+      "id": "current-note-4",
+      "stem": "music",
+      "voice": "pluck",
+      "at": 3.7,
+      "duration": 0.9,
+      "gainDb": -27,
+      "decay": 0.32,
+      "pan": -0.3,
+      "attack": 0.006,
+      "release": 0.25,
+      "notes": [
+        69
+      ]
+    },
+    {
+      "id": "current-note-5",
+      "stem": "music",
+      "voice": "pluck",
+      "at": 4.5,
+      "duration": 1.5,
+      "gainDb": -27,
+      "decay": 0.32,
+      "pan": 0.3,
+      "attack": 0.006,
+      "release": 0.25,
+      "notes": [
+        62
+      ]
+    },
+    {
+      "id": "current-note-6",
+      "stem": "music",
+      "voice": "pluck",
+      "at": 5.1,
+      "duration": 1.0,
+      "gainDb": -23,
+      "decay": 0.32,
+      "pan": -0.3,
+      "attack": 0.006,
+      "release": 0.25,
+      "notes": [
+        65
+      ]
+    },
+    {
+      "id": "current-note-7",
+      "stem": "music",
+      "voice": "pluck",
+      "at": 5.85,
+      "duration": 1.0,
+      "gainDb": -27,
+      "decay": 0.32,
+      "pan": 0.3,
+      "attack": 0.006,
+      "release": 0.25,
+      "notes": [
+        72
+      ]
+    },
+    {
+      "id": "current-note-8",
+      "stem": "music",
+      "voice": "pluck",
+      "at": 6.5,
+      "duration": 1.25,
+      "gainDb": -27,
+      "decay": 0.32,
+      "pan": -0.3,
+      "attack": 0.006,
+      "release": 0.25,
+      "notes": [
+        69
+      ]
+    },
+    {
+      "id": "current-note-9",
+      "stem": "music",
+      "voice": "pluck",
+      "at": 7.3,
+      "duration": 0.7,
+      "gainDb": -23,
+      "decay": 0.32,
+      "pan": 0.3,
+      "attack": 0.006,
+      "release": 0.25,
+      "notes": [
+        76
+      ]
+    },
+    {
+      "id": "pulse-0",
+      "stem": "sfx",
+      "voice": "kick",
+      "at": 0,
+      "duration": 0.56,
+      "gainDb": -20,
+      "decay": 0.18,
+      "attack": 0.002,
+      "release": 0.2,
+      "notes": [
+        42
+      ]
+    },
+    {
+      "id": "pulse-1",
+      "stem": "sfx",
+      "voice": "kick",
+      "at": 3,
+      "duration": 0.56,
+      "gainDb": -20,
+      "decay": 0.18,
+      "attack": 0.002,
+      "release": 0.2,
+      "notes": [
+        42
+      ]
+    },
+    {
+      "id": "pulse-2",
+      "stem": "sfx",
+      "voice": "kick",
+      "at": 4.5,
+      "duration": 0.56,
+      "gainDb": -20,
+      "decay": 0.18,
+      "attack": 0.002,
+      "release": 0.2,
+      "notes": [
+        42
+      ]
+    },
+    {
+      "id": "pulse-3",
+      "stem": "sfx",
+      "voice": "kick",
+      "at": 6.5,
+      "duration": 0.56,
+      "gainDb": -20,
+      "decay": 0.18,
+      "attack": 0.002,
+      "release": 0.2,
+      "notes": [
+        42
+      ]
+    },
+    {
+      "id": "pulse-4",
+      "stem": "sfx",
+      "voice": "kick",
+      "at": 8,
+      "duration": 0.56,
+      "gainDb": -20,
+      "decay": 0.18,
+      "attack": 0.002,
+      "release": 0.2,
+      "notes": [
+        42
+      ]
+    },
+    {
+      "id": "choice-low",
+      "stem": "music",
+      "voice": "triangle",
+      "at": 8,
+      "duration": 3,
+      "gainDb": -29,
+      "attack": 0.2,
+      "release": 0.7,
+      "notes": [
+        38,
+        50,
+        57
+      ]
+    },
+    {
+      "id": "route-0",
+      "stem": "sfx",
+      "voice": "bell",
+      "at": 8.5,
+      "duration": 1.5,
+      "gainDb": -26,
+      "decay": 0.35,
+      "attack": 0.004,
+      "release": 0.5,
+      "pan": -0.3,
+      "notes": [
+        62
+      ]
+    },
+    {
+      "id": "route-1",
+      "stem": "sfx",
+      "voice": "bell",
+      "at": 8.78,
+      "duration": 1.5,
+      "gainDb": -26,
+      "decay": 0.35,
+      "attack": 0.004,
+      "release": 0.5,
+      "pan": 0.0,
+      "notes": [
+        65
+      ]
+    },
+    {
+      "id": "route-2",
+      "stem": "sfx",
+      "voice": "bell",
+      "at": 9.08,
+      "duration": 1.5,
+      "gainDb": -26,
+      "decay": 0.35,
+      "attack": 0.004,
+      "release": 0.5,
+      "pan": 0.3,
+      "notes": [
+        69
+      ]
+    },
+    {
+      "id": "control-pad",
+      "stem": "music",
+      "voice": "sine",
+      "at": 10.95,
+      "duration": 4.05,
+      "gainDb": -32,
+      "attack": 0.5,
+      "release": 1.3,
+      "notes": [
+        43,
+        50,
+        57
+      ]
+    },
+    {
+      "id": "control-click",
+      "stem": "sfx",
+      "voice": "noise",
+      "at": 11,
+      "duration": 0.09,
+      "gainDb": -31,
+      "cutoffHz": 4200,
+      "attack": 0.002,
+      "release": 0.06
+    },
+    {
+      "id": "control-clarity",
+      "stem": "music",
+      "voice": "bell",
+      "at": 11,
+      "duration": 2.1,
+      "gainDb": -31,
+      "decay": 0.6,
+      "attack": 0.008,
+      "release": 0.9,
+      "notes": [
+        74,
+        81
+      ]
+    },
+    {
+      "id": "sigil-echo",
+      "stem": "music",
+      "voice": "pluck",
+      "at": 15,
+      "duration": 1.4,
+      "gainDb": -32,
+      "attack": 0.008,
+      "release": 0.8,
+      "decay": 0.4,
+      "notes": [
+        69
+      ]
+    },
+    {
+      "id": "identity-resolve",
+      "stem": "music",
+      "voice": "sine",
+      "at": 16.6,
+      "duration": 3.4,
+      "gainDb": -30,
+      "attack": 0.35,
+      "release": 1.65,
+      "notes": [
+        38,
+        50,
+        57,
+        62
+      ]
+    },
+    {
+      "id": "signature-glint",
+      "stem": "music",
+      "voice": "bell",
+      "at": 16.7,
+      "duration": 2.8,
+      "gainDb": -30,
+      "attack": 0.015,
+      "release": 1.7,
+      "decay": 0.8,
+      "notes": [
+        81
+      ]
+    }
+  ]
+}

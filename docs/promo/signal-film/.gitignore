@@ -1,0 +1,6 @@
+out/
+assets/real-ui/
+assets/*.png
+assets/*.txt
+__pycache__/
+src/__pycache__/

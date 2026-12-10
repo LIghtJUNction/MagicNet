@@ -1,0 +1,113 @@
+{
+  "title": "MagicNet — Routes in your hands",
+  "video": {
+    "duration": 20,
+    "fps": 24,
+    "width": 1920,
+    "height": 1080,
+    "audio": "required"
+  },
+  "concept": "A physical signal becomes an explicit choice, then resolves into the actual Android network control plane.",
+  "evidence": "All macro geometry is original illustrative CG. Interface is the released WebUI with fixture data, not a live-device recording.",
+  "shots": [
+    {
+      "id": "fiber",
+      "start": 0,
+      "end": 3,
+      "purpose": "A coherent blue signal travels inside a dense physical bundle; establish connection as the subject.",
+      "primary": "scientific-macro-cinema"
+    },
+    {
+      "id": "fiber-end",
+      "start": 3,
+      "end": 4.5,
+      "purpose": "A changed optical scale reveals individual inputs within the bundle.",
+      "primary": "scientific-macro-cinema"
+    },
+    {
+      "id": "terrain",
+      "start": 4.5,
+      "end": 6.5,
+      "purpose": "Paths span a dark architectural network surface; preserve forward motion across scale.",
+      "primary": "palette-led-montage"
+    },
+    {
+      "id": "slice",
+      "start": 6.5,
+      "end": 8,
+      "purpose": "Flatten the same directional flow into selected bounded channels.",
+      "primary": "palette-led-montage"
+    },
+    {
+      "id": "splitter",
+      "start": 8,
+      "end": 11,
+      "purpose": "One incoming flow separates into three deliberately chosen exit paths.",
+      "primary": "scientific-macro-cinema"
+    },
+    {
+      "id": "interface",
+      "start": 11,
+      "end": 15,
+      "purpose": "Resolve the metaphor into the actual application routing controls.",
+      "primary": "cursor-led-ui-demo"
+    },
+    {
+      "id": "sigil",
+      "start": 15,
+      "end": 16.5,
+      "purpose": "Reduce dense pathways to a small stable routing identity.",
+      "primary": "palette-led-montage"
+    },
+    {
+      "id": "brand",
+      "start": 16.5,
+      "end": 20,
+      "purpose": "Hold the product identity and project destination.",
+      "primary": "soft-type-reveals"
+    }
+  ],
+  "events": [
+    {
+      "id": "signal-entry",
+      "at": 0.3
+    },
+    {
+      "id": "fiber-cut",
+      "at": 3
+    },
+    {
+      "id": "scale-open",
+      "at": 4.5
+    },
+    {
+      "id": "plane-cut",
+      "at": 6.5
+    },
+    {
+      "id": "route-choice",
+      "at": 8.5
+    },
+    {
+      "id": "product-arrival",
+      "at": 11
+    },
+    {
+      "id": "density-release",
+      "at": 15
+    },
+    {
+      "id": "identity",
+      "at": 16.7
+    }
+  ],
+  "motion_skills": [
+    "motion-skills",
+    "scientific-macro-cinema",
+    "palette-led-montage",
+    "motion-sound-design",
+    "motion-soundtrack",
+    "github-video-embed"
+  ],
+  "color_pipeline": "Blender AgX display output; finishing and bounded remapping in sRGB display space; final Rec.709 tags."
+}

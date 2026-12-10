@@ -351,7 +351,7 @@ class ReleasePlanTest(unittest.TestCase):
         for kwargs, message in (({}, "Version must exceed"), ({"bump": "patch", "code": "123"}, "versionCode must exceed")):
             with self.subTest(kwargs=kwargs), self.assertRaisesRegex(ValueError, message):
                 PLANNER.prepare(self.root, "publish", **kwargs)
-        self.assertNotIn("refs/heads/release/", self.refs())
+        self.assertNotIn("refs/tags/release-run-", self.refs())
 
     def test_prepare_authorization_fails_before_any_remote_write(self):
         before = self.refs()
@@ -370,10 +370,13 @@ class ReleasePlanTest(unittest.TestCase):
 
     def test_snapshot_is_immutable_and_same_run_retry_preserves_selected_source(self):
         chosen = self.source_sha
+        branches = self.git(self.origin, "for-each-ref", "--format=%(refname) %(objectname)", "refs/heads/")
         selected, expected = self.prepare_publish(source_ref="main")
+        self.assertEqual(self.git(self.origin, "for-each-ref", "--format=%(refname) %(objectname)",
+                                  "refs/heads/"), branches)
         snapshot = expected["recipe_sha"]
         self.assertNotEqual(snapshot, self.base)
-        self.assertEqual(self.git(self.origin, "rev-parse", "release/run-8001"), snapshot)
+        self.assertEqual(self.git(self.origin, "rev-parse", "refs/tags/release-run-8001"), snapshot)
         self.assertEqual(self.git(self.origin, "rev-parse", "main"), self.base)
         self.assertEqual(self.git(self.root, "rev-parse", "HEAD^"), self.base)
         self.assertEqual(json.loads((self.root / RELEASE.PLAN_FILE).read_text()), selected)
@@ -386,6 +389,15 @@ class ReleasePlanTest(unittest.TestCase):
             resumed, resumed_expected = PLANNER.prepare(self.root, "publish", source_ref="main")
         self.assertEqual((resumed, resumed_expected), (selected, expected))
         self.assertEqual(self.git(self.source, "rev-parse", "HEAD"), chosen)
+        self.assertEqual(self.refs(), before)
+
+    def test_snapshot_tag_rejects_normal_fast_forward_update(self):
+        _, expected = self.prepare_publish()
+        snapshot = expected["recipe_sha"]
+        newer = PLANNER.snapshot_commit(self.root, snapshot, {"later.txt": "later"}, "Later commit")
+        before = self.refs()
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.git(self.root, "push", "origin", f"{newer}:refs/tags/release-run-8001")
         self.assertEqual(self.refs(), before)
 
     def test_publish_alternate_source_fails_before_snapshot_write(self):
@@ -414,7 +426,7 @@ class ReleasePlanTest(unittest.TestCase):
         forged = PLANNER.snapshot_commit(self.root, self.base,
             {RELEASE.PLAN_FILE: PLANNER.json_text(selected),
              "recipes/magicnet/BUILD_PROMPT.md": "stale snapshot"}, "Invalid snapshot")
-        self.git(self.root, "push", "--force", "origin", f"{forged}:refs/heads/release/run-8001")
+        self.git(self.root, "push", "--force", "origin", f"{forged}:refs/tags/release-run-8001")
         self.restart_plan()
         before = self.refs()
         with self.assertRaisesRegex(ValueError, "BUILD_PROMPT.md"):
@@ -428,7 +440,7 @@ class ReleasePlanTest(unittest.TestCase):
         files = self.live_pin_files(chosen)
         files[RELEASE.PLAN_FILE] = PLANNER.json_text(selected)
         forged = PLANNER.snapshot_commit(self.root, self.base, files, "Alternate snapshot", chosen)
-        self.git(self.root, "push", "--force", "origin", f"{forged}:refs/heads/release/run-8001")
+        self.git(self.root, "push", "--force", "origin", f"{forged}:refs/tags/release-run-8001")
         self.restart_plan()
         before = self.refs()
         with self.assertRaisesRegex(ValueError, "dispatched recipe gitlink"):
@@ -447,7 +459,7 @@ class ReleasePlanTest(unittest.TestCase):
         selected, expected = self.prepare_publish()
         forged = PLANNER.snapshot_commit(self.root, expected["recipe_sha"],
                                          {RELEASE.PLAN_FILE: PLANNER.json_text(selected)}, "Wrong snapshot parent")
-        self.git(self.root, "push", "origin", f"{forged}:refs/heads/release/run-8001")
+        self.git(self.root, "push", "--force", "origin", f"{forged}:refs/tags/release-run-8001")
         self.restart_plan()
         with self.assertRaisesRegex(ValueError, "parent differs"):
             PLANNER.prepare(self.root, "publish")

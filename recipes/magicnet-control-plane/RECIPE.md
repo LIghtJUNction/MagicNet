@@ -5,7 +5,7 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet-control-plane"
-version = "0.2.16"
+version = "0.2.17"
 kind = "software"
 description = "MagicNet 版本化 CLI、机器接口与认证 MCP"
 entry = "BUILD_PROMPT.md"
@@ -13,6 +13,8 @@ entry = "BUILD_PROMPT.md"
 [dependencies.runtime]
 source = "../magicnet-network-runtime"
 ~~~
+
+0.2.17 明确 C-SUB-002 的既有阶段字段用于失败恢复说明，C-SUB-009 清空策略的安全读取结果用于恢复默认公网解析。schema=1、命令、能力与私密边界保持。
 
 交付单一 CLI、schema-1 机器接口、认证 MCP 与文件状态面；进程、订阅和网络事务委托 runtime。[BUILD_PROMPT.md](BUILD_PROMPT.md) 索引人类、机器、订阅、诊断、MCP、状态与资源合同，[ACCEPTANCE.md](ACCEPTANCE.md) 定义验收。
 

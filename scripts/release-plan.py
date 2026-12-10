@@ -172,13 +172,13 @@ def prepare(root, mode, bump="none", version="", code="", source_ref="", prerele
     run_id = os.environ.get("GITHUB_RUN_ID", "1")
     inputs = dict(bump=bump, version=version, version_code=code, source_ref=source_ref,
                   prerelease=prerelease)
-    branch = f"refs/heads/release/run-{run_id}"
+    snapshot_ref = f"refs/tags/release-run-{run_id}"
     if mode == "publish":
         authorize(root, base)
         require(re.fullmatch(r"[1-9][0-9]*", run_id), "Invalid workflow run ID")
-        existing = git(root, "ls-remote", "origin", branch).split()
+        existing = git(root, "ls-remote", "origin", snapshot_ref).split()
         if existing:
-            git(root, "fetch", "--no-tags", "origin", branch)
+            git(root, "fetch", "--no-tags", "origin", snapshot_ref)
             saved = release.validate_selection(json.loads(git(root, "show", f"{existing[0]}:{PLAN}")))
             require(saved["base_sha"] == base and saved["run_id"] == run_id and saved["inputs"] == inputs,
                     "Existing release snapshot belongs to another request")
@@ -232,7 +232,7 @@ def prepare(root, mode, bump="none", version="", code="", source_ref="", prerele
                  notes_path: notes}
         commit = snapshot_commit(root, base, files, f"chore(release): prepare {target} (run {run_id})", selected_sha)
         verify_source_pins(lambda path: tree_text(root, commit, path), selected_sha)
-        git(root, "push", "origin", f"{commit}:{branch}")
+        git(root, "push", "origin", f"{commit}:{snapshot_ref}")
         git(root, "checkout", "--detach", commit)
         return selected, release.metadata(root)
     return selected, release.metadata(root, selected)

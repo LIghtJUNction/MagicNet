@@ -135,3 +135,9 @@ set/clear 不触发下载、重启、清空订阅来源或删除有效配置。�
 ## C-SUB-010 保留策略组
 
 `cli sub groups set on|off` 在订阅锁下原子保存下次拉取的意图，命令本身不拉取、不重启。设备本地 `sub.inspect` 增加可选布尔字段 `configuration.preserve_groups`，旧版缺少字段表示不提供此设置。公共状态不输出组名。
+
+## 0.2.17 既有接口的恢复语义
+
+C-SUB-002 的 last.result/last.phase 继续作为公共阶段事实，WebUI 将其映射为可操作的本地化说明。内部原因 token、私密 URL、响应正文和原始错误均不因此增加到公共结果；未知或仅后台失败时使用通用失败。保留 schema=1、现有 capabilities、命令和退出状态。
+
+C-SUB-009 的 trust clear 生成的空策略可让 runtime/SUB-019 恢复默认公网解析。判定必须结合当前 scheme/host/port 的安全 check-source 成功与最终普通、可读、非 symlink、零字节文件；不能以单一文件大小检查绕过父路径或授权验证。非空策略与异常文件继续交由原信任解析，显式可信内网来源不走公网 DNS。clear 本身仍不联网、不启动或重启服务。
