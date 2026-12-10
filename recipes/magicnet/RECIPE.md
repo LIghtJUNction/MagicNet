@@ -5,7 +5,7 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet"
-version = "0.3.47"
+version = "0.3.48"
 kind = "software"
 description = "MagicNet Android root 透明网络工作台"
 entry = "BUILD_PROMPT.md"
@@ -23,9 +23,11 @@ source = "../magicnet-module-delivery"
 source = "../software-quality"
 ~~~
 
+0.3.48 按 M94 同步 runtime 0.1.28。公网 HTTPS 订阅在直连传输失败后可以通过模块自己的本地监听重试一次。
+
 0.3.47 按 M93 同步 runtime 0.1.27、control 0.2.17 和 webui 0.2.19：普通公网订阅在系统 DNS 失败时使用有界 HTTPS 引导解析，失败界面按阶段说明下一步并保留当前草稿。delivery 0.2.14 用辅助标签固定发行快照，保留原质量和 Android 门禁。
 
-[BUILD_PROMPT.md](BUILD_PROMPT.md) 定义产品， [ACCEPTANCE.md](ACCEPTANCE.md) 定义 M01–M93。四个直接依赖组成八包 Markdown 闭包，源码和二进制不进入配方。
+[BUILD_PROMPT.md](BUILD_PROMPT.md) 定义产品， [ACCEPTANCE.md](ACCEPTANCE.md) 定义 M01–M94。四个直接依赖组成八包 Markdown 闭包，源码和二进制不进入配方。
 
 0.3.46 按 M92 和 runtime 0.1.26 减少后台测速与配置扫描，并保留旧缓存离线就绪。
 

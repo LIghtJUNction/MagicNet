@@ -5,7 +5,7 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet-network-runtime"
-version = "0.1.27"
+version = "0.1.28"
 kind = "software"
 description = "MagicNet Android 网络策略与可恢复运行时"
 entry = "BUILD_PROMPT.md"
@@ -16,6 +16,8 @@ source = "../magicnet-packet-engine"
 [dependencies.policy]
 source = "../magicnet-routing-policy"
 ~~~
+
+0.1.28 增加 SUB-020 和 SUB-A32，限制公网订阅的本地重试范围与次数。
 
 0.1.27 增加 SUB-019 与 SUB-A28–A31：普通公网 HTTPS 订阅在系统解析失败或返回特殊地址时使用固定 AliDNS HTTPS 引导解析，完整验证 A/AAAA 并保留 TLS、逐跳和总时限边界。清空信任清单恢复默认公网路径，显式可信来源沿用原授权解析。
 

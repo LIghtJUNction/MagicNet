@@ -1,8 +1,8 @@
 # 实现与发行验证
 
-## 2026-12-09 公网订阅导入回退
+## 2026-12-11 公网订阅重试
 
-实现位于 [magicnet-android#15](https://github.com/LIghtJUNction/magicnet-android/pull/15) 的 `50695f118feb6d5863e0f5803bc877bc2149b848`，目前只在 fork 上，规范远程还不能获取。因此这次不推进 gitlink，live pin 仍是 `465457bbb72e98abd9f0133beb189efb1d6161b5`。评审后的宿主 `scripts/test-subscription-fetch-policy.sh` 通过：无答案时只查询操作者提交的主机名，私网、超限和 IP 字面量按合同失败；传输失败只在模块持有的 `mixed-in` 上重试一次，并钉选已校验地址。HTTP 错误、自定义入站、无人持有的端口和环境代理不重试。没有真机复测，不能写成设备导入已通过。
+[实现 #15](https://github.com/LIghtJUNction/magicnet-android/pull/15) 合入 `e375159efd38085ae75654fe42dee1973a725faf`，沿用 v1.9.7 的 AliDNS 引导解析。宿主下载策略测试通过，真实回环套接字配合模拟进程归属和下载器，检查单次重试、双栈地址固定、其他进程占用和 HTTP 错误。另有 9 项引导解析和 10 项网络测试通过。未在真机上复现直连受阻的场景。
 
 ## 2026-11-30 订阅 404/410
 

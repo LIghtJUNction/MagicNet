@@ -1,13 +1,13 @@
-# 重建 MagicNet（配方 0.3.47）
+# 重建 MagicNet（配方 0.3.48）
 
-为 Android root 用户实现完整网络工作台：安装、订阅、应用/Wi-Fi/热点分流、节点、DNS、诊断与自动化控制。保留 [BEHAVIOR.md](BEHAVIOR.md) 的用户流程和 [ACCEPTANCE.md](ACCEPTANCE.md) 的 M01–M93；交付可运行产品。
+为 Android root 用户实现完整网络工作台：安装、订阅、应用/Wi-Fi/热点分流、节点、DNS、诊断与自动化控制。保留 [BEHAVIOR.md](BEHAVIOR.md) 的用户流程和 [ACCEPTANCE.md](ACCEPTANCE.md) 的 M01–M94；交付可运行产品。
 
 ## 平台、材料与布局
 
 - 生产目标为 Android root/arm64，支持 Magisk、KernelSU、APatch；WebUI 使用模块管理器的 WebView/浏览器桥。Linux 与 x86_64 模拟器用于开发验证。最低 Android/WebView 版本未知；Java 桥的 API 26 目标不构成全产品兼容承诺。
 - 语言、框架由实现者按特权边界、协议兼容和维护成本选择。WebUI 保留 zh-CN/en/ru；安装向导和菜单保留已有中、英、俄、日、韩及回退。机器 token、参数、配置和日志不翻译。
 - 项目名保持 MagicNet。`recipes/` 为主要输入；实现放在独立小写连字符源码仓库，并以同名固定子模块接入 `generated/`。跟踪 `.gitmodules` 和 gitlink，不向容器提交普通源码。
-- 当前维护实现为 `LIghtJUNction/magicnet-android@faf48e5e18f9745c29c96b6d8b66cb29d5c3f1f0`；全部固定依赖见 [DEPENDENCIES.md](DEPENDENCIES.md)，来源归属见 [PROVENANCE.md](PROVENANCE.md)。源码和观察 checkout 不属于 Recipkg 依赖或归档负载。
+- 当前维护实现为 `LIghtJUNction/magicnet-android@e375159efd38085ae75654fe42dee1973a725faf`；全部固定依赖见 [DEPENDENCIES.md](DEPENDENCIES.md)，来源归属见 [PROVENANCE.md](PROVENANCE.md)。源码和观察 checkout 不属于 Recipkg 依赖或归档负载。
 - 完整阅读本文件、BEHAVIOR、ACCEPTANCE、FEEDBACK、SOURCE_AUDIT、PERFORMANCE、REWRITE_CONTRACT、PROVENANCE、DEPENDENCIES、LICENSE，以及四个直接依赖和所有递归依赖的全部 Markdown。归档按 alias 展开，完整闭包为八包。
 
 ## 依赖与合同入口
@@ -178,3 +178,7 @@ WebUI/CLI 立即应用保留；正常联网检查与 TUN 路由恢复周期保�
 普通公网 HTTPS 订阅在系统 DNS 失败、超时或返回非公网地址集合时，按 runtime/SUB-019 使用固定 AliDNS HTTPS 引导解析。系统解析最多占用 3 秒，为同一解析总预算内的 A/AAAA 查询留出空间；全部返回地址通过校验后才固定连接，继续验证原主机 TLS 与每次跳转。DNS 请求只携带主机名和查询类型，不携带订阅路径、query 或 token。明确授权的来源保持原 trust 解析路径，安全清空信任策略后恢复默认公网路径。
 
 WebUI 按 UI-SUB-014 将既有 lastResult/lastPhase 译为中英俄的阶段说明和下一步。失败后可检查来源、重试当前未保存 URL 草稿或重新选择本地文件；空草稿不能误触清空，原队列与读取门控继续生效。错误区和更新记录不显示内部原因 token、订阅 URL 或原始响应。新解析成功仅证明取得可用地址，下载、转换、配置校验、激活与真实联网各自按原证据判断。
+
+## 公网订阅的单次重试（M94）
+
+按 runtime SUB-020 执行。直连传输失败、剩余时间充足且模块持有受管 mixed-in 时，通过本地 SOCKS5 重试一次。与 M93 共用地址校验和截止时间，沿用现有界面与缓存规则。
