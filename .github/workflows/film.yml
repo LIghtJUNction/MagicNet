@@ -1,0 +1,48 @@
+name: Render the MagicNet film
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  film:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    defaults:
+      run:
+        working-directory: docs/promo/switchyard
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install rendering dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fontconfig fonts-inter fonts-noto-cjk \
+            python3-pil python3-numpy python3-opencv python3-scipy python3-soundfile
+          fc-match 'Inter:style=Bold'
+          fc-match 'Noto Sans CJK SC:style=Bold'
+      - name: Render the scene and synthesize the soundtrack
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          STUDIO_WORKERS: "4"
+        run: |
+          sh build.sh
+          /usr/bin/python3 score.py --plan plan.json
+          /usr/bin/python3 render.py final
+      - name: Encode and review delivery files
+        run: |
+          /usr/bin/python3 finish.py final
+          /usr/bin/python3 verify.py
+          sh preview.sh
+          sha256sum magicnet-switchyard.mp4 magicnet-switchyard-preview.gif
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: magicnet-switchyard
+          path: |
+            docs/promo/switchyard/magicnet-switchyard.mp4
+            docs/promo/switchyard/magicnet-switchyard-preview.gif
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
