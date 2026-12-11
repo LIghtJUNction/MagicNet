@@ -115,3 +115,5 @@ Android ELF 正反控制：可用的 Android 动态链接、静态 EXEC 和静�
 | 目录逃逸、重复项、许可证符号链接、类型/mode 异常或哈希不符 | 原拒绝条件保持有效，验证失败前不激活包或改变已安装配置。 |
 
 分别记录更新器预检、安装器校验与 KernelSU 官方完整包升级结果。
+
+用 v1.8.0 默认的 MagicSingBox 提交 `e4ecf47499c35bf25e10d04257a21a4f7975ebad` 和 config.json 的 SHA-256 `eeffe5b7540c6a2f92629ba95a2488efcbcde553d9f70035d3e2ae8ecb65edbf` 验证迁移。再次执行时文件内容不变。对每个旧版本都要验证替换为自定义摘要后保持原设置。

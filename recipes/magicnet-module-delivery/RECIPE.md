@@ -5,7 +5,7 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet-module-delivery"
-version = "0.2.16"
+version = "0.2.17"
 kind = "software"
 description = "MagicNet 模块安装、组件分发与安全更新"
 entry = "BUILD_PROMPT.md"
@@ -36,3 +36,5 @@ entry = "BUILD_PROMPT.md"
 2026-10-29 本轮读取固定 v1.8.0 源码 0dca28dd984d82333707cbf4b222596934b4d847 并补齐重建合同；来源与实际验证见根 SOURCE_AUDIT.md、PROVENANCE.md、VERIFICATION.md。本次配方升级不表示 Android 实现已修复或已发布。
 
 0.2.16 统一 Rust 更新器和 Go 安装器的 curl 许可证规则；正式构建须校验实际 core ZIP，兼容旧更新器的官方完整包升级流程。
+
+0.2.17 识别 v1.8.0 的官方模板提交和摘要，校验自定义摘要保持不变。

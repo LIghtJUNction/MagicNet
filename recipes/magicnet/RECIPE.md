@@ -5,7 +5,7 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet"
-version = "0.3.52"
+version = "0.3.53"
 kind = "software"
 description = "MagicNet Android root 透明网络工作台"
 entry = "BUILD_PROMPT.md"
@@ -68,3 +68,5 @@ source = "../software-quality"
 0.3.51 同步 control 0.2.20 与 delivery 0.2.16，统一 curl 许可证归属校验，并将本次生成的 core ZIP 纳入更新器预检门禁。
 
 0.3.52 同步国内 Android 联网检测规则和自动恢复的清单复用，校验本次启动的状态。
+
+0.3.53 补齐 v1.8.0 默认模板升级路径，保留自定义模板来源。
