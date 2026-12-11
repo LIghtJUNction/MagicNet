@@ -60,7 +60,7 @@
 <details>
 <summary>Для ИИ и разработчиков · исходники, сборки и проверки</summary>
 
-Версия рецепта: 0.3.51; текущий gitlink: `90d70ea76d77d7cbcb340eeee4b3206c537356e8`; текущий выпуск Android: [v1.9.11 / 10629](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.11). [Установка и изменения](docs/releases/v1.9.11.md).
+Версия рецепта: 0.3.52; текущий gitlink: `0b5de03340fcb25fbb2e412c8ef35ed4a6b85157`; текущий выпуск Android: [v1.9.11 / 10629](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.11). [Установка и изменения](docs/releases/v1.9.11.md).
 
 Основной репозиторий хранит Markdown-контракты продукта; `generated/magicnet-android/` закрепляет реализацию отдельным Git-подмодулем. Начните с [требований](recipes/magicnet/BUILD_PROMPT.md), [приёмки](recipes/magicnet/ACCEPTANCE.md) и [проверок](recipes/magicnet/VERIFICATION.md). Независимое восстановление начинается в пустом каталоге и использует полный набор рецептов. Исходники, секреты и данные устройства не входят в архив рецептов.
 

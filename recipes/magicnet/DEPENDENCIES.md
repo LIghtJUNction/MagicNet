@@ -4,12 +4,12 @@
 
 | 包 | 版本 | 职责 |
 | --- | --- | --- |
-| magicnet | 0.3.51 | 产品集成、M01–M97 与完整验收 |
-| magicnet-control-plane | 0.2.20 | CLI/JSON/MCP、文件状态、本地面板就绪与诊断 |
+| magicnet | 0.3.52 | 产品集成、M01–M97 与完整验收 |
+| magicnet-control-plane | 0.2.21 | CLI/JSON/MCP、文件状态、本地面板就绪与诊断 |
 | magicnet-network-runtime | 0.1.30 | 订阅事务、生命周期、退出后清理与低频联网检查 |
 | magicnet-web-console | 0.2.21 | 首页首屏快捷入口、模态快捷键、日常导航与设备操作 |
 | magicnet-packet-engine | 0.2.4 | 协议、Encryption、连接清理与原生 TUN |
-| magicnet-routing-policy | 0.2.7 | 路由次序、指定拒绝目标、教育分类与 DNS 出口 |
+| magicnet-routing-policy | 0.2.8 | 路由次序、指定拒绝目标、教育分类与 DNS 出口 |
 | magicnet-module-delivery | 0.2.16 | 安装升级、组件、版本选择、构建和正式发布 |
 | software-quality | 0.1.0 | 设计、代码质量、性能证据与工程合同 |
 
@@ -29,7 +29,7 @@ WebUI 的静态路径、简化导航和公共视觉组件沿用 schema=1 机器�
 
 ## 维护实现的固定来源
 
-`generated/magicnet-android/` 固定独立源码仓库 [LIghtJUNction/magicnet-android](https://github.com/LIghtJUNction/magicnet-android) 的实现提交 `90d70ea76d77d7cbcb340eeee4b3206c537356e8`，tree `c0c2746c5323eae73a30ec307175bc5e7b401bf9`。gitlink、可复用工作流和三语 README 使用同一固定值；既有严格联网检查与选择补偿的验证见[连接恢复验收](../../docs/connectivity-recovery-2026-11-18.md)。历史 2026-11-15 的七次增量提交修复 watcher 生命周期、分流编辑、TUN 冲突观察、配置事务及卸载中断恢复，完整复现、七个提交和验证范围见[11-15 检查报告](../../docs/comprehensive-audit-2026-11-15.md)与 [VERIFICATION.md](VERIFICATION.md)。
+`generated/magicnet-android/` 固定独立源码仓库 [LIghtJUNction/magicnet-android](https://github.com/LIghtJUNction/magicnet-android) 的实现提交 `0b5de03340fcb25fbb2e412c8ef35ed4a6b85157`，tree `8debc87a6e27806bbd1dcddcbecce31c40400c3b`。gitlink、可复用工作流和三语 README 使用同一固定值；既有严格联网检查与选择补偿的验证见[连接恢复验收](../../docs/connectivity-recovery-2026-11-18.md)。历史 2026-11-15 的七次增量提交修复 watcher 生命周期、分流编辑、TUN 冲突观察、配置事务及卸载中断恢复，完整复现、七个提交和验证范围见[11-15 检查报告](../../docs/comprehensive-audit-2026-11-15.md)与 [VERIFICATION.md](VERIFICATION.md)。
 
 11-15 检查从源码 `73722038ab527c8d9926bc2ab532ba212bfab31e` 继续，保留此前已合入的可信本地订阅、克制 WebUI、规则次序、mDNS 和固定发行资产。此前 `af72e043` 及其对应 PR/构建/Android 结果继续按原始身份保存在 [VERIFICATION.md](VERIFICATION.md)，不用于替代本轮验证。
 
@@ -40,13 +40,13 @@ WebUI 的静态路径、简化导航和公共视觉组件沿用 schema=1 机器�
 | 源码子模块 | 固定提交 |
 | --- | --- |
 | sing-box | `3a155d21872b22e6b9b75326c98d11f7ff159a2e` |
-| MagicSingBox 默认模板 | `da3d375d024e0982265bc67c48a87de7bb4f9424` |
+| MagicSingBox 默认模板 | `4c0fbdec48a623bcca8219c6c118191ef537a5ef` |
 | MagicNetRules（配方 0.3.40 目标） | `e7aa2143b841512f2009917289c29cb11549d3c9` |
 | kamfw | `a7788737b938a9ed930645befe2526b626999a22` |
 | KamHooks | `13cff0dc1f30d8d0842e563008c7e2712233243f` |
 | KamModuleX | `f21050a31c33f0ebcbf429af3056ec43c1b816ef` |
 
-模板 `config.json` SHA-256 为 `fe741b83040191dfeca2543c6bd630d92b06a3e6e373506a2ee32cc87fc8c9b8`。默认业务 DNS 经 proxy，节点域名使用引导解析；只迁移精确旧官方 pin，自定义 repo/ref/digest 保留。规则与完整次序由 policy/POLICY_INVENTORY 定义，历史 Voice 数据不得重新引入。`.local` 与链路本地 PTR 使用原生 mDNS；home.arpa/.lan 不在新增范围。配方 0.3.40 的 MagicNetRules 运行资产固定 `rules-20261120-f9ca12142db40053`，manifest SHA-256 为 `c1e7e6912efe7bf3346af2462b9d15eb9378877a76b3123a17e7b69d23286cc6`，下载归档与各个规则文件均按发布清单核验。
+模板 `config.json` SHA-256 为 `8e57dea400157bfe4a021e8286c017b7a886817b1e1c3716fc72a1ac8d44e20b`。默认业务 DNS 经 proxy，节点域名使用引导解析；只迁移精确旧官方 pin，自定义 repo/ref/digest 保留。规则与完整次序由 policy/POLICY_INVENTORY 定义，历史 Voice 数据不得重新引入。`.local` 与链路本地 PTR 使用原生 mDNS；home.arpa/.lan 不在新增范围。配方 0.3.40 的 MagicNetRules 运行资产固定 `rules-20261120-f9ca12142db40053`，manifest SHA-256 为 `c1e7e6912efe7bf3346af2462b9d15eb9378877a76b3123a17e7b69d23286cc6`，下载归档与各个规则文件均按发布清单核验。
 
 正式包携带 curl/OpenSSL/zlib、内嵌 CA、许可证和构建来源；这些是实际运行依赖，不能假定 Android 自带 curl。固定版本与摘要由源码 `scripts/android-curl-lock.json` 和 delivery/EXTERNAL_ASSETS 维护。安装/卸载共用固定 kamfw 的 launcher.sh，核心生命周期共用该框架；不恢复 lib/kamfw-web 或重复 overlay。
 
@@ -100,3 +100,5 @@ M89 需要能解析标准 YAML 映射、序列与合并键的宿主库。当前 
 M11/M24 自动恢复复用现有 Rust CLI、Java 8 反射桥、Android framework/Binder 与系统 content 工具，并接入既有分钟 connectivity watchdog。沿用已有编译工具、锁、受限子进程和 journal；不新增 crate、npm 运行依赖、独立 daemon、定时服务或下载资产。厂商源码镜像用于核对接口形状，运行时仍须能力探测和读回。缺少对应接口或权限时保留 unknown/unsupported，不能转用未验证的私有写接口。
 
 0.3.51 的 curl 许可证兼容修复复用现有 Rust ZIP/manifest 校验器与 Go 安装器，不增加运行依赖。control 0.2.20 与 delivery 0.2.16 对许可证路径、组件归属及实际 core ZIP 预检保持一致。
+
+默认模板沿用现有 `cn-direct`、`bootstrap-local-dns` 和打包规则集。联网恢复复用现有包清单接口和启动时钟，无新增运行依赖。

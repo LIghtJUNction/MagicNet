@@ -1,6 +1,6 @@
 # 默认路由、DNS 和规则数据
 
-交付可被 engine 校验的默认配置和不可变的本地分类资产。参考模板 revision `da3d375d024e0982265bc67c48a87de7bb4f9424`（MagicSingBox），`config.json` SHA-256 为 `fe741b83040191dfeca2543c6bd630d92b06a3e6e373506a2ee32cc87fc8c9b8`；规则集合使用 MagicNetRules revision `e7aa2143b841512f2009917289c29cb11549d3c9`、release `rules-20261120-f9ca12142db40053`，manifest SHA-256 为 `c1e7e6912efe7bf3346af2462b9d15eb9378877a76b3123a17e7b69d23286cc6`。
+交付可被 engine 校验的默认配置和不可变的本地分类资产。参考模板 revision `4c0fbdec48a623bcca8219c6c118191ef537a5ef`（MagicSingBox），`config.json` SHA-256 为 `8e57dea400157bfe4a021e8286c017b7a886817b1e1c3716fc72a1ac8d44e20b`；规则集合使用 MagicNetRules revision `e7aa2143b841512f2009917289c29cb11549d3c9`、release `rules-20261120-f9ca12142db40053`，manifest SHA-256 为 `c1e7e6912efe7bf3346af2462b9d15eb9378877a76b3123a17e7b69d23286cc6`。
 复用上游规则数据需要其许可与可获取性；数据是外部前提，配方不含 .srs 或原配置源码。没有数据时应明确缺失，不用空文件替代真实分类。
 
 先读 POLICY_INVENTORY.md 的公开标签/默认值。默认 tun-in/magicnet0 和 loopback mixed-in，本地管理 API；runtime 在显式模式切换中物化 ebpf，不能在这里加 auto/TProxy/Redirect。
@@ -102,3 +102,7 @@ proxy 与 AI 组没有合格节点默认 block，lan/cn-direct/国内类 direct�
 VLESS 的受限结构化字段必须增加独立字符串 encryption，并按 engine 的 VLESS_ENCRYPTION.md 完整校验与保留；不为这一项随意开放其他未知字段。该要求修正旧白名单缺口，不代表 v1.8.0 编辑器已有支持。runtime 负责来源内/跨来源节点身份：同名不同连接语义不得互相覆盖，重排/刷新不能让用户选择漂移，系统 selector 继续受保护。
 
 新 UI 与后端对 tag 统一按 256 UTF-8 字节上限检查，不能一端按 128 个 UTF-16 单元、另一端按 UTF-8 字节给出冲突结论。域名规则统一 trim 后转为 ASCII/Punycode 小写再按 (kind,value) 判重；不改变应用包名大小写，不把域名规范化套到 URL query。旧输入迁移导致语义重复时明确指出冲突，不能静默删除用户意图。这两项是重建修正；旧源码的 UI 与服务端规则不完全一致。
+
+## 国内系统联网检测
+
+按 `POLICY_INVENTORY.md` 逐个匹配联网检测主机。两条 PHK110 探针须优先于广告分类，其余国内探针须优先于通用联网检测和测速分类。路由和 DNS 使用相同的完整主机名，保留用户规则、显式模式、局域网和 Google 服务的既有优先级。

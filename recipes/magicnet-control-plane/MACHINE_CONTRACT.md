@@ -193,3 +193,7 @@ C-SUB-011 的 `subscription_config_source` 能力、两种来源及完整 sing-b
 module-update 归档预检须与 Go 安装器共同执行 delivery 的许可证路径和组件归属规则：仅 bin-curl 清单可声明 licenses/curl/ 内安全普通文件。合法许可证项不得被旧目录白名单误拒绝；非法归属、路径、链接、类型、大小或哈希仍返回既有规范失败，不能跳过校验继续安装。
 
 沿用现有命令、DTO、错误码和状态阶段。验证失败保留当前代码和配置；通过预检后，完成 manager staging 核验才报告 reboot_required。旧内置更新器拒绝合法官方包时，可通过 KernelSU 管理器升级官方完整包，沿用原安装与重启状态语义。
+
+## 自动恢复状态的时钟条件
+
+已启用自动恢复但无法读取本次启动的时钟时，`network-access.automatic` 返回 `enabled=true`、`phase=unknown`。`last_checked_at` 和 `next_check_seconds` 为 `null`，四项计数为零，`schedule_seconds` 保持不变。明确关闭时仍返回 `disabled`。只读查询不改写持久状态。

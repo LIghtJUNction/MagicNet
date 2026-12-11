@@ -5,7 +5,7 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet"
-version = "0.3.51"
+version = "0.3.52"
 kind = "software"
 description = "MagicNet Android root 透明网络工作台"
 entry = "BUILD_PROMPT.md"
@@ -66,3 +66,5 @@ source = "../software-quality"
 本次增量：Play/GMS 应用策略默认自动恢复，启动后逐步降低检查频率；接口、状态、OEM 能力与验收遵守 M11/M24 补充附表。
 
 0.3.51 同步 control 0.2.20 与 delivery 0.2.16，统一 curl 许可证归属校验，并将本次生成的 core ZIP 纳入更新器预检门禁。
+
+0.3.52 同步国内 Android 联网检测规则和自动恢复的清单复用，校验本次启动的状态。

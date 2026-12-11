@@ -163,3 +163,12 @@
 ChatGPT 继续通过 `meta-openai` 域名分类和应用包名规则选择 `ai-chatgpt`，DNS 与路由条件保持对应。`sukka-chatgpt-voice` 及其专用 IP/端口规则已移出默认库存，旧来源中的同名 JSON 不再下载或打包。
 
 这一库存不保证分类文件可获取；必须获取经固定 revision/摘要验证的真实数据并测试 first-match，而不是用标签存在代替内容有效。
+
+## 国内联网检测主机
+
+默认规则模式下，以下主机使用 `cn-direct` 和 `bootstrap-local-dns`。只按完整主机名匹配，例外不扩展到父域、子域或同后缀的其他主机。
+
+| 匹配位置 | 主机 |
+| --- | --- |
+| 广告分类之前 | `conn-service-cn-04.allawntech.com`、`conn-service-cn-05.allawntech.com` |
+| 通用联网检测和测速分类之前 | `connect.rom.miui.com`、`connectivitycheck.platform.hicloud.com`、`conn1.oppomobile.com`、`conn2.oppomobile.com`、`wifi.vivo.com.cn`、`connectivity.samsung.com.cn`、`connectivitycheck.platform.hihonorcloud.com` |

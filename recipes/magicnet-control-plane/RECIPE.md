@@ -5,7 +5,7 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet-control-plane"
-version = "0.2.20"
+version = "0.2.21"
 kind = "software"
 description = "MagicNet 版本化 CLI、机器接口与认证 MCP"
 entry = "BUILD_PROMPT.md"
@@ -33,3 +33,5 @@ source = "../magicnet-network-runtime"
 本次增量：network-access.automatic 的只读状态、明确开关、幂等/并发与独立 canonical 状态，详见 MACHINE_CONTRACT 和 STATE_CONTRACT。
 
 0.2.20 统一 module-update 与安装器对 bin-curl 许可证的路径和组件归属规则，保留既有命令、状态与归档检查。
+
+0.2.21 只读扫描共享应用包清单，缺失启动时钟时隐藏无法确认的旧结果。
