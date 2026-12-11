@@ -4,13 +4,13 @@
 
 | 包 | 版本 | 职责 |
 | --- | --- | --- |
-| magicnet | 0.3.50 | 产品集成、M01–M97 与完整验收 |
-| magicnet-control-plane | 0.2.19 | CLI/JSON/MCP、文件状态、本地面板就绪与诊断 |
+| magicnet | 0.3.51 | 产品集成、M01–M97 与完整验收 |
+| magicnet-control-plane | 0.2.20 | CLI/JSON/MCP、文件状态、本地面板就绪与诊断 |
 | magicnet-network-runtime | 0.1.30 | 订阅事务、生命周期、退出后清理与低频联网检查 |
 | magicnet-web-console | 0.2.21 | 首页首屏快捷入口、模态快捷键、日常导航与设备操作 |
 | magicnet-packet-engine | 0.2.4 | 协议、Encryption、连接清理与原生 TUN |
 | magicnet-routing-policy | 0.2.7 | 路由次序、指定拒绝目标、教育分类与 DNS 出口 |
-| magicnet-module-delivery | 0.2.15 | 安装升级、组件、版本选择、构建和正式发布 |
+| magicnet-module-delivery | 0.2.16 | 安装升级、组件、版本选择、构建和正式发布 |
 | software-quality | 0.1.0 | 设计、代码质量、性能证据与工程合同 |
 
 根包直接依赖 control、webui、delivery、quality；control 依赖 runtime，runtime 依赖 engine、policy。所有边均为可检查、递归打包的 Markdown 配方，pack 时由 LOCK 记录摘要。webui、delivery 与 control 的集成由根包协调，避免重复分发规格。
@@ -29,7 +29,7 @@ WebUI 的静态路径、简化导航和公共视觉组件沿用 schema=1 机器�
 
 ## 维护实现的固定来源
 
-`generated/magicnet-android/` 固定独立源码仓库 [LIghtJUNction/magicnet-android](https://github.com/LIghtJUNction/magicnet-android) 的实现提交 `ce29e39daebca24db97c9f9dd72b898fb9f79b91`，tree `0c1f561846f3518f43b957497fb71df6802fca59`。gitlink、可复用工作流和三语 README 使用同一固定值；既有严格联网检查与选择补偿的验证见[连接恢复验收](../../docs/connectivity-recovery-2026-11-18.md)。历史 2026-11-15 的七次增量提交修复 watcher 生命周期、分流编辑、TUN 冲突观察、配置事务及卸载中断恢复，完整复现、七个提交和验证范围见[11-15 检查报告](../../docs/comprehensive-audit-2026-11-15.md)与 [VERIFICATION.md](VERIFICATION.md)。
+`generated/magicnet-android/` 固定独立源码仓库 [LIghtJUNction/magicnet-android](https://github.com/LIghtJUNction/magicnet-android) 的实现提交 `90d70ea76d77d7cbcb340eeee4b3206c537356e8`，tree `c0c2746c5323eae73a30ec307175bc5e7b401bf9`。gitlink、可复用工作流和三语 README 使用同一固定值；既有严格联网检查与选择补偿的验证见[连接恢复验收](../../docs/connectivity-recovery-2026-11-18.md)。历史 2026-11-15 的七次增量提交修复 watcher 生命周期、分流编辑、TUN 冲突观察、配置事务及卸载中断恢复，完整复现、七个提交和验证范围见[11-15 检查报告](../../docs/comprehensive-audit-2026-11-15.md)与 [VERIFICATION.md](VERIFICATION.md)。
 
 11-15 检查从源码 `73722038ab527c8d9926bc2ab532ba212bfab31e` 继续，保留此前已合入的可信本地订阅、克制 WebUI、规则次序、mDNS 和固定发行资产。此前 `af72e043` 及其对应 PR/构建/Android 结果继续按原始身份保存在 [VERIFICATION.md](VERIFICATION.md)，不用于替代本轮验证。
 
@@ -98,3 +98,5 @@ M89 需要能解析标准 YAML 映射、序列与合并键的宿主库。当前 
 ## 自动联网策略恢复的依赖边界
 
 M11/M24 自动恢复复用现有 Rust CLI、Java 8 反射桥、Android framework/Binder 与系统 content 工具，并接入既有分钟 connectivity watchdog。沿用已有编译工具、锁、受限子进程和 journal；不新增 crate、npm 运行依赖、独立 daemon、定时服务或下载资产。厂商源码镜像用于核对接口形状，运行时仍须能力探测和读回。缺少对应接口或权限时保留 unknown/unsupported，不能转用未验证的私有写接口。
+
+0.3.51 的 curl 许可证兼容修复复用现有 Rust ZIP/manifest 校验器与 Go 安装器，不增加运行依赖。control 0.2.20 与 delivery 0.2.16 对许可证路径、组件归属及实际 core ZIP 预检保持一致。

@@ -187,3 +187,9 @@ capabilities 声明 strict_selected_proxy_probe、bounded_selector_failover、ma
 ## 配置来源增量（0.2.19）
 
 C-SUB-011 的 `subscription_config_source` 能力、两种来源及完整 sing-box 格式声明为可协商新增字段。公共 `sub.status.configuration` 仅含来源 token，私密 inspector 使用相同字段另附编辑数据；canonical 投影到原 subscription 域。意图、已提交基础、运行证据分开，`null|unknown` 不能补成成功；不新增 JSON 写命令。
+
+## module-update 的 curl 许可证兼容
+
+module-update 归档预检须与 Go 安装器共同执行 delivery 的许可证路径和组件归属规则：仅 bin-curl 清单可声明 licenses/curl/ 内安全普通文件。合法许可证项不得被旧目录白名单误拒绝；非法归属、路径、链接、类型、大小或哈希仍返回既有规范失败，不能跳过校验继续安装。
+
+沿用现有命令、DTO、错误码和状态阶段。验证失败保留当前代码和配置；通过预检后，完成 manager staging 核验才报告 reboot_required。旧内置更新器拒绝合法官方包时，可通过 KernelSU 管理器升级官方完整包，沿用原安装与重启状态语义。

@@ -105,3 +105,13 @@ Android ELF 正反控制：可用的 Android 动态链接、静态 EXEC 和静�
 ## 0.2.15 配置来源迁移
 
 真实安装刷新夹具分别升级 MagicNet 与 provider；provider DNS/规则/组字节语义保留，干净模板独立可用，复写意图与 checkpoint 恢复。desired=provider/applied=magicnet 不提前采用 provider；反向亦然。核心校验拒绝时旧配置与备份保持。最终 ZIP 无 eCapture 和私密来源、checkpoint 或临时生成；发布版本仍经完整质量/Android/附件身份门禁。
+
+## curl 许可证归属补充验收
+
+| 输入 | 验收要求 |
+| --- | --- |
+| 官方 bin-curl 清单及其 licenses/curl/ 普通文件 | Rust 预检与 Go 安装器均接受合法许可证项，继续核验组件摘要、文件类型/mode 和大小。 |
+| 相同路径改由其他组件声明；licenses/ 下其他目录 | 两条校验路径均拒绝，即使内容和哈希有效也不能越过组件归属。 |
+| 目录逃逸、重复项、许可证符号链接、类型/mode 异常或哈希不符 | 原拒绝条件保持有效，验证失败前不激活包或改变已安装配置。 |
+
+分别记录更新器预检、安装器校验与 KernelSU 官方完整包升级结果。

@@ -194,3 +194,7 @@ F01–F07 的 pending 只有在对应场景取得可追溯的新证据后才能�
 | M24 | 各 OEM fixture 与真实应用请求 | API 形状、允许值和权限失败分别验证；clear 只说明已检查策略正常；PHK110 与其他 OEM、策略读回与真实 Play 使用分别留证。 |
 
 本轮执行范围记录：50 个 Rust 相关测试（49 个 network-access、1 个 machine）、11 个 Node 测试、手机/桌面共 10 个 Playwright 场景、35 个 Java fixture 和 3 个升级回归通过，Android arm64 编译成功。PHK110 实测 ConfigUpdater 策略 4→0，立即再次 tick 的状态摘要不变，一分钟后下一间隔推进至 300 秒。这些设备证据不覆盖六小时长期运行或其他 OEM 实机；源码版本、命令与原始结果应随 [VERIFICATION.md](VERIFICATION.md) 记录。
+
+## 模块许可证升级集成验收
+
+实际生成的 core ZIP 必须通过 Rust 更新器预检，包含 bin-curl 许可证；同时保留 Go 安装器的组件归属、路径、类型、mode 与哈希校验。升级保留用户配置。旧内置更新器拒绝合法包时，通过 KernelSU 安装官方完整包，并分别记录 manager staging 与重启后有效版本。

@@ -5,7 +5,7 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet-control-plane"
-version = "0.2.19"
+version = "0.2.20"
 kind = "software"
 description = "MagicNet 版本化 CLI、机器接口与认证 MCP"
 entry = "BUILD_PROMPT.md"
@@ -31,3 +31,5 @@ source = "../magicnet-network-runtime"
 配方不含实现源码，版本与 Android 软件版本独立。来源和历史由根包 PROVENANCE 统一记录，实际源码、主机及 Android 结果见 VERIFICATION；新增合同与旧实现的能力差异以所属接口文件为准。
 
 本次增量：network-access.automatic 的只读状态、明确开关、幂等/并发与独立 canonical 状态，详见 MACHINE_CONTRACT 和 STATE_CONTRACT。
+
+0.2.20 统一 module-update 与安装器对 bin-curl 许可证的路径和组件归属规则，保留既有命令、状态与归档检查。
