@@ -1,12 +1,60 @@
 # MagicNet
 
-A transparent networking control plane for Android root/arm64: subscriptions, app/domain routing, DNS, TUN/eBPF and a multilingual web console.
+Choose how each app connects on your rooted Android phone.
+
+[简体中文](README.zh-CN.md) · [English](README.en.md) · [Русский](README.ru.md)
+
+## Install on your phone
+
+<a href="https://github.com/LIghtJUNction/MagicNet/releases/latest"><img src="https://github.com/LIghtJUNction/MagicNet/releases/download/readme-gifs-v1.0.0/magicnet-install.gif" alt="A MagicNet ZIP enters a rooted Android phone. Restart to load the module. Open the downloads." width="100%" /></a>
+
+**For rooted Android arm64 phones with Magisk, KernelSU or APatch.** Open [the latest software release](https://github.com/LIghtJUNction/MagicNet/releases/latest) and choose your package.
+
+| Download | Use it when |
+| --- | --- |
+| `MagicNet.zip` | The phone can download components during installation |
+| `MagicNet-full.zip` | You need the components bundled for offline installation |
+
+Install the ZIP in your root manager, restart, and open the module WebUI. Turn off Android **Private DNS** so DNS follows the module's configured path.
+
+## Bring your own subscription
+
+<a href="https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/user-guide.md#url-与本地订阅"><img src="https://github.com/LIghtJUNction/MagicNet/releases/download/readme-gifs-v1.0.0/magicnet-subscription.gif" alt="A subscription is imported, checked and expanded into nodes A, B and C. Open the setup guide." width="100%" /></a>
+
+Open **Subscriptions**. Paste your public HTTPS subscription URL or import a local file, then save. MagicNet checks the candidate configuration before applying it. If validation fails, the previous working configuration stays in place. MagicNet uses the subscriptions and nodes you supply.
+
+[URL and file imports](https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/user-guide.md#url-与本地订阅) · [First-use guide](https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/user-guide.md#第一次使用跟着新手引导完成)
+
+## Choose how each app connects
+
+<a href="https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/user-guide.md#应用策略"><img src="https://github.com/LIghtJUNction/MagicNet/releases/download/readme-gifs-v1.0.0/magicnet-routing.gif" alt="The browser switches from Proxy to Direct after passing through MagicNet. Other apps keep their routes. Open app policy instructions." width="100%" /></a>
+
+In **Apps**, assign a policy to each app. The animation shows one browser changing its route.
+
+| Policy | What happens |
+| --- | --- |
+| **Proxy** | MagicNet sends the app through the proxy |
+| **Direct** | MagicNet handles the app and uses a direct outbound connection |
+| **Bypass** | The app skips MagicNet's traffic and DNS capture |
+
+You can also set [Wi-Fi rules](https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/user-guide.md#wi-fi-ssidbssid-策略) and choose the route for devices on an [existing hotspot](https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/user-guide.md#热点).
+
+## Pick an exit, then check the connection
+
+<a href="https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/user-guide.md#节点测试与自动组"><img src="https://github.com/LIghtJUNction/MagicNet/releases/download/readme-gifs-v1.0.0/magicnet-nodes.gif" alt="Select node B and watch the active exit move with the selection. Open node and status instructions." width="100%" /></a>
+
+Open **Nodes** to test latency, choose a node or use an automatic group. Then check **Overview** and **Diagnostics**. The default is **TUN**. Advanced eBPF mode depends on the device's kernel.
+
+These loops illustrate the controls and routing choices. [Open the full user guide](https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/user-guide.md) for configuration and troubleshooting, or [report a problem](https://github.com/LIghtJUNction/MagicNet/issues).
+
+## Watch the film
 
 <a href="https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-11-switchyard-v1/magicnet-switchyard.mp4"><img src="https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-11-switchyard-v1/magicnet-switchyard-preview.gif" alt="MagicNet · Switchyard. The browser switches from proxy to direct while the player and chat app stay on their own tracks." width="100%" /></a>
 
 [Download the film with sound · 32 s, MP4](https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-11-switchyard-v1/magicnet-switchyard.mp4) · [Animation source](docs/promo/switchyard/)
 
-[Main guide](README.md) · [Русский](README.ru.md) · [Source](https://github.com/LIghtJUNction/magicnet-android)
+<details>
+<summary>For AI agents and developers · source, builds and verification</summary>
 
 Recipe version: 0.3.48; current gitlink: `7a2b57375ef164c1fc0ccba2325a776edc8f815d`; current Android release: [v1.9.9 / 10627](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.9). [Release and installation notes](docs/releases/v1.9.9.md).
 
@@ -21,3 +69,5 @@ A locally built `v1.9.1 / 10619` candidate from source [`5169e071`](https://gith
 broader OEM coverage, minimum Android/WebView versions and sustained mobile performance remain open. [Verification](recipes/magicnet/VERIFICATION.md) separates these limits from completed source, emulator and device checks. Historical v1.8.0 import and v1.8.1 release evidence retain their own identities in [provenance](recipes/magicnet/PROVENANCE.md).
 
 MagicNet uses the [MIT License](LICENSE); third-party licenses remain applicable.
+
+</details>
