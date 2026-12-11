@@ -66,3 +66,19 @@
 
 1. 以 fetch、convert、validate、activate、prepare、commit、interrupted 和未知阶段生成既有 sub.status；核对 schema=1、命令、能力和脱敏字段保持，私密 canary 不进入公共 JSON。WebUI 的详细下一步来自本地阶段映射，不依赖新增原因字段。
 2. 执行 trust clear 后验证空策略保留原锁与权限，check-source 不发 DNS；将最终文件或父目录改为不安全路径，再执行普通来源检查，必须按原读取语义拒绝。对正常清空与非空显式授权做 runtime SUB-A31 联合验收，确认内网名称不会进入公网引导解析。
+
+## network-access.automatic 增量验收
+
+以下场景补充既有 network-access 写例外，沿用原 schema、退出码和隐私断言。
+
+| 场景 | 必须观察的结果 |
+| --- | --- |
+| 缺少配置/state/父目录时连续机器读取 | enabled=true、phase=waiting；读取前后目录树不变，未创建配置、canonical、锁或 journal；无策略扫描和新网络请求。 |
+| on/off 缺 --confirm、未知参数、多余参数、非 root | 参数失败为 invalid_request，合法写请求的权限失败为 permission_denied；非零、单个错误 envelope，拒绝前零副作用。 |
+| 合法 on/off、有效同 boot 重放、未到期 tick | 配置读回与 DTO 一致；相同 on/off 不改变有效计划与状态摘要；未到期不扫描；off 保留已修复策略和私密历史。 |
+| 坏 schema/重复或缺键、非法数字、超 4 KiB、链接、错 domain、计数矛盾、错误时间间隔 | 读状态保持 unknown/null 语义，不伪报 clear；自动 tick 停止写策略且不覆盖坏文件。只有明确确认的配置写可重新建立该域；明确 off 仍显示 disabled。 |
+| rollback_prepared/rolled_back 与其他候选共存 | 已回滚身份不被自动重写、不消耗 attempt；完整 journal 保留，其他合格身份继续按预算处理。 |
+| 并发 tick/配置写、慢子命令、准备后中断、大候选集 | 调度锁与恢复锁保证互斥；共同 deadline 和 8 次恢复/2 条 prepared 对账预算有效，cursor 轮转且中断后保留证据；已预留的退避不因重试清空。 |
+| 能力与公开输出 | 新 command/feature/确认声明存在，旧快照不当新能力；公开 DTO 不含包、UID、candidate、boot/cursor 或设备异常原文，原手动确认和私密 inspect 仍通过。 |
+
+调度复现、WebUI 与跨 OEM 的分层证据归入 [M11/M24 附表](../magicnet/ACCEPTANCE.md)，不把 host fixture 或 Android 编译当作其他 OEM 实机通过。

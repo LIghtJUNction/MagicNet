@@ -152,3 +152,34 @@ connectivity.status 与 service.status.data.connectivity 使用同一缓存状�
 reason 新增 probe_unsupported、selection_changed、mixed_path_failed；核心严格能力标记缺失或旧 delay 响应为 unknown/probe_unsupported，API 不可用为 unknown/probe_unavailable，畸形响应为 unknown/probe_invalid，均不能触发恢复。私有选择变更请求待处理时只读状态可显示 pending/selection_changed，不额外发探测。last_action 新增 failover，action_status 新增 conflict、rollback_failed，分别保留实际动作与补偿结果。
 
 capabilities 声明 strict_selected_proxy_probe、bounded_selector_failover、manual_connectivity_check。公共状态继续脱敏，不加入节点名称、订阅地址、认证信息、PID 或开机身份；内部 request_generation/manual_checked_uptime 不进入机器 JSON。原 schema=1 和机器命令边界保持；人类 connectivity check 不自动加入 commands/mutation_commands，`--json connectivity check` 或其他未设计的机器写操作必须结构化拒绝。读取、health、MCP 和导出零新公网探测、零自动选择变更。
+
+## Play/GMS 自动恢复增量
+
+本节为 schema-1 的增量，前文能力 JSON 保留为历史快照。capabilities.commands 与 mutation_commands 增加 network-access.automatic，features 增加 automatic_google_network_recovery，并声明 network_access_automatic_confirmation=on-or-off-and-confirm-flag。该命令族的无参数读取仍只读。
+
+| CLI 参数 | 行为 |
+| --- | --- |
+| --json network-access automatic | 只读本地配置与保存状态，不创建目录/文件，不探测策略、不发网络请求、不运行修复或改变计划。 |
+| --json network-access automatic on --confirm | root 明确开启未来自动尝试，写入并读回意图。 |
+| --json network-access automatic off --confirm | root 明确停止未来自动尝试，保留已完成修复及全部历史 journal。 |
+
+成功 envelope 的 command 均为 network-access.automatic。data 字段如下；读取未知值不能补造成功。
+
+| 字段 | 类型与语义 |
+| --- | --- |
+| enabled | boolean 或 null；缺配置默认 true，损坏配置为 null。 |
+| phase | waiting / clear / repaired / partial / unknown / disabled；clear 仅证明本次已检查的策略正常。 |
+| next_check_seconds | 非负整数或 null，当前到下一计划的剩余秒数；到期为 0。 |
+| last_checked_at | Unix 秒或 null，记录实际检查开始时间。 |
+| checked_provider_count、restricted_count、repaired_count、skipped_count | 非负整数；repaired_count 不大于 restricted_count。 |
+| schedule_seconds | 固定为 [60,300,900,3600,21600]。 |
+
+自动白名单精确为 com.android.vending、com.google.android.gms、com.google.android.gsf、com.google.android.gsf.login、com.google.android.configupdater。完整共享 UID 包集合必须非空且全部属于该集合，拒绝前缀匹配、不完整身份和系统/SDK sandbox/isolated 身份。已知策略变换为 android 的 1→0、5→4，oplus 的 1/2/4→0，huawei 的 1..7→0，以及 samsung_wifi、samsung_mobile、miui_wifi、miui_mobile_0、miui_mobile_1 的 1→0；未知值不写。MIUI 仅处理无共享歧义的单包普通 Wi-Fi 和 SIM 0/1 规则，不处理临时规则。Vivo/iQOO 私有策略未适配。
+
+每轮扫描共用一个 30 秒 deadline，库存、所有适配器命令、事务检查和写后读回均受剩余时间限制。每轮最多 8 次实际恢复尝试；明确回滚身份的跳过不消耗 attempt。持久 scan_cursor 轮转 provider 和候选，prepared 收尾最多检查 2 条并同样轮转。prepared 已应用值只对账收尾；原限制仍在时由正常候选重新核验身份与策略；rollback_prepared/rolled_back 身份保持跳过。
+
+配置写和 tick 共用非阻塞调度锁，实际修改复用既有恢复事务锁。锁内复核 enabled 与到期条件，保护每身份完整 journal、原策略及写后读回；互斥仅保护 MagicNet 写者，Binder 不提供原子 CAS；检测到第三方策略冲突即拒绝。同次开机且状态有效时，重复相同设置返回当前 DTO，尤其相同 on 不重置计时、step 或 cursor。关闭不自动回滚，重新开启不抹去用户回滚记录。
+
+缺确认、未知值和多余参数为 invalid_request；非 root 为 permission_denied；锁竞争为 recovery_busy。读状态时，合法开启但 canonical 损坏返回 unknown，明确关闭保持 disabled；坏配置返回 enabled=null、phase=unknown。自动 producer 遇损坏记录不自作修复或清空预算。显式配置写失败沿用 automatic_config_invalid、automatic_state_invalid、automatic_io 或 automatic_clock_unavailable 等规范错误，非零退出且不暴露设备异常原文。
+
+公共 DTO 仅包含上述布尔、阶段、计数、时间和间隔，不加入 UID、包清单、candidate、boot、cursor 或 journal。身份仍通过原显式私密 inspect 读取。内部持久化与损坏校验以 [STATE_CONTRACT.md](STATE_CONTRACT.md) 为准。

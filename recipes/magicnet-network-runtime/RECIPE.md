@@ -5,7 +5,7 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet-network-runtime"
-version = "0.1.28"
+version = "0.1.29"
 kind = "software"
 description = "MagicNet Android 网络策略与可恢复运行时"
 entry = "BUILD_PROMPT.md"
@@ -70,3 +70,5 @@ source = "../magicnet-routing-policy"
 0.1.2 增加 LIFECYCLE_CONTRACT.md：分离短命令和持久服务的资源归属，规范就绪前清理、就绪后交接，以及跨 shell 的 PID 边界。engine/policy 依赖关系不变，不新增常驻服务。
 
 0.1.1 基于 `LIghtJUNction/magicnet-android@0dca28dd984d82333707cbf4b222596934b4d847` 的 v1.8.0 快照提取完整订阅合同，并吸收 #426 为多源重建验收。依赖仍为 engine/policy；源码、转换器二进制和测试临时文件不是配方依赖。`SUBSCRIPTION_CONTRACT.md`、入口和验收共同定义本次修订；新接口通过根包协调 control 的 `subscription_batch_v1`，不新增循环依赖。
+
+本次增量：既有分钟 watchdog 在自动策略恢复到期时调用本地适配器，共享 deadline、持久退避和轮转，尊重用户回滚；控制与验收以 control 的自动恢复增量为准。

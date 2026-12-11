@@ -87,3 +87,11 @@ api select 的持久化错误必须非零返回，保存失败不触碰运行 AP
 既有 C-SUB-002 的 last.result/last.phase 为界面提供失败阶段，内部 reason 仍按原脱敏合同处理；不新增机器字段或从原始输出推断私密错误。下载、转换、校验、激活、保存与中断分别交由 WebUI 本地化说明，未知阶段保持通用失败，不伪造详细原因。
 
 C-SUB-009 的 clear 仍在原锁内写入空策略，且不触发下载或重启。runtime/SUB-019 只有在安全 check-source 对当前来源成功，并确认最终文件为普通、可读、非 symlink 的零字节文件后，才恢复默认公网解析；其他文件形态保留原 Rust 读取和授权边界。显式可信内网来源继续使用原 resolve-source，不向公网引导服务披露名称。
+
+## Play/GMS 自动联网策略恢复
+
+新增 network-access.automatic 的 schema-1 读接口及带 on/off、--confirm 的配置写例外，按 [MACHINE_CONTRACT.md](MACHINE_CONTRACT.md) 协商能力、校验参数和保留错误。默认开启只授权合同中的精确 Google 身份；WebUI 与 MCP 不另建特权恢复逻辑，该自动状态读取不扫描策略、不创建文件、不推进计划。
+
+自动检查由既有分钟 connectivity watchdog 在到期时执行。调度、预算预留和轮转位置统一发布到 [STATE_CONTRACT.md](STATE_CONTRACT.md) 的 network-access-auto 域；意图配置与私密恢复 journal 分开。复用原 per-identity 事务、读前检查、写后读回和并发互斥，主动回滚优先于自动重试。
+
+保留原 repair/check/reapply/rollback 及私密检查范围。机器消费者将 clear 解释为已检查的系统策略正常，不能推出未支持厂商层或真实 Play 联网成功；坏状态、权限错误和不完整观察保持明确的不确定结果。

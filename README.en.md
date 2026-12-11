@@ -56,7 +56,7 @@ These loops illustrate the controls and routing choices. [Open the full user gui
 <details>
 <summary>For AI agents and developers · source, builds and verification</summary>
 
-Recipe version: 0.3.48; current gitlink: `7a2b57375ef164c1fc0ccba2325a776edc8f815d`; current Android release: [v1.9.9 / 10627](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.9). [Release and installation notes](docs/releases/v1.9.9.md).
+Recipe version: 0.3.49; current gitlink: `19e5bc75ddbacf83f3c2613f2c3a6b7f2ffb65ea`; current Android release: [v1.9.9 / 10627](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.9). [Release and installation notes](docs/releases/v1.9.9.md).
 
 The primary repository stores Markdown product contracts; `generated/magicnet-android/` pins the maintained implementation. Start with [requirements](recipes/magicnet/BUILD_PROMPT.md), [acceptance](recipes/magicnet/ACCEPTANCE.md) and [verification](recipes/magicnet/VERIFICATION.md). Independent reconstruction uses an empty implementation directory and the full recipe closure. Source, secrets and device state stay outside recipe archives.
 

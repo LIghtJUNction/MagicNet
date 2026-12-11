@@ -4,10 +4,10 @@
 
 | 包 | 版本 | 职责 |
 | --- | --- | --- |
-| magicnet | 0.3.48 | 产品集成、M01–M94 与完整验收 |
-| magicnet-control-plane | 0.2.17 | CLI/JSON/MCP、文件状态、本地面板就绪与诊断 |
-| magicnet-network-runtime | 0.1.28 | 订阅事务、生命周期、退出后清理与低频联网检查 |
-| magicnet-web-console | 0.2.19 | 首页首屏快捷入口、模态快捷键、日常导航与设备操作 |
+| magicnet | 0.3.49 | 产品集成、M01–M94 与完整验收 |
+| magicnet-control-plane | 0.2.18 | CLI/JSON/MCP、文件状态、本地面板就绪与诊断 |
+| magicnet-network-runtime | 0.1.29 | 订阅事务、生命周期、退出后清理与低频联网检查 |
+| magicnet-web-console | 0.2.20 | 首页首屏快捷入口、模态快捷键、日常导航与设备操作 |
 | magicnet-packet-engine | 0.2.4 | 协议、Encryption、连接清理与原生 TUN |
 | magicnet-routing-policy | 0.2.7 | 路由次序、指定拒绝目标、教育分类与 DNS 出口 |
 | magicnet-module-delivery | 0.2.14 | 安装升级、组件、版本选择、构建和正式发布 |
@@ -29,7 +29,7 @@ WebUI 的静态路径、简化导航和公共视觉组件沿用 schema=1 机器�
 
 ## 维护实现的固定来源
 
-`generated/magicnet-android/` 固定独立源码仓库 [LIghtJUNction/magicnet-android](https://github.com/LIghtJUNction/magicnet-android) 的实现提交 `7a2b57375ef164c1fc0ccba2325a776edc8f815d`，tree `839702906b83a21520a3de541ee808cacebac255`。gitlink、可复用工作流和三语 README 使用同一固定值；既有严格联网检查与选择补偿的验证见[连接恢复验收](../../docs/connectivity-recovery-2026-11-18.md)。历史 2026-11-15 的七次增量提交修复 watcher 生命周期、分流编辑、TUN 冲突观察、配置事务及卸载中断恢复，完整复现、七个提交和验证范围见[11-15 检查报告](../../docs/comprehensive-audit-2026-11-15.md)与 [VERIFICATION.md](VERIFICATION.md)。
+`generated/magicnet-android/` 固定独立源码仓库 [LIghtJUNction/magicnet-android](https://github.com/LIghtJUNction/magicnet-android) 的实现提交 `19e5bc75ddbacf83f3c2613f2c3a6b7f2ffb65ea`，tree `3d8dbdddcfd1bbec389c29195b89b2f33c12d90d`。gitlink、可复用工作流和三语 README 使用同一固定值；既有严格联网检查与选择补偿的验证见[连接恢复验收](../../docs/connectivity-recovery-2026-11-18.md)。历史 2026-11-15 的七次增量提交修复 watcher 生命周期、分流编辑、TUN 冲突观察、配置事务及卸载中断恢复，完整复现、七个提交和验证范围见[11-15 检查报告](../../docs/comprehensive-audit-2026-11-15.md)与 [VERIFICATION.md](VERIFICATION.md)。
 
 11-15 检查从源码 `73722038ab527c8d9926bc2ab532ba212bfab31e` 继续，保留此前已合入的可信本地订阅、克制 WebUI、规则次序、mDNS 和固定发行资产。此前 `af72e043` 及其对应 PR/构建/Android 结果继续按原始身份保存在 [VERIFICATION.md](VERIFICATION.md)，不用于替代本轮验证。
 
@@ -90,3 +90,7 @@ M89 需要能解析标准 YAML 映射、序列与合并键的宿主库。当前 
 0.3.47 的订阅引导解析复用已打包的可信 curl、CA、jq 和固定 AliDNS HTTPS 入口，沿用现有 IPv4/IPv6 引导地址选择；不增加运行库、常驻服务或设备状态字段。WebUI 复用既有 lastResult/lastPhase、三语目录和串行任务队列。发布快照使用 release-run-<run_id> 辅助标签，配方打包重新生成含八包闭包摘要的 LOCK；软件版本和稳定索引仍由正式发布计划管理。
 
 0.3.48 的重试复用模块的进程归属查询、Linux 套接字表、jq 和 curl 本地 SOCKS5 解析。无需新增组件或持久设置。
+
+## 自动联网策略恢复的依赖边界
+
+M11/M24 自动恢复复用现有 Rust CLI、Java 8 反射桥、Android framework/Binder 与系统 content 工具，并接入既有分钟 connectivity watchdog。沿用已有编译工具、锁、受限子进程和 journal；不新增 crate、npm 运行依赖、独立 daemon、定时服务或下载资产。厂商源码镜像用于核对接口形状，运行时仍须能力探测和读回。缺少对应接口或权限时保留 unknown/unsupported，不能转用未验证的私有写接口。

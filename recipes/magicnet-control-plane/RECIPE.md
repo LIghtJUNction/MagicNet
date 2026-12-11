@@ -5,7 +5,7 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet-control-plane"
-version = "0.2.17"
+version = "0.2.18"
 kind = "software"
 description = "MagicNet 版本化 CLI、机器接口与认证 MCP"
 entry = "BUILD_PROMPT.md"
@@ -27,3 +27,5 @@ source = "../magicnet-network-runtime"
 0.2.13 增加 local_zashboard_readiness 能力与 service.status.data.api.webui_ready 布尔字段。只读观测固定本地入口文件，与 API、进程、数据面及整体 readiness 分开；不新增命令、状态域或联网动作。
 
 配方不含实现源码，版本与 Android 软件版本独立。来源和历史由根包 PROVENANCE 统一记录，实际源码、主机及 Android 结果见 VERIFICATION；新增合同与旧实现的能力差异以所属接口文件为准。
+
+本次增量：network-access.automatic 的只读状态、明确开关、幂等/并发与独立 canonical 状态，详见 MACHINE_CONTRACT 和 STATE_CONTRACT。

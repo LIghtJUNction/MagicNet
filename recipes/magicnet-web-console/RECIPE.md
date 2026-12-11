@@ -5,7 +5,7 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet-web-console"
-version = "0.2.19"
+version = "0.2.20"
 kind = "software"
 description = "MagicNet 移动网络控制界面"
 entry = "BUILD_PROMPT.md"
@@ -32,3 +32,5 @@ entry = "BUILD_PROMPT.md"
 0.2.11 将本机 Zashboard 提升为概览主操作，并在管理面板和宽屏顶栏提供同一入口；新鲜机器快照、同源 loopback 地址、setup 参数、旧 CLI 校验和共享 busy 构成完整打开流程。安装与校验等维护细节默认折叠。
 
 配方不含实现源码，版本与 Android 软件版本独立。来源与历史由根包 PROVENANCE 统一记录；函数夹具、浏览器截图、Android WebView 和设备实测分别记入 VERIFICATION。
+
+本次增量：Play 联网卡片提供一个自动恢复开关和保存状态，三语说明逐步退避；页面可见时每分钟只读刷新，异常值不显示成功，手动确认和回滚保持。

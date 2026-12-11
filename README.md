@@ -4,7 +4,7 @@
   <p>Choose how each app connects on your rooted Android phone.</p>
 
   [![Android release](https://img.shields.io/badge/Android-v1.9.9%20%2F%2010627-111111?style=flat-square&logo=android)](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.9)
-  [![Recipe](https://img.shields.io/badge/recipe-0.3.48-111111?style=flat-square)](recipes/magicnet/BUILD_PROMPT.md)
+  [![Recipe](https://img.shields.io/badge/recipe-0.3.49-111111?style=flat-square)](recipes/magicnet/BUILD_PROMPT.md)
   [![License](https://img.shields.io/github/license/LIghtJUNction/MagicNet?style=flat-square)](LICENSE)
 
   [简体中文](README.zh-CN.md) · [English](README.en.md) · [Русский](README.ru.md) · [Download](https://github.com/LIghtJUNction/MagicNet/releases) · [Evidence](recipes/magicnet/VERIFICATION.md)
@@ -79,8 +79,8 @@ MagicNet manages subscriptions, app/domain/Wi-Fi/hotspot routing, DNS, selectors
 | Layer | Current state |
 | --- | --- |
 | Published Android package | [`v1.9.9 / 10627`](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.9) |
-| Recipe | `0.3.48` |
-| Fixed implementation commit | `7a2b57375ef164c1fc0ccba2325a776edc8f815d` |
+| Recipe | `0.3.49` |
+| Fixed implementation commit | `19e5bc75ddbacf83f3c2613f2c3a6b7f2ffb65ea` |
 | Fixed sing-box core | `3a155d21872b22e6b9b75326c98d11f7ff159a2e` / `1.15.0-alpha.13` |
 
 The recipe defines required behavior; the pinned source provides the maintained implementation; Releases provide installable artifacts. [Verification](recipes/magicnet/VERIFICATION.md) records source tests, package checks, Android emulator results and physical-device observations separately.

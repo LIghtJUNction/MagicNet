@@ -41,3 +41,25 @@ module-update accepted/installer exited/staged/reboot_required 与 effective ins
 connectivity 仍是唯一联网 canonical 域，同一 producer 分别发布当前所选代理与 mixed 数据面的真实结果；候选验证、选择已保存和修复动作完成不能替代新网络证据。人工 check 可更新观测与探测计划，但不得清空共享动作冷却、订阅刷新间隔或同次开机的 TUN 恢复次数。内部请求代次、手动节流时间与 probe_path 语义标记不进入公开 JSON。旧 mixed 缓存缺少严格路径标记时读作 unknown，由 producer 安排立即到期的新探测，同时保留已保存的动作/刷新冷却、TUN 次数与其他恢复预算。普通 reconcile 和状态读取不改此预算。
 
 选择变更保留旧运行值与旧保存值，在现有配置锁内复核后先 checked 保存，再 PUT 与读回；保存失败不改变运行态。失败补偿恢复两种旧值，原缺省项保持缺省；遇到外部选择不得覆盖，返回 rollback_conflict 并保留实际差异。多个组按有补偿的顺序批次处理，不声称跨文件和运行 API 的瞬时原子性。不得将私密节点或组名复制到公共 connectivity token。
+
+## network-access-auto 独立状态域
+
+在既有域上增补 .state/machines/network-access-auto.state，由分钟 connectivity watchdog 的到期检查及明确确认的配置写发布。普通 reconcile、机器读取、WebUI 刷新与 MCP 不重写该文件，也不为缺失状态创建父目录。每文件有界 4 KiB、完整 key=value、原子替换，拒绝重复/未知/缺失键和不安全文件。
+
+| 必需字段 | 合同 |
+| --- | --- |
+| schema、domain | 固定 1 与 network-access-auto。 |
+| boot | 当前开机 token，仅内部判断旧计划是否有效，不进入公开 DTO/MCP/诊断。 |
+| phase | 沿用自动 DTO 的 waiting/clear/repaired/partial/unknown/disabled。 |
+| step | 0..4，对应 schedule_seconds 的当前索引。 |
+| clear_armed | 0/1；一次 clear 观察允许下一次发现限制时重置到 step=0，随后消耗该标记；持续限制不重复重置，unknown 不触发重置。 |
+| scheduled_uptime、next_uptime | 非负单调秒数；waiting/disabled 的差为 0，其余阶段的差严格等于 schedule_seconds[step]。 |
+| last_checked_at | Unix 秒；尚未检查使用 none，机器投影为 null。 |
+| checked_provider_count、restricted_count、repaired_count、skipped_count | 非负整数，repaired_count≤restricted_count。 |
+| scan_cursor | 非负 u64 轮转位置，用于 provider、候选及 prepared 对账；跨有效配置变更和 boot 保留，递增可回绕。 |
+
+配置意图单独保存在 .config/magicnet/network-access-auto.conf，完整字段为 schema=1、enabled=1/0，同样有界 4 KiB。缺失意图默认开启；损坏意图保持未知，不据此启用恢复。canonical 缺失时可只读投影 waiting，损坏时保持 unknown，不将坏数据改写成空白成功状态。私密 .state/network-access-recovery journal 仍单独保存原身份与回滚证据，不成为第二份公共事实源。
+
+启用后的首次检查在现有分钟 watchdog 到期时执行；新 boot 或失效的 uptime 基线重置退避，scan_cursor 与历史 journal 继续保留。每轮先保存 unknown、递增后的 cursor 和下一 deadline，再进入有界扫描，完成后更新结果计数。崩溃/超时也消耗已预留的时隙；未到期 tick 与有效同 boot 的相同 on 不改文件、步进或期限。
+
+next_check_seconds 由当前 boot 的单调期限计算，不能用墙上时钟推动退避。last_checked_at 仅供展示；boot、step、clear_armed、uptime 和 cursor 不进入公开自动 DTO。实际身份修复、主动回滚优先级、共同预算和并发错误见 [MACHINE_CONTRACT.md](MACHINE_CONTRACT.md)。
