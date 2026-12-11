@@ -6,6 +6,13 @@
 
 默认使用 **MagicNet 的配置**。进阶使用可切换为**订阅商的完整 sing-box 配置**，并通过[配置复写](https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/config-overrides.md)按需调整配置。
 
+
+默认模式从订阅导入节点，使用模块自带模板生成策略；不附带可用订阅或节点。订阅商模式只接受一个来源的完整 sing-box JSON；节点列表、分享链接和 Clash 订阅使用默认模式。供方 DNS、业务规则和策略组会保留，Android 入口、DNS 防回环和本地管理 API 仍由 MagicNet 适配。WebUI 保存来源选择后会启动已有订阅的更新；CLI 设置只保存选择，需再更新订阅。更新成功才会提交新的基础配置。
+
+配置复写使用 JSON Merge Patch：对象合并、数组整体替换、`null` 删除字段。例如 `{"log":{"level":"info"}}` 只调整日志级别。保存草稿不等于应用；使用「保存并应用」激活。重置撤销复写效果，保留当前基础配置；受管入口和管理 API 应通过专用设置修改。订阅商模式下，应用、DNS、Wi-Fi 和热点等 MagicNet 策略控制受限，请使用复写或切回默认模式。详见[配置来源](https://github.com/LIghtJUNction/magicnet-android/blob/3192a0f6b03e64a6fc1b0811e9d0c3d5ebce269e/docs/configuration-sources.md)。
+
+诊断中的来源已保存、配置已提交、核心运行和真实联网是不同状态。连通性检查探测所选代理路径的指定 HTTPS 端点；成功不能证明所有应用、域名或网络均可用，失败也不能直接判定全部流量中断。节点延迟测试同样不能代替应用实际联网验证。
+
 ## 装到手机上
 
 <a href="https://github.com/LIghtJUNction/MagicNet/releases/latest"><img src="https://github.com/LIghtJUNction/MagicNet/releases/download/readme-gifs-v1.0.0/magicnet-install.gif" alt="MagicNet ZIP 装入已 root 的 Android 手机，重启后启用模块。点图打开下载页。" width="100%" /></a>
