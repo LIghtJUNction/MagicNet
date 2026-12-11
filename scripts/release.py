@@ -49,9 +49,16 @@ def updater(version, code):
     version_tuple(version)
     require(type(code) is int and 1 <= code <= MAX_VERSION_CODE, "Invalid versionCode")
     base = f"https://github.com/{REPOSITORY}"
-    return {"changelog": f"{base}/blob/main/docs/releases/{version}.md",
+    return {"changelog": f"https://raw.githubusercontent.com/{REPOSITORY}/main/docs/releases/{version}.md",
             "version": version, "versionCode": code,
             "zipUrl": f"{base}/releases/download/{version}/magicnet_installer.zip"}
+
+
+def legacy_updater(version, code):
+    """Read immutable tags and Android stamp metadata that predate raw notes."""
+    return updater(version, code) | {
+        "changelog": f"https://github.com/{REPOSITORY}/blob/main/docs/releases/{version}.md"
+    }
 
 
 def validate_selection(selection):
@@ -102,7 +109,7 @@ def metadata(root, selection=None):
     base = f"https://github.com/{REPOSITORY}"
     require(update["zipUrl"] == f"{base}/releases/download/{version}/magicnet_installer.zip",
             "Updater must use the official versioned installer")
-    require(update["changelog"] == f"{base}/blob/main/docs/releases/{version}.md", "Invalid changelog URL")
+    require(update in (updater(version, code), legacy_updater(version, code)), "Invalid changelog URL")
     repo = kam.get("mmrl", {}).get("repo", {})
     require(repo.get("changelog") == update["changelog"], "KAM changelog URL differs from update.json")
     notes = f"docs/releases/{version}.md"
@@ -181,8 +188,12 @@ def verify(root, directory, selection=None):
     provenance = json.loads((directory / "build-source.json").read_text())
     require(provenance == {"schema": 1, "repository": REPOSITORY, "source_repository": SOURCE_REPOSITORY,
                            **expected}, "Build provenance differs from selected commits")
+    # The pinned Android stamper uses the same URL format as its source metadata.
+    source_update = json.loads((root / SOURCE / "update.json").read_text())
+    stamp = legacy_updater if source_update == legacy_updater(
+        source_update["version"], source_update["versionCode"]) else updater
     require(json.loads((directory / "update.json").read_text())
-            == updater(expected["version"], int(expected["version_code"])),
+            == stamp(expected["version"], int(expected["version_code"])),
             "Published updater differs from release plan")
     manifest = json.loads((directory / "components.json").read_text())
     require(manifest["schema"] == 1 and manifest["module"] == "MagicNet"

@@ -33,7 +33,7 @@ class ReleaseTest(unittest.TestCase):
         self.update = {
             "version": "v1.2.3", "versionCode": 123,
             "zipUrl": f"https://github.com/{RELEASE.REPOSITORY}/releases/download/v1.2.3/magicnet_installer.zip",
-            "changelog": f"https://github.com/{RELEASE.REPOSITORY}/blob/main/docs/releases/v1.2.3.md",
+            "changelog": f"https://raw.githubusercontent.com/{RELEASE.REPOSITORY}/main/docs/releases/v1.2.3.md",
         }
         self.write(self.source / "kam.toml", '[prop]\nid="MagicNet"\nversion="v1.2.3"\nversionCode=123\n'
                    '[mmrl.repo]\nchangelog="' + self.update["changelog"] + '"\n'
@@ -71,6 +71,20 @@ class ReleaseTest(unittest.TestCase):
         self.assertEqual(result["source_sha"], self.source_sha)
         self.assertEqual(result["recipe_sha"], self.environment["GITHUB_SHA"])
         self.assertEqual(self.git(self.root, "status", "--porcelain"), before)
+
+    def test_stable_feed_requires_raw_markdown_even_with_legacy_android_metadata(self):
+        self.assertEqual(RELEASE.updater("v1.2.3", 123), self.update)
+        legacy = RELEASE.legacy_updater("v1.2.3", 123)
+        kam = self.source / "kam.toml"
+        self.write(kam, kam.read_text().replace(self.update["changelog"], legacy["changelog"]))
+        self.write(self.source / "update.json", json.dumps(legacy))
+        self.assets()
+        self.write(self.directory / "update.json", json.dumps(legacy))
+        self.checksums()
+        RELEASE.verify(self.root, self.directory)
+        self.write(self.root / "update.json", json.dumps(legacy))
+        with self.assertRaisesRegex(ValueError, "Invalid stable"):
+            RELEASE.metadata(self.root)
 
     def test_stale_kam_changelog_is_rejected_before_build(self):
         path = self.source / "kam.toml"

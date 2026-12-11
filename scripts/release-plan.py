@@ -108,7 +108,9 @@ def latest_published(root, fallback):
     _, tag = max(published)
     git(root, "fetch", "--no-tags", "origin", f"refs/tags/{tag}:refs/tags/{tag}")
     previous = json.loads(git(root, "show", f"refs/tags/{tag}:update.json"))
-    require(previous == release.updater(tag, previous["versionCode"]),
+    require(previous == release.updater(tag, previous["versionCode"])
+            or (release.version_tuple(tag) <= (1, 9, 12)
+                and previous == release.legacy_updater(tag, previous["versionCode"])),
             "Published tag has inconsistent update metadata")
     return previous
 
@@ -340,7 +342,8 @@ def sync_index(root, directory):
     require(found["prerelease"] == selected["prerelease"], "Release prerelease flag differs")
     tag = git(root, "ls-remote", "--tags", "origin", f"refs/tags/{expected['version']}").split()
     require(tag and tag[0] == expected["recipe_sha"], "Published tag differs from release snapshot")
-    update = json.loads((directory / "update.json").read_text())
+    # Never copy a legacy Android asset's HTML changelog into the stable feed.
+    update = release.updater(expected["version"], int(expected["version_code"]))
     notes_path = f"docs/releases/{expected['version']}.md"
     notes = (root / notes_path).read_text()
     for _ in range(3):
@@ -355,7 +358,7 @@ def sync_index(root, directory):
         if not found["prerelease"]:
             if current != update:
                 require(update["versionCode"] > current["versionCode"], "Stable updater must not regress")
-            files["update.json"] = (directory / "update.json").read_text()
+            files["update.json"] = json_text(update)
             # Read every document from this fetched main, including after a push
             # race. The snapshot README still describes the previously stable release.
             files.update(readme_updates(root, head, update))
