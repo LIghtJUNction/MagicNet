@@ -5,11 +5,13 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet-web-console"
-version = "0.2.21"
+version = "0.2.22"
 kind = "software"
 description = "MagicNet 移动网络控制界面"
 entry = "BUILD_PROMPT.md"
 ~~~
+
+0.2.22 以服务回读驱动回环，限定节点测速范围，保留订阅草稿与跨筛选应用选择。
 
 0.2.21 新增 UI-SUB-015，来源选择与现有配置复写入口。
 
