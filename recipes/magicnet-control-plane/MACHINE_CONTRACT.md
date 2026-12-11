@@ -183,3 +183,7 @@ capabilities 声明 strict_selected_proxy_probe、bounded_selector_failover、ma
 缺确认、未知值和多余参数为 invalid_request；非 root 为 permission_denied；锁竞争为 recovery_busy。读状态时，合法开启但 canonical 损坏返回 unknown，明确关闭保持 disabled；坏配置返回 enabled=null、phase=unknown。自动 producer 遇损坏记录不自作修复或清空预算。显式配置写失败沿用 automatic_config_invalid、automatic_state_invalid、automatic_io 或 automatic_clock_unavailable 等规范错误，非零退出且不暴露设备异常原文。
 
 公共 DTO 仅包含上述布尔、阶段、计数、时间和间隔，不加入 UID、包清单、candidate、boot、cursor 或 journal。身份仍通过原显式私密 inspect 读取。内部持久化与损坏校验以 [STATE_CONTRACT.md](STATE_CONTRACT.md) 为准。
+
+## 配置来源增量（0.2.19）
+
+C-SUB-011 的 `subscription_config_source` 能力、两种来源及完整 sing-box 格式声明为可协商新增字段。公共 `sub.status.configuration` 仅含来源 token，私密 inspector 使用相同字段另附编辑数据；canonical 投影到原 subscription 域。意图、已提交基础、运行证据分开，`null|unknown` 不能补成成功；不新增 JSON 写命令。

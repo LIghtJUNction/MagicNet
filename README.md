@@ -1,14 +1,16 @@
 <div align="center">
   <img src="icon.png" width="112" alt="MagicNet icon">
   <h1>MagicNet</h1>
-  <p>Choose how each app connects on your rooted Android phone.</p>
+  <p>After installing the module, add one subscription URL to get started.</p>
 
   [![Android release](https://img.shields.io/badge/Android-v1.9.9%20%2F%2010627-111111?style=flat-square&logo=android)](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.9)
-  [![Recipe](https://img.shields.io/badge/recipe-0.3.49-111111?style=flat-square)](recipes/magicnet/BUILD_PROMPT.md)
+  [![Recipe](https://img.shields.io/badge/recipe-0.3.50-111111?style=flat-square)](recipes/magicnet/BUILD_PROMPT.md)
   [![License](https://img.shields.io/github/license/LIghtJUNction/MagicNet?style=flat-square)](LICENSE)
 
   [简体中文](README.zh-CN.md) · [English](README.en.md) · [Русский](README.ru.md) · [Download](https://github.com/LIghtJUNction/MagicNet/releases) · [Evidence](recipes/magicnet/VERIFICATION.md)
 </div>
+
+MagicNet uses its own configuration by default. For advanced setups, you can choose a provider’s complete sing-box configuration and apply [configuration overrides](https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/config-overrides.md).
 
 ## Install on your phone
 
@@ -27,15 +29,15 @@ Install the ZIP in your root manager, restart, and open the module WebUI. Turn o
 
 <a href="https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/user-guide.md#url-与本地订阅"><img src="https://github.com/LIghtJUNction/MagicNet/releases/download/readme-gifs-v1.0.0/magicnet-subscription.gif" alt="A subscription is imported, checked and expanded into nodes A, B and C. Open the setup guide." width="100%" /></a>
 
-Open **Subscriptions**. Paste your public HTTPS subscription URL or import a local file, then save. MagicNet checks the candidate configuration before applying it. If validation fails, the previous working configuration stays in place. MagicNet uses the subscriptions and nodes you supply.
+Open **Subscriptions**, paste your public HTTPS subscription URL and choose **Add and enable**. MagicNet prepares and validates the configuration before applying it. Local file imports are also available. If validation fails, the previous working configuration stays in place. Subscriptions and nodes are supplied by you.
 
 [URL and file imports](https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/user-guide.md#url-与本地订阅) · [First-use guide](https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/user-guide.md#第一次使用跟着新手引导完成)
 
-## Choose how each app connects
+## Optional: per-app routing
 
 <a href="https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/user-guide.md#应用策略"><img src="https://github.com/LIghtJUNction/MagicNet/releases/download/readme-gifs-v1.0.0/magicnet-routing.gif" alt="The browser switches from Proxy to Direct after passing through MagicNet. Other apps keep their routes. Open app policy instructions." width="100%" /></a>
 
-In **Apps**, assign a policy to each app. The animation shows one browser changing its route.
+For per-app adjustments, open **Apps** and choose a policy. The animation shows one browser changing its route.
 
 | Policy | What happens |
 | --- | --- |
@@ -45,20 +47,21 @@ In **Apps**, assign a policy to each app. The animation shows one browser changi
 
 You can also set [Wi-Fi rules](https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/user-guide.md#wi-fi-ssidbssid-策略) and choose the route for devices on an [existing hotspot](https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/user-guide.md#热点).
 
-## Pick an exit, then check the connection
+## Optional: nodes and connection checks
 
 <a href="https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/user-guide.md#节点测试与自动组"><img src="https://github.com/LIghtJUNction/MagicNet/releases/download/readme-gifs-v1.0.0/magicnet-nodes.gif" alt="Select node B and watch the active exit move with the selection. Open node and status instructions." width="100%" /></a>
 
-Open **Nodes** to test latency, choose a node or use an automatic group. Then check **Overview** and **Diagnostics**. The default is **TUN**. Advanced eBPF mode depends on the device's kernel.
+Use **Nodes** when you want to test latency, select a node or choose an automatic group. Then check **Overview** and **Diagnostics**. The default is **TUN**. Advanced eBPF mode depends on the device's kernel.
 
 These loops illustrate the controls and routing choices. [Open the full user guide](https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/user-guide.md) for configuration and troubleshooting, or [report a problem](https://github.com/LIghtJUNction/MagicNet/issues).
 
-## Watch the film
+## One link. That is all.
 
+<a href="https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-11-one-link-v1/magicnet-one-link.mp4"><img src="https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-11-one-link-v1/magicnet-one-link-preview.gif" alt="After module installation, enter one subscription URL and choose Add and enable. The input becomes a ready state, then zero manual configuration. Open the 14-second silent film." width="100%" /></a>
 
-<a href="https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-11-switchyard-v1/magicnet-switchyard.mp4"><img src="https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-11-switchyard-v1/magicnet-switchyard-preview.gif" alt="MagicNet · Switchyard. The browser switches from proxy to direct while the player and chat app stay on their own tracks." width="100%" /></a>
+An illustration of the default setup after module installation: one subscription URL, **Add and enable**, then automatic configuration. The example URL and timing are illustrative.
 
-[Download the film with sound · 32 s, MP4](https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-11-switchyard-v1/magicnet-switchyard.mp4) · [Animation source](docs/promo/switchyard/)
+[Download the film · 14 s, silent MP4](https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-11-one-link-v1/magicnet-one-link.mp4) · [Animation source](docs/promo/one-link/)
 
 <details>
 <summary>For AI agents and developers · source, builds and verification</summary>
@@ -79,8 +82,8 @@ MagicNet manages subscriptions, app/domain/Wi-Fi/hotspot routing, DNS, selectors
 | Layer | Current state |
 | --- | --- |
 | Published Android package | [`v1.9.9 / 10627`](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.9) |
-| Recipe | `0.3.49` |
-| Fixed implementation commit | `19e5bc75ddbacf83f3c2613f2c3a6b7f2ffb65ea` |
+| Recipe | `0.3.50` |
+| Fixed implementation commit | `0671f147189b8214f6468a22be4a8f7fc79866e7` |
 | Fixed sing-box core | `3a155d21872b22e6b9b75326c98d11f7ff159a2e` / `1.15.0-alpha.13` |
 
 The recipe defines required behavior; the pinned source provides the maintained implementation; Releases provide installable artifacts. [Verification](recipes/magicnet/VERIFICATION.md) records source tests, package checks, Android emulator results and physical-device observations separately.

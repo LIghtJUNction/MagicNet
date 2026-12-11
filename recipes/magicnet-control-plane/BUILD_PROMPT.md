@@ -95,3 +95,7 @@ C-SUB-009 的 clear 仍在原锁内写入空策略，且不触发下载或重启
 自动检查由既有分钟 connectivity watchdog 在到期时执行。调度、预算预留和轮转位置统一发布到 [STATE_CONTRACT.md](STATE_CONTRACT.md) 的 network-access-auto 域；意图配置与私密恢复 journal 分开。复用原 per-identity 事务、读前检查、写后读回和并发互斥，主动回滚优先于自动重试。
 
 保留原 repair/check/reapply/rollback 及私密检查范围。机器消费者将 clear 解释为已检查的系统策略正常，不能推出未支持厂商层或真实 Play 联网成功；坏状态、权限错误和不完整观察保持明确的不确定结果。
+
+## 0.2.19 配置来源控制
+
+按 C-SUB-011 暴露配置来源意图、已提交基础与能力声明；继续使用现有 schema=1 和 subscription canonical 域。provider 所有权生效时，MagicNet 策略写命令在 handler 前拒绝，拒绝不写 canonical；只读、订阅、复写、设备透明设置和通用节点选择可用。关闭旧热点意图仍可执行，清理仅针对自有资源，不依赖 provider 存在同名 selector。

@@ -1,5 +1,8 @@
 # MagicNet · Switchyard / 各行其道
 
+> **Archived draft — superseded by [One link](../one-link/).**
+> The owner rejected this film’s visual direction and asked for the current promotional focus to be zero manual configuration after installation, using one subscription URL. This directory preserves the earlier production source; it is no longer the recommended film. The four separate README feature GIFs are outside that rejection scope.
+
 A browser, a player and a chat app start on the same phone. Follow one marble as the browser switches from proxy to direct. The wider view reveals how all three routes fit on the handset.
 
 This 32-second film uses an original kinetic model, Chinese typography, synthesized music and contact sounds. Select English, Russian or Chinese subtitles in your player. The clay-like controls illustrate software behavior. For installation and the actual interface, see the [project guide](../../../README.md).

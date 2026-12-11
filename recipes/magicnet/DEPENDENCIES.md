@@ -4,13 +4,13 @@
 
 | 包 | 版本 | 职责 |
 | --- | --- | --- |
-| magicnet | 0.3.49 | 产品集成、M01–M94 与完整验收 |
-| magicnet-control-plane | 0.2.18 | CLI/JSON/MCP、文件状态、本地面板就绪与诊断 |
-| magicnet-network-runtime | 0.1.29 | 订阅事务、生命周期、退出后清理与低频联网检查 |
-| magicnet-web-console | 0.2.20 | 首页首屏快捷入口、模态快捷键、日常导航与设备操作 |
+| magicnet | 0.3.50 | 产品集成、M01–M97 与完整验收 |
+| magicnet-control-plane | 0.2.19 | CLI/JSON/MCP、文件状态、本地面板就绪与诊断 |
+| magicnet-network-runtime | 0.1.30 | 订阅事务、生命周期、退出后清理与低频联网检查 |
+| magicnet-web-console | 0.2.21 | 首页首屏快捷入口、模态快捷键、日常导航与设备操作 |
 | magicnet-packet-engine | 0.2.4 | 协议、Encryption、连接清理与原生 TUN |
 | magicnet-routing-policy | 0.2.7 | 路由次序、指定拒绝目标、教育分类与 DNS 出口 |
-| magicnet-module-delivery | 0.2.14 | 安装升级、组件、版本选择、构建和正式发布 |
+| magicnet-module-delivery | 0.2.15 | 安装升级、组件、版本选择、构建和正式发布 |
 | software-quality | 0.1.0 | 设计、代码质量、性能证据与工程合同 |
 
 根包直接依赖 control、webui、delivery、quality；control 依赖 runtime，runtime 依赖 engine、policy。所有边均为可检查、递归打包的 Markdown 配方，pack 时由 LOCK 记录摘要。webui、delivery 与 control 的集成由根包协调，避免重复分发规格。
@@ -29,7 +29,7 @@ WebUI 的静态路径、简化导航和公共视觉组件沿用 schema=1 机器�
 
 ## 维护实现的固定来源
 
-`generated/magicnet-android/` 固定独立源码仓库 [LIghtJUNction/magicnet-android](https://github.com/LIghtJUNction/magicnet-android) 的实现提交 `19e5bc75ddbacf83f3c2613f2c3a6b7f2ffb65ea`，tree `3d8dbdddcfd1bbec389c29195b89b2f33c12d90d`。gitlink、可复用工作流和三语 README 使用同一固定值；既有严格联网检查与选择补偿的验证见[连接恢复验收](../../docs/connectivity-recovery-2026-11-18.md)。历史 2026-11-15 的七次增量提交修复 watcher 生命周期、分流编辑、TUN 冲突观察、配置事务及卸载中断恢复，完整复现、七个提交和验证范围见[11-15 检查报告](../../docs/comprehensive-audit-2026-11-15.md)与 [VERIFICATION.md](VERIFICATION.md)。
+`generated/magicnet-android/` 固定独立源码仓库 [LIghtJUNction/magicnet-android](https://github.com/LIghtJUNction/magicnet-android) 的实现提交 `0671f147189b8214f6468a22be4a8f7fc79866e7`，tree `d6f810664431c1c22592aaa529daab2ce4f67553`。gitlink、可复用工作流和三语 README 使用同一固定值；既有严格联网检查与选择补偿的验证见[连接恢复验收](../../docs/connectivity-recovery-2026-11-18.md)。历史 2026-11-15 的七次增量提交修复 watcher 生命周期、分流编辑、TUN 冲突观察、配置事务及卸载中断恢复，完整复现、七个提交和验证范围见[11-15 检查报告](../../docs/comprehensive-audit-2026-11-15.md)与 [VERIFICATION.md](VERIFICATION.md)。
 
 11-15 检查从源码 `73722038ab527c8d9926bc2ab532ba212bfab31e` 继续，保留此前已合入的可信本地订阅、克制 WebUI、规则次序、mDNS 和固定发行资产。此前 `af72e043` 及其对应 PR/构建/Android 结果继续按原始身份保存在 [VERIFICATION.md](VERIFICATION.md)，不用于替代本轮验证。
 
@@ -56,6 +56,8 @@ Android 路由恢复验收使用现有 netd 与 ip 的只读观测。全局及�
 
 ## 2026-11-17 维护输入
 
+以下保留该次维护记录；eCapture 已退役，不再属于当前依赖。当前分发资产以 delivery/EXTERNAL_ASSETS 为准。
+
 本轮在既有规则发行资产、Rust 兼容锁及 npm/Bun 双锁基础上，固定包含可选严格 HTTPS 探测的 sing-box fork 提交；MagicNet 显式启用 with_lx_probe。WebUI 使用 Vue 3.5.45、Vite 8.3.8、Tailwind 4.3.5、KernelSU SDK 3.3.0、Playwright 1.65.1、vue-tsc 3.3.14 和 highlight.js 11.12.0；TypeScript 维持 5.9 系列。运行接口与持久化格式保持。
 
 外部工具使用 yq 4.54.3、eCapture 2.11.0、Zashboard 3.30.0；jq 1.8.2 保持当前正式版。HTTPS 执行器固定 curl 8.23.0、OpenSSL 3.5.9 LTS、zlib 1.4 和 2026-11-05 Mozilla CA，全部摘要见 delivery/EXTERNAL_ASSETS。新规则归档摘要为 df4863416dd56ad6637fdc3edc395d488463b9079d845a27085052a8e69e9e28。
@@ -70,7 +72,7 @@ Android 路由恢复验收使用现有 netd 与 ip 的只读观测。全局及�
 
 - Android arm64、root 管理器、OEM 网络栈、proc/sysfs/netlink，以及当前模式所需内核能力。
 - 构建宿主的 Git、编译器/交叉工具链；沿用维护实现时还需 JDK/d8、Node、KAM。独立实现可选等价工具，模块合同不变。
-- 经许可的固定 sing-box 协议/密码学实现与 MagicNetRules 规则数据；jq/yq、可选转换器、ecapture 和第三方面板按所属合同核验版本、摘要和许可。缺必需能力失败，可选项报告 unsupported。
+- 经许可的固定 sing-box 协议/密码学实现与 MagicNetRules 规则数据；jq/yq、可选转换器和第三方面板按所属合同核验版本、摘要和许可。缺必需能力失败，可选项报告 unsupported。
 - 模板/发行服务、订阅提供者、DNS、代理出口、Tailscale 控制服务及用户授权账号。网络可达性、OEM root/SELinux/TC 能力、最低 Android/WebView 和完整多协议基线仍需实际验证。
 - 正式发行需 GitHub CLI/REST 的 Release 列表、数字 ID 与附件摘要接口；只有发布 job 获得 contents 写权限。恢复另需 Actions run/job/artifact 读权限，不能用尚未公开的标签查询草稿。
 - `.env`、真实订阅、密钥和设备身份不属于配方或验收夹具。测量脚本、临时 C 测量器、真实 mksh 和 KernelSU BusyBox 只用于对应开发验证，不进入模块常驻进程。
@@ -90,6 +92,8 @@ M89 需要能解析标准 YAML 映射、序列与合并键的宿主库。当前 
 0.3.47 的订阅引导解析复用已打包的可信 curl、CA、jq 和固定 AliDNS HTTPS 入口，沿用现有 IPv4/IPv6 引导地址选择；不增加运行库、常驻服务或设备状态字段。WebUI 复用既有 lastResult/lastPhase、三语目录和串行任务队列。发布快照使用 release-run-<run_id> 辅助标签，配方打包重新生成含八包闭包摘要的 LOCK；软件版本和稳定索引仍由正式发布计划管理。
 
 0.3.48 的重试复用模块的进程归属查询、Linux 套接字表、jq 和 curl 本地 SOCKS5 解析。无需新增组件或持久设置。
+
+配置来源与复写重基复用现有 Rust/serde_json、jq、订阅事务与配置锁，无新运行依赖或常驻进程。provider 支持原生完整 sing-box；Clash 仍只在默认模式转换节点。eCapture 退出当前依赖；干净模板来自同一固定默认配置输入。
 
 ## 自动联网策略恢复的依赖边界
 

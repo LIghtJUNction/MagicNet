@@ -5,11 +5,13 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet-module-delivery"
-version = "0.2.14"
+version = "0.2.15"
 kind = "software"
 description = "MagicNet 模块安装、组件分发与安全更新"
 entry = "BUILD_PROMPT.md"
 ~~~
+
+0.2.15 保留来源与复写、提供干净模板并移除 eCapture 载荷。
 
 0.2.14 使用 release-run-<run_id> 辅助标签固定发行快照，准备发布不增加分支，已有快照不能被普通推送改写。精确源码身份、构建、Android、资产和稳定索引门禁保持。
 

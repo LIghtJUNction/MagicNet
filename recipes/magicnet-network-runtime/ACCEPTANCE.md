@@ -165,3 +165,7 @@ LIFE-A24 通过带状态的两族 xtables 夹具验证新建/已有链、旧重�
 | SUB-A30 / SUB-003、016、019 | 真实 TLS 服务的正确/错误主机证书、不受信任 CA、引导重定向、curlrc/代理注入；来源跳转带 username、username:password 或 scheme-relative userinfo；合法 path/query 含 @ | 引导与来源均保留 TLS 校验和固定地址，危险重定向拒绝；原始 Location authority 的 userinfo 不因 curl 省略而放行，合法路径 @ 保持。原始头、订阅路径/query/token 不进入 DNS 请求、公共日志或错误文案，真实网络与模拟控制分别留证 |
 | SUB-A31 / SUB-016、019 | 策略缺失、cli trust clear 后普通零字节文件、非空策略、最终 symlink、目录、不安全父路径、不可读文件及明确授权的内网来源 | 只有缺失或经现有安全 check-source 确认已清空的策略使用默认公网回退；异常文件不冒充空策略。显式可信来源保持原 CIDR/同源/代理语义且不访问公网 DNS，授权变更不主动下载或重启，失败保留旧来源、配置与选择 |
 | SUB-A32 / SUB-020 | 直连失败、受管或自定义入站、其他进程占用、环境代理、HTTP 错误、可用时间耗尽 | 仅符合条件的传输失败触发一次受管重试，保留全部已校验地址。重试的 403/5xx 不再发请求，404/410 保留失效语义，不重置预算。 |
+
+## SUB-A33 配置来源与复写恢复
+
+用不同 DNS final、规则次序、selector/urltest 参数的完整 provider 配置验证保真，以及 tun/ebpf 的设备边界、直接/经组 UDP 防回环；覆盖合法/非法 mark、循环组、重复应用。对默认→provider→默认、provider 更新、停止状态导入、升级及各提交阶段故障验证来源与 checkpoint 一致，旧 journal 可恢复。两份基础中同名字段恰好等于旧复写结果时，重置必须回到新基础。运行正常/失败/未知分别记录，不把核心 check 或夹具通过当 Android 网络成功。

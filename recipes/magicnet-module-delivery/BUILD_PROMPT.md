@@ -99,7 +99,9 @@ HTTPS 执行器输入遵守 EXTERNAL_ASSETS 的固定摘要。缓存命中同样
 
 Android ARM64 可执行文件按 ELF 头、程序段和动态段验证。Android 解释器必须为 /system/bin/linker64；静态输入不得依赖外部动态库，静态 PIE 还须具备可执行身份。普通共享库、错误架构、GNU 加载器或解析失败均拒绝，验证不依赖 file 工具的描述词。
 
-AVD 的 yq 从生产 release lock 读取固定 tag；eCapture 的 Android ARM64/amd64 保持同版，两种资产分别核验摘要。版本不一致须在早期合同检查及下载前拒绝。依赖 readelf 文本的夹具校验固定 C locale；WebUI 审核过的 Zashboard 默认与候选下载须同步当前发行及各自摘要。
+AVD 的 yq 从生产 release lock 读取固定 tag。依赖 readelf 文本的夹具校验固定 C locale；WebUI 审核过的 Zashboard 默认与候选下载须同步当前发行及各自摘要。
+
+eCapture 退出生产与 AVD 下载清单、组件清单和模块归档。清理钩子删除旧载荷，组件打包器拒绝仍含退役工具的输入；升级清除自有二进制、版本标记和下载缓存，保留用户日志，不沿符号链接清理外部路径。
 
 ## 0.2.13 严格探测核心的交付
 
@@ -110,3 +112,7 @@ MagicNet 的核心构建在固定 fork 默认能力之外显式加入 `with_lx_p
 ## 0.2.14 发行快照的辅助标签
 
 按 RELEASE_CONTRACT.md 使用 refs/tags/release-run-<run_id> 固定同次发行快照，准备阶段保持远程分支集合不变。恢复时核对标签、快照父提交、源码身份和计划摘要；已有标签不能由普通推送快进改写，不以重新生成计划覆盖冲突。该标签只固定构建输入，正式版本标签、质量门禁、Android 验收、附件验证和稳定索引更新继续按原发布事务执行。
+
+## 0.2.15 配置来源升级
+
+构建保存本次发行的干净默认模板，切换回 MagicNet 时使用。升级恢复配置来源意图与 override checkpoint：已应用 provider 的基础保持原完整配置，MagicNet 继续从新模板重建节点；desired 与 applied 分开，待应用选择不抢先改变基础。迁移失败按原安装事务报错，不删除恢复证据；新装不携带开发者配置/状态。

@@ -1,8 +1,10 @@
 # MagicNet
 
-Выбирайте маршрут каждого приложения на Android с root.
+После установки модуля достаточно добавить одну ссылку на подписку.
 
 [简体中文](README.zh-CN.md) · [English](README.en.md) · [Русский](README.ru.md)
+
+По умолчанию используется конфигурация **MagicNet**. При необходимости можно выбрать **полную конфигурацию sing-box от провайдера** и применить [переопределения конфигурации](https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/config-overrides.md).
 
 ## Установите на телефон
 
@@ -21,15 +23,15 @@
 
 <a href="https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/user-guide.md#url-与本地订阅"><img src="https://github.com/LIghtJUNction/MagicNet/releases/download/readme-gifs-v1.0.0/magicnet-subscription.gif" alt="Подписка проходит проверку и раскрывается в узлы A, B и C. Открыть руководство." width="100%" /></a>
 
-На странице **Подписки** вставьте свой публичный HTTPS-адрес подписки или импортируйте локальный файл, затем сохраните. MagicNet проверяет конфигурацию перед применением. При ошибке проверки сохраняется предыдущая рабочая конфигурация. Подписки и узлы вы добавляете сами.
+На странице **Подписки** вставьте свой публичный HTTPS-адрес подписки и нажмите **Добавить и включить**. MagicNet подготовит и проверит конфигурацию перед применением. Также доступен импорт локального файла. При ошибке проверки сохраняется предыдущая рабочая конфигурация. Подписки и узлы вы добавляете сами.
 
 [Подробное руководство, на китайском](https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/user-guide.md)
 
-## Выберите маршрут для каждого приложения
+## При необходимости: маршруты приложений
 
 <a href="https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/user-guide.md#应用策略"><img src="https://github.com/LIghtJUNction/MagicNet/releases/download/readme-gifs-v1.0.0/magicnet-routing.gif" alt="После MagicNet браузер переключается с Proxy на Direct. Другие приложения сохраняют маршруты. Открыть настройки приложений." width="100%" /></a>
 
-На странице **Приложения** назначьте политику каждому приложению. На схеме меняется маршрут браузера.
+Для дополнительных настроек откройте **Приложения** и назначьте нужную политику. На схеме меняется маршрут браузера.
 
 | Политика | Как идёт трафик |
 | --- | --- |
@@ -39,24 +41,26 @@
 
 Также можно настроить правила для [Wi-Fi](https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/user-guide.md#wi-fi-ssidbssid-策略) и маршрут устройств в [уже включённой точке доступа](https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/user-guide.md#热点).
 
-## Выберите узел и проверьте соединение
+## При необходимости: узлы и проверка соединения
 
 <a href="https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/user-guide.md#节点测试与自动组"><img src="https://github.com/LIghtJUNction/MagicNet/releases/download/readme-gifs-v1.0.0/magicnet-nodes.gif" alt="Выбор узла B меняет активный выход. Открыть инструкции по узлам и состоянию." width="100%" /></a>
 
-В разделе **Узлы** проверьте задержку, выберите узел вручную или автоматическую группу. Затем проверьте соединение в разделах **Обзор** и **Диагностика**. По умолчанию используется **TUN**. Режим eBPF требует поддержки ядра устройства.
+Если нужно изменить узел, откройте **Узлы**, проверьте задержку и выберите узел вручную или автоматическую группу. Затем проверьте соединение в разделах **Обзор** и **Диагностика**. По умолчанию используется **TUN**. Режим eBPF требует поддержки ядра устройства.
 
 Анимации иллюстрируют управление и маршрутизацию. За подробностями обратитесь к [руководству](https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/user-guide.md). [Сообщить о проблеме](https://github.com/LIghtJUNction/MagicNet/issues).
 
-## Посмотрите ролик
+## Одной ссылки достаточно
 
-<a href="https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-11-switchyard-v1/magicnet-switchyard.mp4"><img src="https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-11-switchyard-v1/magicnet-switchyard-preview.gif" alt="MagicNet. Шарики движутся по трём дорожкам. Браузер переключается с прокси на прямое подключение, а маршруты двух других приложений остаются прежними." width="100%" /></a>
+<a href="https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-11-one-link-v1/magicnet-one-link.mp4"><img src="https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-11-one-link-v1/magicnet-one-link-preview.gif" alt="После установки модуля добавьте ссылку на подписку и нажмите Добавить и включить. Поле превращается в состояние готовности и ноль ручных настроек. Открыть 14-секундный ролик без звука." width="100%" /></a>
 
-[Скачать ролик со звуком · 32 с, MP4](https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-11-switchyard-v1/magicnet-switchyard.mp4) · [Исходники ролика](docs/promo/switchyard/)
+Иллюстрация стандартного запуска после установки модуля: ссылка на подписку, **Добавить и включить**, затем автоматическая подготовка конфигурации. Адрес и длительность анимации приведены для иллюстрации.
+
+[Скачать ролик · 14 с, MP4 без звука](https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-11-one-link-v1/magicnet-one-link.mp4) · [Исходники ролика](docs/promo/one-link/)
 
 <details>
 <summary>Для ИИ и разработчиков · исходники, сборки и проверки</summary>
 
-Версия рецепта: 0.3.49; текущий gitlink: `19e5bc75ddbacf83f3c2613f2c3a6b7f2ffb65ea`; текущий выпуск Android: [v1.9.9 / 10627](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.9). [Установка и изменения](docs/releases/v1.9.9.md).
+Версия рецепта: 0.3.50; текущий gitlink: `0671f147189b8214f6468a22be4a8f7fc79866e7`; текущий выпуск Android: [v1.9.9 / 10627](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.9). [Установка и изменения](docs/releases/v1.9.9.md).
 
 Основной репозиторий хранит Markdown-контракты продукта; `generated/magicnet-android/` закрепляет реализацию отдельным Git-подмодулем. Начните с [требований](recipes/magicnet/BUILD_PROMPT.md), [приёмки](recipes/magicnet/ACCEPTANCE.md) и [проверок](recipes/magicnet/VERIFICATION.md). Независимое восстановление начинается в пустом каталоге и использует полный набор рецептов. Исходники, секреты и данные устройства не входят в архив рецептов.
 

@@ -11,7 +11,7 @@ generic magicnet_cli 是 argv 接口，不是 shell。拒绝 mcp secret、sub �
 file_list/read 拒绝 .config/sing-box、密钥及临时/备份别名、Wi-Fi 列表、应用包名清单、selector 选择、路由/屏蔽域名清单、block.conf、proxy-chain.json、module-update 意图、.log、私密 journal/identity/download/transaction/installer/wifi-policy/hotspot/app-policy/network-access-recovery 状态树、dns-leak-guard 与 eBPF 共享接口名及 symlink 别名；.state/machines 可读。
 log_read 必须脱敏 URL/凭据，redact=false 不能绕过；service/mcp logs named tool 也走脱敏路径。
 私密配置、订阅、覆写检查、流量等保留明确 named tool，不在普通状态汇总自动调用。module-update 只有 named status；network-access 只有 named status/inspect，不暗加自动修复。
-抓包、测速、连接关闭、备份、配置变更都是明确操作，不能被状态读取触发。
+测速、连接关闭、备份、配置变更都是明确操作，不能被状态读取触发。
 
 `magicnet_support_bundle` 显式返回 DIAGNOSTIC_CONTRACT.md 的有界、完整脱敏报告，包括路由、核心、订阅及缓存联网证据。它不运行 fresh 外网探测、不 reconcile、不更新订阅；不会因增强报告而降低 generic 工具的私密路径限制。
 
@@ -50,11 +50,6 @@ log_read 必须脱敏 URL/凭据，redact=false 不能绕过；service/mcp logs 
 - magicnet_dns_set
 - magicnet_dns_status
 - magicnet_dns_test
-- magicnet_ecapture_gotls
-- magicnet_ecapture_help
-- magicnet_ecapture_pcap
-- magicnet_ecapture_status
-- magicnet_ecapture_tls
 - magicnet_file_list
 - magicnet_file_read
 - magicnet_health
@@ -102,4 +97,4 @@ log_read 必须脱敏 URL/凭据，redact=false 不能绕过；service/mcp logs 
 - magicnet_webui_verify
 - magicnet_wifi_status
 
-`magicnet_app_inspect` 是主用户应用名/包名的显式私密只读 named tool，不进入自动资源、汇总或诊断；generic `magicnet_cli` 的 `app inspect`（无论 --json 位置）以及人类 `app` / `app list` / `packages` / `recommendations` 拒绝执行，不能绕过私密边界。人类 `warp` / `node` / `route` / `block` 默认清单同样拒绝。named `magicnet_app_list` / `magicnet_app_packages` / `magicnet_node_list` / `magicnet_node_current` / `magicnet_block_list` 仍是显式路径。完整目录现在为 85 个工具；风险 hints 不是操作授权。
+`magicnet_app_inspect` 是主用户应用名/包名的显式私密只读 named tool，不进入自动资源、汇总或诊断；generic `magicnet_cli` 的 `app inspect`（无论 --json 位置）以及人类 `app` / `app list` / `packages` / `recommendations` 拒绝执行，不能绕过私密边界。人类 `warp` / `node` / `route` / `block` 默认清单同样拒绝。named `magicnet_app_list` / `magicnet_app_packages` / `magicnet_node_list` / `magicnet_node_current` / `magicnet_block_list` 仍是显式路径。完整目录现在为 80 个工具；风险 hints 不是操作授权。

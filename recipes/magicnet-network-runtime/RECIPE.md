@@ -5,7 +5,7 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet-network-runtime"
-version = "0.1.29"
+version = "0.1.30"
 kind = "software"
 description = "MagicNet Android 网络策略与可恢复运行时"
 entry = "BUILD_PROMPT.md"
@@ -16,6 +16,8 @@ source = "../magicnet-packet-engine"
 [dependencies.policy]
 source = "../magicnet-routing-policy"
 ~~~
+
+0.1.30 新增 SUB-021/SUB-A33，完整订阅配置与复写代际恢复。
 
 0.1.28 增加 SUB-020 和 SUB-A32，限制公网订阅的本地重试范围与次数。
 

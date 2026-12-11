@@ -5,11 +5,13 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet-web-console"
-version = "0.2.20"
+version = "0.2.21"
 kind = "software"
 description = "MagicNet 移动网络控制界面"
 entry = "BUILD_PROMPT.md"
 ~~~
+
+0.2.21 新增 UI-SUB-015，来源选择与现有配置复写入口。
 
 0.2.19 增加 UI-SUB-014：中英俄失败提示使用既有 lastResult/lastPhase，重试提交当前 URL 草稿，检查来源保留编辑，本地导入失败重新选择文件；内部原因 token 和私密 URL 不进入错误文案。
 

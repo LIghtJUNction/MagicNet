@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MagicNet · 一个链接 · 本地播放检查</title>
+<style>
+  :root{color-scheme:light;font:16px/1.6 system-ui,sans-serif;color:#181e1f;background:#f7f7f2}
+  body{max-width:1120px;margin:32px auto;padding:0 24px}
+  h1{font-size:24px;font-weight:550;margin:0 0 6px}
+  p{margin:0 0 20px;color:#53615c}
+  video{display:block;width:100%;background:#f7f7f2;border-radius:12px;outline:1px solid #dce2dc}
+  .toolbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:20px}
+  button{border:0;border-radius:999px;padding:12px 22px;background:#4fdcb1;color:#0d4f3c;font:inherit;cursor:pointer}
+  output{font-variant-numeric:tabular-nums;color:#53615c}
+  details{margin-top:24px;color:#53615c}
+  summary{cursor:pointer}
+  code{font-size:14px}
+</style>
+<h1>MagicNet · 一个链接</h1>
+<p>14 秒，静音。用正常速度检查输入、启用、就绪和结尾的衔接。</p>
+<video id="film" controls playsinline preload="metadata" src="out/magicnet-one-link.mp4"></video>
+<div class="toolbar">
+  <button id="restart" type="button">从头以 1× 播放</button>
+  <output id="progress" aria-live="polite">尚未播放</output>
+</div>
+<details>
+  <summary>本地使用说明</summary>
+  <p>将影片放在这个页面旁的 <code>out/magicnet-one-link.mp4</code>，然后用浏览器打开此文件。也可以从此目录运行 <code>python -m http.server 8765 --bind 127.0.0.1</code>，再打开 <code>http://127.0.0.1:8765/preview.html</code>。页面不请求外部服务。</p>
+  <p>播放到结尾只证明播放器走完了时间轴。观看者仍需判断动作、字号、阅读时间和循环接点，不能用进度代替视觉评审。</p>
+</details>
+<script>
+  const film=document.querySelector('#film');
+  const progress=document.querySelector('#progress');
+  document.querySelector('#restart').addEventListener('click',async()=>{
+    film.pause(); film.currentTime=0; film.playbackRate=1;
+    try { await film.play(); } catch { progress.value='请使用影片的播放按钮'; }
+  });
+  function update(){
+    const duration=Number.isFinite(film.duration)?film.duration.toFixed(1):'—';
+    progress.value=`${film.ended?'已到结尾':film.paused?'已暂停':'播放中'} · ${film.playbackRate}× · ${film.currentTime.toFixed(1)} / ${duration} 秒`;
+  }
+  for(const event of ['loadedmetadata','play','pause','timeupdate','ratechange','ended']) film.addEventListener(event,update);
+  film.addEventListener('error',()=>{progress.value='未找到影片，请检查 out/magicnet-one-link.mp4';});
+</script>
+</html>

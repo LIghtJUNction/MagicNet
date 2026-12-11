@@ -82,3 +82,7 @@
 | 能力与公开输出 | 新 command/feature/确认声明存在，旧快照不当新能力；公开 DTO 不含包、UID、candidate、boot/cursor 或设备异常原文，原手动确认和私密 inspect 仍通过。 |
 
 调度复现、WebUI 与跨 OEM 的分层证据归入 [M11/M24 附表](../magicnet/ACCEPTANCE.md)，不把 host fixture 或 Android 编译当作其他 OEM 实机通过。
+
+## C-SUB-011 验收
+
+缺省只读查询不创建状态；保存 provider 后已应用仍是原来源；存在事务时 applied=null，拒绝再次切换。多来源、非法/超长 marker、未知来源和 JSON 写请求均不伪成功，公共结果不含私密 canary。provider 的受保护策略命令提前拒绝且夹具目录不变；只读/独立控制可用，关闭旧热点无 API 依赖、部分清理失败可重试且保留其他 selector。

@@ -141,3 +141,11 @@ set/clear 不触发下载、重启、清空订阅来源或删除有效配置。�
 C-SUB-002 的 last.result/last.phase 继续作为公共阶段事实，WebUI 将其映射为可操作的本地化说明。内部原因 token、私密 URL、响应正文和原始错误均不因此增加到公共结果；未知或仅后台失败时使用通用失败。保留 schema=1、现有 capabilities、命令和退出状态。
 
 C-SUB-009 的 trust clear 生成的空策略可让 runtime/SUB-019 恢复默认公网解析。判定必须结合当前 scheme/host/port 的安全 check-source 成功与最终普通、可读、非 symlink、零字节文件；不能以单一文件大小检查绕过父路径或授权验证。非空策略与异常文件继续交由原信任解析，显式可信内网来源不走公网 DNS。clear 本身仍不联网、不启动或重启服务。
+
+## C-SUB-011 配置来源
+
+`sub config-source get` 只读；`set magicnet|provider` 在原来源锁内原子保存选择，不主动拉取或启停，`sub update-all` 应用。provider 在多个已有来源或未恢复事务时拒绝。`--json` 不获得新写例外。
+
+capabilities 新增 feature `subscription_config_source`、sources `[magicnet,provider]`、provider format `sing-box`。`sub.status.configuration` 和私密 `sub.inspect.configuration` 共用 `config_source`/`applied_config_source`（magicnet/provider/null）；前者保存意图，后者已提交基础，事务期间或观测失败为空，不证明运行。私密 inspector 仍含 URL，公共接口不含。旧设备缺字段须可识别。
+
+canonical subscription.state 增加 `configured_config_source`/`applied_config_source`，token 为 magicnet/provider/unknown；原生成标记与 override checkpoint 为恢复输入，不变成第二公共状态面。provider 下 DNS/route/app/block/chain/WARP 策略修改、启用默认热点及模板同步在 handler 前拒绝。来源未知/事务中不能按默认放行；独立设备控制和 hotspot disable 保留，拒绝零写入。

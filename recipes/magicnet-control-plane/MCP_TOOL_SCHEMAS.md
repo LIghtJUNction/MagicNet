@@ -1,6 +1,6 @@
 # MCP 工具的完整公开 Schema
 
-v1.8.0 的 release CLI 在隔离宿主目录经认证 tools/list 实际返回，共 85 项；未认证请求被拒绝。只包含公开接口，不包含实际用户配置。
+当前合同共 80 项，以 v1.8.0 release CLI 在隔离宿主目录经认证 tools/list 实测目录为基线，已移除退役工具。基线测试中未认证请求被拒绝；本表只包含公开接口，不包含实际用户配置。
 
 ~~~json
 [
@@ -674,130 +674,6 @@ v1.8.0 的 release CLI 在隔离宿主目录经认证 tools/list 实际返回，
       "type": "object"
     },
     "name": "magicnet_sysroute_snapshot"
-  },
-  {
-    "annotations": {
-      "destructiveHint": true,
-      "idempotentHint": false,
-      "openWorldHint": true,
-      "readOnlyHint": false
-    },
-    "description": "Show bundled eCapture binary status and kernel prerequisites.",
-    "inputSchema": {
-      "additionalProperties": false,
-      "properties": {},
-      "type": "object"
-    },
-    "name": "magicnet_ecapture_status"
-  },
-  {
-    "annotations": {
-      "destructiveHint": true,
-      "idempotentHint": false,
-      "openWorldHint": true,
-      "readOnlyHint": false
-    },
-    "description": "Show eCapture help for tls, gotls, nspr, or pcap.",
-    "inputSchema": {
-      "additionalProperties": false,
-      "properties": {
-        "command": {
-          "enum": [
-            "tls",
-            "gotls",
-            "nspr",
-            "pcap"
-          ],
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "name": "magicnet_ecapture_help"
-  },
-  {
-    "annotations": {
-      "destructiveHint": true,
-      "idempotentHint": false,
-      "openWorldHint": true,
-      "readOnlyHint": false
-    },
-    "description": "Run a bounded eCapture TLS plaintext/event capture. Output is written under MagicNet .log.",
-    "inputSchema": {
-      "additionalProperties": false,
-      "properties": {
-        "duration_seconds": {
-          "maximum": 60,
-          "minimum": 1,
-          "type": "integer"
-        },
-        "pid": {
-          "type": "string"
-        },
-        "uid": {
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "name": "magicnet_ecapture_tls"
-  },
-  {
-    "annotations": {
-      "destructiveHint": true,
-      "idempotentHint": false,
-      "openWorldHint": true,
-      "readOnlyHint": false
-    },
-    "description": "Run a bounded eCapture Go TLS plaintext/event capture. Output is written under MagicNet .log.",
-    "inputSchema": {
-      "additionalProperties": false,
-      "properties": {
-        "duration_seconds": {
-          "maximum": 60,
-          "minimum": 1,
-          "type": "integer"
-        },
-        "pid": {
-          "type": "string"
-        },
-        "uid": {
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "name": "magicnet_ecapture_gotls"
-  },
-  {
-    "annotations": {
-      "destructiveHint": true,
-      "idempotentHint": false,
-      "openWorldHint": true,
-      "readOnlyHint": false
-    },
-    "description": "Run a bounded eCapture pcap capture on an interface. The pcapng file is written under MagicNet .log.",
-    "inputSchema": {
-      "additionalProperties": false,
-      "properties": {
-        "duration_seconds": {
-          "maximum": 60,
-          "minimum": 1,
-          "type": "integer"
-        },
-        "filter": {
-          "type": "string"
-        },
-        "ifname": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "ifname"
-      ],
-      "type": "object"
-    },
-    "name": "magicnet_ecapture_pcap"
   },
   {
     "annotations": {

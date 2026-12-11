@@ -252,3 +252,13 @@ CLI、WebUI、安装向导与定时刷新共用同一后端授权。前端接受
 普通公网 HTTPS 来源耗尽直连重试且最后一次发生连接失败、超时或中断，未收到有效 HTTP 状态时，才可用剩余下载预算请求一次。保留 SUB-019 的解析和整组校验，使用本地解析的 SOCKS5 与固定地址，按原主机验证 TLS。只允许当前配置中无认证、限于 127.0.0.1 或 ::1 的 mixed-in，且端口唯一监听套接字必须属于本模块对应配置的 sing-box 进程。
 
 自定义信任来源、环境代理、无归属监听、证书错误、HTTP 错误和超出时间预算均不得触发这次请求。重试不跟随跳转、不切换 User-Agent、不重开退避流程。404/410 保持来源失效语义，其他失败沿用原缓存规则，保留上一次有效配置。
+
+## SUB-021 配置来源与复写重基
+
+持久意图 `.config/magicnet/config-source` 只接受 `magicnet|provider`，缺失为 MagicNet。已提交生成目录的私密 `config-source` 标记描述其基础，缺失按旧版 MagicNet 解释；无效或不可读不能回退成功。来源写入沿用订阅来源锁，未恢复事务时拒绝。
+
+默认模式继续提取节点与原策略组设置。provider 只接受一个来源的完整 sing-box JSON，必须有 DNS、路由与有效节点；节点列表、Clash 及多个来源明确拒绝，不把节点转换当完整策略转换。保留 provider DNS/业务规则/出口与组，替换 Android 受管入站及本地管理设置；原入站引用映射到受管入口，未知引用拒绝。保留规则相对次序。
+
+provider 不运行 MagicNet 的 DNS、路由、链、WARP 与应用策略生成，不运行默认热点策略过期循环。直接 UDP DNS 及经 selector/urltest 到 direct 的实际套接字叠加高位 `0x40000000` 防回环，原低位不变；字符串 routing mark 按锁定 sing-box 的 unsigned base-0 规则解析，非法值拒绝。只操作模块自有入口规则；设备透明模式与本地 API 适配仍保留。
+
+完整基础导入记录私密代际，当前 active override 在新基础上重新应用，不使用旧 checkpoint 反向撤销新来源碰巧相同的值。重复应用幂等；停机导入保留代际供下次启动。订阅 journal 包含原 checkpoint，失败与中断恢复配置、work、来源及 checkpoint；旧 journal 兼容。MagicNet/provider 切换不删除用户复写草稿或 active 意图。provider 切回 MagicNet 使用随发行包保存的干净默认模板。
