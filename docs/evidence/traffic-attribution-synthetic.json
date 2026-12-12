@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "tun_bytes": 1000000,
+  "samples": [
+    {"local_path": "forwarded", "egress": "domestic_direct", "connections": 3, "upload_bytes": 900, "download_bytes": 1800},
+    {"local_path": "forwarded", "egress": "proxy", "connections": 1, "upload_bytes": 100, "download_bytes": 200},
+    {"local_path": "unknown", "egress": "unknown", "connections": 1, "upload_bytes": 50, "download_bytes": 0}
+  ]
+}
