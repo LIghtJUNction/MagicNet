@@ -12,6 +12,13 @@
 
 MagicNet uses its own configuration by default. For advanced setups, you can choose a provider’s complete sing-box configuration and apply [configuration overrides](https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/config-overrides.md).
 
+
+The default imports subscription nodes into the module’s bundled policy template; it supplies no subscription or nodes. Provider mode requires one source containing a complete sing-box JSON configuration. Node lists, share links and Clash subscriptions use the default mode. Provider DNS, business rules and groups are preserved, with Android inbound, DNS loop prevention and local management API adaptations. The WebUI starts an update for existing subscriptions after saving the choice; the CLI setter only saves it and needs a subsequent subscription update. A successful update commits the new base.
+
+Overrides use JSON Merge Patch: objects merge, arrays replace, and `null` removes a field. For example, `{"log":{"level":"info"}}` changes only the log level. Saving a draft does not activate it; use **Save and apply**. Reset removes override effects while keeping the current base. Use dedicated controls for managed inbounds and APIs. Provider mode restricts MagicNet policy controls for apps, DNS, Wi-Fi and hotspots; use overrides or return to the default mode. See [configuration sources](https://github.com/LIghtJUNction/magicnet-android/blob/3192a0f6b03e64a6fc1b0811e9d0c3d5ebce269e/docs/configuration-sources.md).
+
+Saved source choice, committed configuration, running core and working connectivity are separate states. Connectivity checks probe specific HTTPS endpoints through the selected proxy path. Success does not establish connectivity for every app, domain or network; failure does not establish a complete traffic outage. Node latency tests do not replace actual application traffic checks.
+
 ## Install on your phone
 
 <a href="https://github.com/LIghtJUNction/MagicNet/releases/latest"><img src="https://github.com/LIghtJUNction/MagicNet/releases/download/readme-gifs-v1.0.0/magicnet-install.gif" alt="A MagicNet ZIP enters a rooted Android phone. Restart to load the module. Open the downloads." width="100%" /></a>
