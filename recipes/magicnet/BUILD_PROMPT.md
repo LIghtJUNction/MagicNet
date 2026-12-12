@@ -7,7 +7,7 @@
 - 生产目标为 Android root/arm64，支持 Magisk、KernelSU、APatch；WebUI 使用模块管理器的 WebView/浏览器桥。Linux 与 x86_64 模拟器用于开发验证。最低 Android/WebView 版本未知；Java 桥的 API 26 目标不构成全产品兼容承诺。
 - 语言、框架由实现者按特权边界、协议兼容和维护成本选择。WebUI 保留 zh-CN/en/ru；安装向导和菜单保留已有中、英、俄、日、韩及回退。机器 token、参数、配置和日志不翻译。
 - 项目名保持 MagicNet。`recipes/` 为主要输入；实现放在独立小写连字符源码仓库，并以同名固定子模块接入 `generated/`。跟踪 `.gitmodules` 和 gitlink，不向容器提交普通源码。
-- 当前维护实现为 `LIghtJUNction/magicnet-android@4e24f86e2c3678639c5b85a5ce10e61e8e52cf4a`；全部固定依赖见 [DEPENDENCIES.md](DEPENDENCIES.md)，来源归属见 [PROVENANCE.md](PROVENANCE.md)。源码和观察 checkout 不属于 Recipkg 依赖或归档负载。
+- 当前维护实现为 `LIghtJUNction/magicnet-android@b133830aa4150e0135a555abdd0392c44404b8d0`；全部固定依赖见 [DEPENDENCIES.md](DEPENDENCIES.md)，来源归属见 [PROVENANCE.md](PROVENANCE.md)。源码和观察 checkout 不属于 Recipkg 依赖或归档负载。
 - 完整阅读本文件、BEHAVIOR、ACCEPTANCE、FEEDBACK、SOURCE_AUDIT、PERFORMANCE、REWRITE_CONTRACT、PROVENANCE、DEPENDENCIES、LICENSE，以及四个直接依赖和所有递归依赖的全部 Markdown。归档按 alias 展开，完整闭包为八包。
 
 ## 依赖与合同入口
@@ -36,7 +36,7 @@
 - **持久化与幂等：** 暂存目录晋升后，自有规则、缓存、Tailscale 路径和 checkpoint/last-known-good 继续有效，外部路径与停止意图保留。网络策略恢复保留最初完整共享 UID、策略与逐项进度；回执重放也先核对当前 marker、owner 和 journal。模块目录 manifest 及引用资源完整。
 - **核心生命周期（M41–M43、M48）：** 启动超时不传入长期守护；核心就绪前由启动者回收，就绪后脱离旧命令组超时。Android mksh 32 位 PID 校验准确；日志尾读索引按请求行数分配。同步固定上游并保留 fork 协议和生产 tags；握手失败清理连接/回调，流挂接与关闭共享一致并发状态。
 - **路由与 DNS（M38、M49、M50、M55、M60）：** 保留 POLICY_INVENTORY 的五个指定拒绝目标及端口边界、16 个教育后缀和完整优先级。删除 Voice 专用脚本、Sukka 数据及 IP/端口规则，保留普通 ChatGPT 域名/应用、meta-openai、ai-chatgpt 和 DNS。受管未知域名使用经 proxy 的 doh-cloudflare；代理不可用时失败。缺失的 default_domain_resolver 使用 bootstrap-local-dns；已有 resolver、显式 profile、独立配置 DNS 图、国内/Direct/LAN/Tailnet 规则保留。只迁移精确旧官方模板 pin，保留自定义 repo/ref/digest。托管应用、自定义域名、广告规则按该顺序插入；保护 DNS、sniff/resolve/route-options 准备动作、模式、拒绝、LAN 与真实 Tailnet 规则，显式 action:route 不提高业务优先级，原数组保持原序。交错于后置保护前的用户规则保持已有优先级；六种物化顺序与重复应用结果一致。`.local` 与 RFC 6762 的 IPv4/IPv6 链路本地反向区域使用原生 mDNS，先于模式的公网 DNS；失败无公共后备，home.arpa 与 .lan 不因此获得本地解析。范围、边界与固定规则资产按 POLICY-A26–A33 验收。
-- **安装与升级（M51、M54）：** 状态统一 `.state`，缓存/私密临时载荷统一 `.cache`；旧 `.local/state`、`.tmp` 作一次迁移输入。冲突保留目标并私密保存旧数据，失败不丢数据；移除旧 network-card 图标。安装/卸载共用固定 kamfw/launcher.sh，移除重复 lib/kamfw-web，保留浏览器回退、有界等待与错误传播。
+- **安装与升级（M51、M54）：** 状态统一 `.state`，缓存/私密临时载荷统一 `.cache`；旧 `.local/state`、`.tmp` 作一次迁移输入。冲突保留目标并私密保存旧数据，失败不丢数据；移除旧 network-card 图标。安装/卸载共用固定 kamfw/launcher.sh，移除重复 lib/kamfw-web，保留浏览器回退、有界等待与错误传播。 普通首次安装与升级默认不启动浏览器、不等待订阅输入；校验、迁移及权限设置成功后直接完成，用户在 WebUI 配置。仅显式 MAGICNET_INSTALL_ONBOARDING=1 或 MAGICNET_SETUP=force 且未被禁用时允许有界交互引导。
 - **锁与监督（M52）：** 配置锁记录实际执行 shell PID 和启动身份，活/暂停/未知 owner 保留互斥。停止先清理自有热点路由/DNS，再结束核心。fswatch 在有界锁内重查，重复启动保留健康 PID；长期进程不继承锁 FD。controller 与框架 lifecycle 锁分离、顺序固定；生成文件相对路径排除保留。用真实固定框架验证首次/重复/并发启停、忙锁与排除规则。
 - **反馈驱动的停服验收（M85–M86）：** 按 [FEEDBACK.md](FEEDBACK.md) 的 F01–F07 追踪来源、当前证据和 pending。路由快照与清理按 runtime LIFE-011 取得数值表身份，命名变化、数字外观别名和不一致观测不能漏记自有规则或误删外部规则。prepared 基线须有数值格式证明，旧基线仅在核心停止且无 TUN 路由时重建；删除中途观测失败停止后续并保留 ledger，active schema 2 不变且旧漏记不追认。显式停止按 LIFE-012 在取配置锁前暂停自有热点周期循环；新增步骤不强杀已执行 reconcile，沿用原事务协议。quiesce/取锁失败先 try 共享配置锁，持有 guard 后逐项核验核心/归属再恢复此前确认运行的维护集合；锁忙或 I/O 未知保留原错误并标明 restoration deferred，不新建后台任务或继续争锁。实际耗时、五轮启停、应用网络与恢复分别留证，闭单与源码回归不能代替当前设备验收。
 - **重复启动与 DNS 安装成本（M26、M87）：** 按 runtime LIFE-013–014，在共享配置锁内确认核心精确归属与存活、停用/移除及恢复事务入口均无、disruptive 未请求，才允许 start/ensure 快路。仍加载原 shell bootstrap 并再次判断 disruptive；start 保留幂等维护启动和原 cgroup 脱离，ensure 快路不另启维护进程，unknown 或任一前置不满足回原命令。DNS 重建只在本事务完整 detach 一次，新空链免重复 flush，完整安装后才挂接；故障与重试仍保持精确清理。同设备分别测冷启动、重复 start、ensure 与网络结果。

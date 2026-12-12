@@ -19,7 +19,7 @@
 
 ## 启动器接口与来源
 
-现行安装、卸载入口共用固定 `MemDeco-WG/kamfw` 子模块中的 `lib/kamfw/launcher.sh`。安装时使用 `import launcher`；卸载临时会话复制该文件，使模块目录删除后仍能完成已启动的告别流程。源码、发布包和工作流只维护这一启动器来源，移除 `lib/kamfw-web/` 目录及其覆盖加载逻辑。
+现行安装、卸载入口共用固定 `MemDeco-WG/kamfw` 子模块中的 `lib/kamfw/launcher.sh`。仅显式启用的安装引导使用 `import launcher`，普通安装无需浏览器即可成功返回；卸载临时会话复制该文件，使模块目录删除后仍能完成已启动的告别流程。源码、发布包和工作流只维护这一启动器来源，移除 `lib/kamfw-web/` 目录及其覆盖加载逻辑。
 
 `launch browser <http(s)-url>` 在 Android 当前用户中打开页面：先查询该用户的浏览器角色，依次尝试指定浏览器、通用 BROWSABLE intent 和 Binder activity 入口。每次系统命令有界等待；ActivityManager 输出错误时继续按失败处理，即使命令退出码为零。保留 `launch url|link`、`launch app|pkg` 和直接 URL 调用；导入无副作用，调用保留失败退出码，不污染调用者变量。
 
