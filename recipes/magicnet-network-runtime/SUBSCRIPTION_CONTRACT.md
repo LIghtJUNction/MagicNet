@@ -262,3 +262,7 @@ CLI、WebUI、安装向导与定时刷新共用同一后端授权。前端接受
 provider 不运行 MagicNet 的 DNS、路由、链、WARP 与应用策略生成，不运行默认热点策略过期循环。直接 UDP DNS 及经 selector/urltest 到 direct 的实际套接字叠加高位 `0x40000000` 防回环，原低位不变；字符串 routing mark 按锁定 sing-box 的 unsigned base-0 规则解析，非法值拒绝。只操作模块自有入口规则；设备透明模式与本地 API 适配仍保留。
 
 完整基础导入记录私密代际，当前 active override 在新基础上重新应用，不使用旧 checkpoint 反向撤销新来源碰巧相同的值。重复应用幂等；停机导入保留代际供下次启动。订阅 journal 包含原 checkpoint，失败与中断恢复配置、work、来源及 checkpoint；旧 journal 兼容。MagicNet/provider 切换不删除用户复写草稿或 active 意图。provider 切回 MagicNet 使用随发行包保存的干净默认模板。
+
+## 单源订阅转换
+
+旧式 ss:// 整段 Base64 地址批量转换为 SIP002，保留名称与认证内容。单源转换通过校验且去重后数量覆盖原始条数时，跳过逐条重复解析。数量不足时按原生解析结果核对，多源继续逐源校验。验证旧格式与 VMess 混合输入、重复项、过滤和转换失败回退。

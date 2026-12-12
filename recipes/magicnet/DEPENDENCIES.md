@@ -29,7 +29,7 @@ WebUI 的静态路径、简化导航和公共视觉组件沿用 schema=1 机器�
 
 ## 维护实现的固定来源
 
-`generated/magicnet-android/` 固定独立源码仓库 [LIghtJUNction/magicnet-android](https://github.com/LIghtJUNction/magicnet-android) 的实现提交 `b133830aa4150e0135a555abdd0392c44404b8d0`，tree `2e2f5563ef076ae6ae8ddbaedfc35ef0ff868ef5`。gitlink、可复用工作流和三语 README 使用同一固定值；既有严格联网检查与选择补偿的验证见[连接恢复验收](../../docs/connectivity-recovery-2026-11-18.md)。历史 2026-11-15 的七次增量提交修复 watcher 生命周期、分流编辑、TUN 冲突观察、配置事务及卸载中断恢复，完整复现、七个提交和验证范围见[11-15 检查报告](../../docs/comprehensive-audit-2026-11-15.md)与 [VERIFICATION.md](VERIFICATION.md)。
+`generated/magicnet-android/` 固定独立源码仓库 [LIghtJUNction/magicnet-android](https://github.com/LIghtJUNction/magicnet-android) 的实现提交 `820fbdaf3b124b16172dc0f8b01b37ae1ecf003e`，tree `e7f5c96698ba079aa21d4f3ca3af30d82f1bb55f`。gitlink、可复用工作流和三语 README 使用同一固定值；既有严格联网检查与选择补偿的验证见[连接恢复验收](../../docs/connectivity-recovery-2026-11-18.md)。历史 2026-11-15 的七次增量提交修复 watcher 生命周期、分流编辑、TUN 冲突观察、配置事务及卸载中断恢复，完整复现、七个提交和验证范围见[11-15 检查报告](../../docs/comprehensive-audit-2026-11-15.md)与 [VERIFICATION.md](VERIFICATION.md)。
 
 11-15 检查从源码 `73722038ab527c8d9926bc2ab532ba212bfab31e` 继续，保留此前已合入的可信本地订阅、克制 WebUI、规则次序、mDNS 和固定发行资产。此前 `af72e043` 及其对应 PR/构建/Android 结果继续按原始身份保存在 [VERIFICATION.md](VERIFICATION.md)，不用于替代本轮验证。
 
@@ -39,7 +39,7 @@ WebUI 的静态路径、简化导航和公共视觉组件沿用 schema=1 机器�
 
 | 源码子模块 | 固定提交 |
 | --- | --- |
-| sing-box | `3a155d21872b22e6b9b75326c98d11f7ff159a2e` |
+| sing-box | `4e81e2578948203fff5f017f8c00879a904ae90f` |
 | MagicSingBox 默认模板 | `4c0fbdec48a623bcca8219c6c118191ef537a5ef` |
 | MagicNetRules（配方 0.3.40 目标） | `e7aa2143b841512f2009917289c29cb11549d3c9` |
 | kamfw | `a7788737b938a9ed930645befe2526b626999a22` |
