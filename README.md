@@ -3,7 +3,7 @@
   <h1>MagicNet</h1>
   <p>After installing the module, add one subscription URL to get started.</p>
 
-  [![Android release](https://img.shields.io/badge/Android-v1.9.12%20%2F%2010630-111111?style=flat-square&logo=android)](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.12)
+  [![Android release](https://img.shields.io/badge/Android-v1.9.13%20%2F%2010631-111111?style=flat-square&logo=android)](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.13)
   [![Recipe](https://img.shields.io/badge/recipe-0.3.54-111111?style=flat-square)](recipes/magicnet/BUILD_PROMPT.md)
   [![License](https://img.shields.io/github/license/LIghtJUNction/MagicNet?style=flat-square)](LICENSE)
 
@@ -72,7 +72,7 @@ MagicNet manages subscriptions, app/domain/Wi-Fi/hotspot routing, DNS, selectors
 
 | Goal | Entry point |
 | --- | --- |
-| Install and use MagicNet | [Releases](https://github.com/LIghtJUNction/MagicNet/releases) and [v1.9.12 installation notes](docs/releases/v1.9.12.md) |
+| Install and use MagicNet | [Releases](https://github.com/LIghtJUNction/MagicNet/releases) and [v1.9.13 installation notes](docs/releases/v1.9.13.md) |
 | Build the maintained implementation | [Source repository](https://github.com/LIghtJUNction/magicnet-android) and [build guide](generated/magicnet-android/docs/build.md) |
 | Rebuild from requirements | [Product recipe](recipes/magicnet/BUILD_PROMPT.md) and [acceptance](recipes/magicnet/ACCEPTANCE.md) |
 | Publish a version | [Release guide](docs/releasing.md) |
@@ -81,7 +81,7 @@ MagicNet manages subscriptions, app/domain/Wi-Fi/hotspot routing, DNS, selectors
 
 | Layer | Current state |
 | --- | --- |
-| Published Android package | [`v1.9.12 / 10630`](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.12) |
+| Published Android package | [`v1.9.13 / 10631`](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.13) |
 | Recipe | `0.3.54` |
 | Fixed implementation commit | `b133830aa4150e0135a555abdd0392c44404b8d0` |
 | Fixed sing-box core | `3a155d21872b22e6b9b75326c98d11f7ff159a2e` / `1.15.0-alpha.13` |
