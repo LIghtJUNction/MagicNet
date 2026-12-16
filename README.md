@@ -8,7 +8,7 @@
   <p>After installing the module, add one subscription URL to get started.</p>
 
   [![Android release](https://img.shields.io/badge/Android-v1.9.14%20%2F%2010632-111111?style=flat-square&logo=android)](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.14)
-  [![Recipe](https://img.shields.io/badge/recipe-0.3.54-111111?style=flat-square)](recipes/magicnet/BUILD_PROMPT.md)
+  [![Recipe](https://img.shields.io/badge/recipe-0.3.55-111111?style=flat-square)](recipes/magicnet/BUILD_PROMPT.md)
   [![License](https://img.shields.io/github/license/LIghtJUNction/MagicNet?style=flat-square)](LICENSE)
 
   [简体中文](README.zh-CN.md) · [English](README.en.md) · [Русский](README.ru.md) · [Download](https://github.com/LIghtJUNction/MagicNet/releases) · [Evidence](recipes/magicnet/VERIFICATION.md)
@@ -93,8 +93,8 @@ MagicNet manages subscriptions, app/domain/Wi-Fi/hotspot routing, DNS, selectors
 | Layer | Current state |
 | --- | --- |
 | Published Android package | [`v1.9.14 / 10632`](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.14) |
-| Recipe | `0.3.54` |
-| Fixed implementation commit | `820fbdaf3b124b16172dc0f8b01b37ae1ecf003e` |
+| Recipe | `0.3.55` |
+| Fixed implementation commit | `447d6247fc4dc9817f05b6cc2d26c195fdcc3999` |
 | Fixed sing-box core | `4e81e2578948203fff5f017f8c00879a904ae90f` / `1.15.0-alpha.13` |
 
 The recipe defines required behavior; the pinned source provides the maintained implementation; Releases provide installable artifacts. [Verification](recipes/magicnet/VERIFICATION.md) records source tests, package checks, Android emulator results and physical-device observations separately.
