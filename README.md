@@ -74,6 +74,10 @@ An illustration of the default setup after module installation: one subscription
 
 [Download the film · 14 s, silent MP4](https://github.com/LIghtJUNction/MagicNet/releases/download/promo-2026-12-11-one-link-v1/magicnet-one-link.mp4) · [Animation source](docs/promo/one-link/)
 
+## 作者推荐 · Author’s recommendation
+
+- [YumeBox](https://github.com/YumeYucca/YumeBox)：基于 Mihomo 的 Android 网络代理客户端。
+
 <details>
 <summary>For AI agents and developers · source, builds and verification</summary>
 
