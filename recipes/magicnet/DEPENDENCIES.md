@@ -29,7 +29,7 @@ WebUI 的静态路径、简化导航和公共视觉组件沿用 schema=1 机器�
 
 ## 维护实现的固定来源
 
-`generated/magicnet-android/` 固定独立源码仓库 [LIghtJUNction/magicnet-android](https://github.com/LIghtJUNction/magicnet-android) 的实现提交 `6c35cb625d2ca11a3ca282fdb18ec40ef790dfc7`，tree `e5f9a1f830ef0e49dd7dd93be5493b1b9f063db1`。gitlink、可复用工作流和三语 README 使用同一固定值；既有严格联网检查与选择补偿的验证见[连接恢复验收](../../docs/connectivity-recovery-2026-11-18.md)。历史 2026-11-15 的七次增量提交修复 watcher 生命周期、分流编辑、TUN 冲突观察、配置事务及卸载中断恢复，完整复现、七个提交和验证范围见[11-15 检查报告](../../docs/comprehensive-audit-2026-11-15.md)与 [VERIFICATION.md](VERIFICATION.md)。
+`generated/magicnet-android/` 固定独立源码仓库 [LIghtJUNction/magicnet-android](https://github.com/LIghtJUNction/magicnet-android) 的实现提交 `de19d0649c23893c72af28d1adfbd3f581086842`，tree `8cdcdf91cbb04e57307f2f1c9092adb715a47d15`。gitlink、可复用工作流和三语 README 使用同一固定值；既有严格联网检查与选择补偿的验证见[连接恢复验收](../../docs/connectivity-recovery-2026-11-18.md)。历史 2026-11-15 的七次增量提交修复 watcher 生命周期、分流编辑、TUN 冲突观察、配置事务及卸载中断恢复，完整复现、七个提交和验证范围见[11-15 检查报告](../../docs/comprehensive-audit-2026-11-15.md)与 [VERIFICATION.md](VERIFICATION.md)。
 
 11-15 检查从源码 `73722038ab527c8d9926bc2ab532ba212bfab31e` 继续，保留此前已合入的可信本地订阅、克制 WebUI、规则次序、mDNS 和固定发行资产。此前 `af72e043` 及其对应 PR/构建/Android 结果继续按原始身份保存在 [VERIFICATION.md](VERIFICATION.md)，不用于替代本轮验证。
 
@@ -104,3 +104,5 @@ M11/M24 自动恢复复用现有 Rust CLI、Java 8 反射桥、Android framework
 默认模板沿用现有 `cn-direct`、`bootstrap-local-dns` 和打包规则集。联网恢复复用现有包清单接口和启动时钟，无新增运行依赖。
 
 本次 #472/#473 使用上述新固定 testing fork，不降级到官方 1.14.x；现有 sing-tun alpha 已包含 Android netlink 路由规则事件订阅。core-to-CLI 复用已有 magicnet-cli，无新增运行库或常驻进程。
+
+正式构建固定 KAM v0.6.16 官方源码提交 `11394ce0a08d1e6c6e57a6aaf63c3fca9d1ad6a4`，使用锁定依赖安装并核对版本；缓存仅限 KAM 可执行文件，不恢复 Rustup。
