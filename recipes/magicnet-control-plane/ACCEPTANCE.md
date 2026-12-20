@@ -98,3 +98,7 @@
 ## 自动恢复观察验收
 
 同轮检查 MIUI 的 Wi-Fi 和两个移动数据通道时，包枚举总计一次。变更包归属后再读写原对象，须重新校验身份，身份冲突时禁止写入。预置旧的 `clear` 或 `repaired` 记录并使时钟不可读，确认启用时返回 `unknown`、时间为空、计数为零，关闭时返回 `disabled`。
+
+## Dashboard selector 持久化（#473）
+
+用真实本地 Clash API 选择非默认节点，验证 .config store 与 runtime 一致；无效成员与损坏 store 不成功也不改运行值。无 core cache 重启并回放，保持新选择与其他已保存意图。热点/rollback/replay 不得覆盖独立用户配置；真机重启另外留证。

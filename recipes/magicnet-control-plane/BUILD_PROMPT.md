@@ -103,3 +103,7 @@ C-SUB-009 的 clear 仍在原锁内写入空策略，且不触发下载或重启
 ## 自动恢复的观察范围
 
 每轮只读扫描枚举一次应用包，三个 MIUI 网络通道共用本轮清单。单项读取、修改和写后核验须重新检查身份。读取自动恢复状态时，先核对本次启动的时钟，再返回上次扫描结果。
+
+## Clash 面板 selector 持久化（#473）
+
+受控核心启动时启用私有 core-to-CLI 持久化 hook；Clash API 的正常 selector PUT 在确认成员有效后复用 `cli api select` 的 checked/加锁/原子替换 store，再修改运行值。失败不返回成功；传入路径不得来自 HTTP，节点名称不进入 argv 或 canonical 状态。CLI 自有事务、回放和补偿的 loopback 请求标记 transient，不重写持久意图；热点由独立策略所有者维护。

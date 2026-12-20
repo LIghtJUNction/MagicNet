@@ -1,7 +1,7 @@
 # TUN 与 eBPF 引擎
 
 重建满足 MagicNet 的 sing-box 兼容数据面。生产 Android arm64 保留 tun 与 with_ebpf；Linux amd64 用于校验/主机测试。模块只允许 tun|ebpf；内部 eBPF mode local/shared/hybrid 是其子配置，不是第三种模块模式。
-来源 fork 为 LIghtJUNction/sing-box，当前固定完整 revision `4e81e2578948203fff5f017f8c00879a904ae90f`，已同步上游 testing `e5d91fa79f6319d5de940d6c81d81f0fe53b9476`。父仓库 sing-box.version 为 `1.15.0-alpha.13`，正式构建身份应包含 `1.15.0-alpha.13+LIghtJUNction.4e81e2578948`，验证二进制也须明确构建身份；完整提交、基础版本、with_lx_probe 标签与二进制摘要分别核对，不能只看版本名。更新前的消费固定点和历史版本差异保留于 PROVENANCE / VERIFICATION。
+来源 fork 为 LIghtJUNction/sing-box，当前固定完整 revision `2929b06ab6704ee82b041f42e8d884c8e08841a5`，已同步上游 testing `e5d91fa79f6319d5de940d6c81d81f0fe53b9476`。父仓库 sing-box.version 为 `1.15.0-alpha.13`，正式构建身份应包含 `1.15.0-alpha.13+LIghtJUNction.2929b06ab670`，验证二进制也须明确构建身份；完整提交、基础版本、with_lx_probe 标签与二进制摘要分别核对，不能只看版本名。更新前的消费固定点和历史版本差异保留于 PROVENANCE / VERIFICATION。
 可以按其实际许可证复用固定 fork/上游协议实现；源码是明确外部构建前提，不藏进配方，不作为无配方的依赖。需要网络/上游许可时显式记录。语言自由不意味着要手写未经验证的密码学。
 
 完整阅读 [CORE_LIFECYCLE.md](CORE_LIFECYCLE.md) 的 CORE-001–005 与 CORE-A01–A06。上游同步目标、连接资源归属、并发关闭和内存验证由该合同约束；当前固定点的宿主测试、交叉构建及设备验收边界见根配方 VERIFICATION.md。
@@ -60,3 +60,7 @@ sing-box 1.15 默认使用原生 sing-tun 栈，受管配置不再写 stack。An
 合法的严格探测一律返回 HTTP 200 和结构化结果。成功为 `{"strict_probe":true,"expected_status":204,"ok":true,"http_status":204,"delay":0}`，其中 delay 是 0–65535 的毫秒数，0 是有效值。失败保留 `strict_probe=true`、`expected_status=204`、`ok=false`，reason 只取 `http_status`、`timeout`、`cancelled`、`transport_failure`；http_status 为实际收到的状态码，未取得响应时为 null。非法 expected_status、URL 或 timeout 返回 HTTP 400、reason=invalid_request。成功或失败都不得携带响应正文、私密出站配置或 TLS 密钥材料。
 
 严格模式不切换 selector、不更新旧 HEAD 测速历史。未提供 expected_status 时保留原 HEAD API 及响应；未编译 with_lx_probe 的兼容 stub 同样保留旧 API。调用方必须核验 strict_probe、expected_status、ok 和真实 http_status，缺少能力标记不得判成功或据此执行自动节点恢复。
+
+## #472 / #473 fork 增量
+
+当前 alpha fork 回移植 SagerNet/sing-box 6a8ad09383035e51cd807eae3d0250360c5ce4d9 的 Tailscale 默认路由监控行为；已有 sing-tun alpha 依赖包含 Android 路由规则事件订阅，保留其 API 与 MagicNet eBPF/探测 tags。普通 Clash PUT 在受控启用 hook 时先持久化有效 selector 成员；失败返回 503。非 MagicNet 构建默认不启用此集成。

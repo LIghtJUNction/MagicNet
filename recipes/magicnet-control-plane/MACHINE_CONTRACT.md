@@ -197,3 +197,5 @@ module-update 归档预检须与 Go 安装器共同执行 delivery 的许可证�
 ## 自动恢复状态的时钟条件
 
 已启用自动恢复但无法读取本次启动的时钟时，`network-access.automatic` 返回 `enabled=true`、`phase=unknown`。`last_checked_at` 和 `next_check_seconds` 为 `null`，四项计数为零，`schedule_seconds` 保持不变。明确关闭时仍返回 `disabled`。只读查询不改写持久状态。
+
+Clash selector hook 为私有内部入口（有界 stdin JSON、复用 checked store），不增加 schema=1 公共机器命令或权限；canonical selectors 只更新有效性/计数，不披露 tag。CLI 事务的 transient 标记仅供 loopback 使用。

@@ -284,3 +284,7 @@ Chromium 以模拟桥覆盖 320、360、390、430、844×390、1280×900。14 �
 ## 2026-12-11 配置来源、复写与 eCapture 退役（M97）
 
 实现 `0671f147189b8214f6468a22be4a8f7fc79866e7`。默认 MagicNet/单来源完整 sing-box provider 切换、复写代际重基、停机导入、故障恢复、升级保真与退役载荷清理已补实际代码夹具；本地主机 Rust/Clippy、ShellCheck、418 项 WebUI 测试与 18 项六视口交互通过。媒体附件已发布，逐帧与手机字号检查通过，正常速度在线播放检查受浏览器预览限制。实际范围、错误反例、两个宿主环境限制与远端发行门禁的区别见[本轮验收记录](../../docs/configuration-sources-2026-12-11.md)，未宣称真机已安装或真实应用联网已验证。
+
+## 2026-12-21 Issue #472/#473
+
+固定 sing-box testing 2929b06ab6704ee82b041f42e8d884c8e08841a5、独立实现 6c35cb625d2ca11a3ca282fdb18ec40ef790dfc7。宿主 Rust selector 回归、Clash/Tailscale Go 包回归与真实本地 Clash API 错误路径/无缓存重启回放已通过；新增 CI 门禁复测对应固定源码。未在物理 Android/Tailnet 实测蜂窝-Wi-Fi 切换或重启，不把模拟/宿主结果说成真机证明。

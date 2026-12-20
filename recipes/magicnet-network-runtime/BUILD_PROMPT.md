@@ -134,3 +134,5 @@ SUB-019 在默认公网 HTTPS 下载链中提供有界解析回退：先给系�
 ## 单源订阅转换
 
 旧式 ss:// 整段 Base64 地址批量转换为 SIP002，保留名称与认证内容。单源转换通过校验且去重后数量覆盖原始条数时，跳过逐条重复解析。数量不足时按原生解析结果核对，多源继续逐源校验。验证旧格式与 VMess 混合输入、重复项、过滤和转换失败回退。
+
+Tailscale CLI endpoint 即使无 app platform interface，也使用网络监控器的默认路由与接口快照；接口变化通知 netmon，停止时取消注册。保留 eBPF socket exemption 和既有 TUN/ebpf 模式。Android Wi-Fi/蜂窝双向切换真机验收需证明同一核心进程内 UDP 重新绑定与直连恢复。
