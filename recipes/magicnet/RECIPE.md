@@ -5,7 +5,7 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet"
-version = "0.3.56"
+version = "0.3.57"
 kind = "software"
 description = "MagicNet Android root 透明网络工作台"
 entry = "BUILD_PROMPT.md"
@@ -22,6 +22,8 @@ source = "../magicnet-module-delivery"
 [dependencies.quality]
 source = "../software-quality"
 ~~~
+
+0.3.57 引入 engine 0.2.5。M100 增加关闭 DERP 的双节点直连与切网传输验证。
 
 0.3.56 引入 control 0.2.22 与 webui 0.2.24。M100 覆盖应用分类、首次启动和 Tailscale 网络切换回归。
 

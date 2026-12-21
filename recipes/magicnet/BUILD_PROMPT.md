@@ -1,4 +1,4 @@
-# 重建 MagicNet（配方 0.3.56）
+# 重建 MagicNet（配方 0.3.57）
 
 为 Android root 用户实现完整网络工作台：安装、订阅、应用/Wi-Fi/热点分流、节点、DNS、诊断与自动化控制。保留 [BEHAVIOR.md](BEHAVIOR.md) 的用户流程和 [ACCEPTANCE.md](ACCEPTANCE.md) 的 M01–M100；交付可运行产品。
 
@@ -7,7 +7,7 @@
 - 生产目标为 Android root/arm64，支持 Magisk、KernelSU、APatch；WebUI 使用模块管理器的 WebView/浏览器桥。Linux 与 x86_64 模拟器用于开发验证。最低 Android/WebView 版本未知；Java 桥的 API 26 目标不构成全产品兼容承诺。
 - 语言、框架由实现者按特权边界、协议兼容和维护成本选择。WebUI 保留 zh-CN/en/ru；安装向导和菜单保留已有中、英、俄、日、韩及回退。机器 token、参数、配置和日志不翻译。
 - 项目名保持 MagicNet。`recipes/` 为主要输入；实现放在独立小写连字符源码仓库，并以同名固定子模块接入 `generated/`。跟踪 `.gitmodules` 和 gitlink，不向容器提交普通源码。
-- 当前维护实现为 `LIghtJUNction/magicnet-android@f4e9e9744a221b052fbdeec42d6473bb71b84d19`；全部固定依赖见 [DEPENDENCIES.md](DEPENDENCIES.md)，来源归属见 [PROVENANCE.md](PROVENANCE.md)。源码和观察 checkout 不属于 Recipkg 依赖或归档负载。
+- 当前维护实现为 `LIghtJUNction/magicnet-android@c7ca3d9aa897b511732f92ac237bc0bbad3be845`；全部固定依赖见 [DEPENDENCIES.md](DEPENDENCIES.md)，来源归属见 [PROVENANCE.md](PROVENANCE.md)。源码和观察 checkout 不属于 Recipkg 依赖或归档负载。
 - 完整阅读本文件、BEHAVIOR、ACCEPTANCE、FEEDBACK、SOURCE_AUDIT、PERFORMANCE、REWRITE_CONTRACT、PROVENANCE、DEPENDENCIES、LICENSE，以及四个直接依赖和所有递归依赖的全部 Markdown。归档按 alias 展开，完整闭包为八包。
 
 ## 依赖与合同入口
@@ -211,7 +211,7 @@ control 与 delivery 采用一致的 bin-curl 许可证路径和组件归属规�
 
 ## M100 应用类型和首页
 
-按 control 的 C-APP-001 读取 Android 标记。应用默认展示用户应用，系统应用包含更新过的预装软件。按 webui 的 UI-APP-001 处理缺失字段、选择、搜索及批量确认。概览按当前状态显示下一步，技术信息收进运行详情。保留现有 TUN、eBPF 与定制核心选项，在发行前用同一默认路由监视器验证往返切换。
+按 control 的 C-APP-001 读取 Android 标记。应用默认展示用户应用，系统应用包含更新过的预装软件。按 webui 的 UI-APP-001 处理缺失字段、选择、搜索及批量确认。概览按当前状态显示下一步，技术信息收进运行详情。保留现有 TUN、eBPF 与定制核心选项，在发行前用同一默认路由监视器验证往返切换。按 engine 0.2.5 核对 Tailscale 发送缓冲区，并用两个隔离节点验证无中继直连。
 
 ## M99 反馈
 卸载后按 delivery 合同生成可跳过的本地草稿。运行中按 webui 合同识别 Play 连接。两个入口独立，卸载页不得附带路由、设备或订阅信息。沿用现有浏览器启动器、核心和只读快照，无新增依赖。

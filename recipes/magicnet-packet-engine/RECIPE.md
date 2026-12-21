@@ -5,11 +5,13 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet-packet-engine"
-version = "0.2.4"
+version = "0.2.5"
 kind = "software"
 description = "MagicNet TUN 与 eBPF 数据面合同"
 entry = "BUILD_PROMPT.md"
 ~~~
+
+0.2.5 修复 Tailscale UDP 直连所需的发送空间，并验证默认网络往返切换后的数据传输。
 
 0.2.4 增加可选 with_lx_probe：现有 Clash delay API 在 expected_status=204 时按指定出站执行 HTTPS GET，校验证书、禁止重定向并给出严格能力标记、真实 HTTP 状态与结果。未请求严格模式或未启用构建标签时保留既有 API 行为；模块必须核验标记，不能把旧 HEAD 延迟结果当作联网成功。
 
