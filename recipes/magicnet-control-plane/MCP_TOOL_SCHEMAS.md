@@ -1096,7 +1096,7 @@
       "openWorldHint": false,
       "readOnlyHint": true
     },
-    "description": "Explicitly read owner-user application package names and labels. Private installed-app inventory; do not include in diagnostics.",
+    "description": "Explicitly read owner-user package names, labels and isSystem flags when available. Private installed-app inventory; do not include in diagnostics.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {},

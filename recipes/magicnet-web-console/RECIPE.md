@@ -5,11 +5,13 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet-web-console"
-version = "0.2.23"
+version = "0.2.24"
 kind = "software"
 description = "MagicNet 移动网络控制界面"
 entry = "BUILD_PROMPT.md"
 ~~~
+
+0.2.24 首次使用直接在概览引导，应用列表增加用户、系统和全部三类视图。
 
 0.2.22 以服务回读驱动回环，限定节点测速范围，保留订阅草稿与跨筛选应用选择。
 

@@ -43,7 +43,7 @@
 
 参数中的 / 代表可选分支的分隔。准确 argv 必须作为独立参数传递；用户输入不得作为 shell 代码求值。机器写接口在 MACHINE_CONTRACT.md 单独设计，不因存在同名人类命令就自动支持 --json。
 
-`app inspect` 仅在显式 `--json` 机器模式提供私密应用名清单；人类 `app packages [query]` 保留包名兼容路径。
+`app inspect` 仅在显式 `--json` 机器模式提供私密的应用名、包名及系统应用标记；人类 `app packages [query]` 保留包名兼容路径。
 
 `connectivity status` 与 `--json connectivity status` 只读缓存；`connectivity tick` 是监督 producer 的有界到期检查，`connectivity check` 显式发起一次真实检查以确认当前所选代理及独立 mixed 路径。tick/check 只在人类入口提供，不新增 `--json` 写命令；人工 check 只探测、10 秒节流，保留自动动作、订阅刷新和 TUN 恢复预算，遵守单 producer、锁及停止意图。`support export` 与 `--json support export` 是明确的单文件导出，完整语义见 DIAGNOSTIC_CONTRACT.md；`support bundle` 保留文本/MCP 使用。
 

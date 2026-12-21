@@ -8,6 +8,10 @@ control 0.2.10 按 SUBSCRIPTION_INTERFACE.md 的 C-SUB-009 管理私密订阅信
 
 control 0.2.3 增加 C-SUB-008：公共 sub.status、私密 sub.inspect、canonical producer 与支持包共用有界来源观测。URL 清单 64 KiB、本地正文 8 MiB；坏编码、NUL、链接、非普通文件和超限明确失败，缺失允许未配置。读取不创建任何目录或文件；canonical 与支持包的未知来源/数量不能伪报为零，service.status 保留独立服务事实。
 
+## 应用类型
+
+`app.inspect` 按 MACHINE_CONTRACT 返回应用类型。读取 `ApplicationInfo.flags` 中的 `FLAG_SYSTEM` 和 `FLAG_UPDATED_SYSTEM_APP`，预装应用更新后仍归为系统应用。仅供列表筛选，不能用于判断权限。保留原主用户范围、包名校验、读取上限和私密接口。新旧桥混用时逐项判断字段是否存在。
+
 ## 人类入口
 
 connectivity.status 与 service.status 共用缓存观测；support bundle/export 按 DIAGNOSTIC_CONTRACT.md 的 DIAG-A01–A08 执行有界、脱敏、原子导出及机器回执。保留启动失败日志、固定 HTTPS 执行器来源、必要章节与完整性，分别验证主机和 Android 的真实文件。普通读取和采集不探测公网、不 reconcile、不自愈；自动恢复由 runtime 的单一 producer 负责。

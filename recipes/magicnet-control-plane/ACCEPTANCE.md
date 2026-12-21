@@ -1,5 +1,7 @@
 # 控制面验收
 
+C-APP-001 用相同标签、带 Android 前缀的普通应用、预装应用、更新的系统应用及读取标签失败的样本核对类型。旧桥缺少字段时保持未知，字符串、数字、空值或附带 UID 的目录须报 `app.catalog_invalid`。验证 capabilities 的 `app_catalog_system_flag` 和私密工具范围。
+
 本文件定义重建与维护验收标准；各场景实际执行的源码提交、主机结果及 Android 设备结果见根 VERIFICATION.md。
 
 0.2.5 追加 DIAG-A01–A06（见 DIAGNOSTIC_CONTRACT.md），并验证 `connectivity.status` / `service.status.data.connectivity` 的同一缓存、capabilities 增量、未知/暂停/失败与新鲜度、纯状态读取零写入零公网请求。MCP 自动资源只读脱敏缓存；`--json connectivity tick` 和未设计的参数组合结构化拒绝。support.export 仅生成报告，不能借用 dispatcher 收尾 reconcile 改写 canonical。
