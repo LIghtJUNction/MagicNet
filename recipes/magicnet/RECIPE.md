@@ -5,7 +5,7 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet"
-version = "0.3.57"
+version = "0.3.58"
 kind = "software"
 description = "MagicNet Android root 透明网络工作台"
 entry = "BUILD_PROMPT.md"
@@ -22,6 +22,8 @@ source = "../magicnet-module-delivery"
 [dependencies.quality]
 source = "../software-quality"
 ~~~
+
+0.3.58 同步 webui 0.2.25，增加同作者 SSMCP 项目介绍、欢迎页入口和 README 引流，新增 M101。
 
 0.3.57 引入 engine 0.2.5。M100 增加关闭 DERP 的双节点直连与切网传输验证。
 

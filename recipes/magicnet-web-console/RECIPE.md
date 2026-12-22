@@ -5,11 +5,13 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet-web-console"
-version = "0.2.24"
+version = "0.2.25"
 kind = "software"
 description = "MagicNet 移动网络控制界面"
 entry = "BUILD_PROMPT.md"
 ~~~
+
+0.2.25 在概览的次要区域与手动新手引导内提供同作者开源项目 SSMCP 的介绍及 GitHub 入口；只由用户主动点击，不新增运行依赖。
 
 0.2.24 首次使用直接在概览引导，应用列表增加用户、系统和全部三类视图。
 

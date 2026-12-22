@@ -17,6 +17,12 @@ Overrides use JSON Merge Patch: objects merge, arrays replace, and `null` remove
 
 Saved source choice, committed configuration, running core and working connectivity are separate states. Connectivity checks probe specific HTTPS endpoints through the selected proxy path. Success does not establish connectivity for every app, domain or network; failure does not establish a complete traffic outage. Node latency tests do not replace actual application traffic checks.
 
+## Also by the MagicNet maintainer: SSMCP
+
+Want your AI assistant to work across devices? **[SSMCP (Secure Sharing MCP)](https://github.com/LIghtJUNction/ssmcp)** is a self-hostable MCP gateway and CLI. Connect selected files, commands and local MCP services to AI clients through explicitly authorized mounts. It is a separate, optional project.
+
+[Explore SSMCP on GitHub](https://github.com/LIghtJUNction/ssmcp) · [Quickstart](https://ssmcp.lmm.best/guide/en)
+
 ## Install on your phone
 
 <a href="https://github.com/LIghtJUNction/MagicNet/releases/latest"><img src="https://github.com/LIghtJUNction/MagicNet/releases/download/readme-gifs-v1.0.0/magicnet-install.gif" alt="A MagicNet ZIP enters a rooted Android phone. Restart to load the module. Open the downloads." width="100%" /></a>
@@ -71,7 +77,7 @@ An illustration of the default setup after module installation: one subscription
 <details>
 <summary>For AI agents and developers · source, builds and verification</summary>
 
-Recipe version: 0.3.57; current gitlink: `c7ca3d9aa897b511732f92ac237bc0bbad3be845`; current Android release: [v1.9.17 / 10635](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.17). [Release and installation notes](docs/releases/v1.9.17.md).
+Recipe version: 0.3.58; current gitlink: `a0d2bbfd5282e8024fec707eabf647ae8e3d211a`; current Android release: [v1.9.17 / 10635](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.17). [Release and installation notes](docs/releases/v1.9.17.md).
 
 The primary repository stores Markdown product contracts; `generated/magicnet-android/` pins the maintained implementation. Start with [requirements](recipes/magicnet/BUILD_PROMPT.md), [acceptance](recipes/magicnet/ACCEPTANCE.md) and [verification](recipes/magicnet/VERIFICATION.md). Independent reconstruction uses an empty implementation directory and the full recipe closure. Source, secrets and device state stay outside recipe archives.
 

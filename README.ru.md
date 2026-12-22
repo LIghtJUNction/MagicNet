@@ -17,6 +17,12 @@
 
 Сохранённый выбор, применённая конфигурация, работающий процесс и доступность сети — отдельные состояния. Проверка соединения обращается к определённым HTTPS-адресам через выбранный прокси. Успех не доказывает доступность всех приложений и доменов, а ошибка не означает остановку всего трафика. Проверка задержки узла не заменяет проверку реального приложения.
 
+## Другой открытый проект автора MagicNet: SSMCP
+
+Хотите, чтобы ИИ-ассистент работал с несколькими устройствами? **[SSMCP (Secure Sharing MCP)](https://github.com/LIghtJUNction/ssmcp)** — MCP-шлюз с возможностью самостоятельного размещения и интерфейсом командной строки. Он подключает выбранные файлы, команды и локальные MCP-сервисы к ИИ-клиентам через явно разрешённые подключения ресурсов. Это отдельный, необязательный проект.
+
+[SSMCP на GitHub](https://github.com/LIghtJUNction/ssmcp) · [Быстрый старт (англ.)](https://ssmcp.lmm.best/guide/en)
+
 ## Установите на телефон
 
 <a href="https://github.com/LIghtJUNction/MagicNet/releases/latest"><img src="https://github.com/LIghtJUNction/MagicNet/releases/download/readme-gifs-v1.0.0/magicnet-install.gif" alt="ZIP-модуль MagicNet устанавливается на Android с root. После перезагрузки модуль включается. Открыть загрузки." width="100%" /></a>
@@ -71,7 +77,7 @@
 <details>
 <summary>Для ИИ и разработчиков · исходники, сборки и проверки</summary>
 
-Версия рецепта: 0.3.57; текущий gitlink: `c7ca3d9aa897b511732f92ac237bc0bbad3be845`; текущий выпуск Android: [v1.9.17 / 10635](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.17). [Установка и изменения](docs/releases/v1.9.17.md).
+Версия рецепта: 0.3.58; текущий gitlink: `a0d2bbfd5282e8024fec707eabf647ae8e3d211a`; текущий выпуск Android: [v1.9.17 / 10635](https://github.com/LIghtJUNction/MagicNet/releases/tag/v1.9.17). [Установка и изменения](docs/releases/v1.9.17.md).
 
 Основной репозиторий хранит Markdown-контракты продукта; `generated/magicnet-android/` закрепляет реализацию отдельным Git-подмодулем. Начните с [требований](recipes/magicnet/BUILD_PROMPT.md), [приёмки](recipes/magicnet/ACCEPTANCE.md) и [проверок](recipes/magicnet/VERIFICATION.md). Независимое восстановление начинается в пустом каталоге и использует полный набор рецептов. Исходники, секреты и данные устройства не входят в архив рецептов.
 

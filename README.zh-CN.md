@@ -17,6 +17,12 @@
 
 诊断中的来源已保存、配置已提交、核心运行和真实联网是不同状态。连通性检查探测所选代理路径的指定 HTTPS 端点；成功不能证明所有应用、域名或网络均可用，失败也不能直接判定全部流量中断。节点延迟测试同样不能代替应用实际联网验证。
 
+## 同作者开源项目：SSMCP
+
+想让 AI 助手跨设备协作？**[SSMCP（Secure Sharing MCP）](https://github.com/LIghtJUNction/ssmcp)** 是可自托管的 MCP 网关与命令行工具。通过明确授权的挂载，将设备上的文件、命令与本地 MCP 服务连接到 AI 助手。它是独立项目，可以按需使用。
+
+[了解 SSMCP · GitHub](https://github.com/LIghtJUNction/ssmcp) · [快速上手](https://ssmcp.lmm.best/guide/zh)
+
 ## 装到手机上
 
 <a href="https://github.com/LIghtJUNction/MagicNet/releases/latest"><img src="https://github.com/LIghtJUNction/MagicNet/releases/download/readme-gifs-v1.0.0/magicnet-install.gif" alt="MagicNet ZIP 装入已 root 的 Android 手机，重启后启用模块。点图打开下载页。" width="100%" /></a>
