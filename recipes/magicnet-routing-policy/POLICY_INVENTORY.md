@@ -172,3 +172,7 @@ ChatGPT 继续通过 `meta-openai` 域名分类和应用包名规则选择 `ai-c
 | --- | --- |
 | 广告分类之前 | `conn-service-cn-04.allawntech.com`、`conn-service-cn-05.allawntech.com` |
 | 通用联网检测和测速分类之前 | `connect.rom.miui.com`、`connectivitycheck.platform.hicloud.com`、`conn1.oppomobile.com`、`conn2.oppomobile.com`、`wifi.vivo.com.cn`、`connectivity.samsung.com.cn`、`connectivitycheck.platform.hihonorcloud.com` |
+
+### 上游广告分类与精确例外的边界（2026-12-23 策略复核）
+
+[HaGeZi #12769](https://github.com/hagezi/dns-blocklists/issues/12769) 的维护者确认 OPPO/ColorOS 的 `conn-service-*` 主机承担联网探测，阻断会造成 Wi-Fi 错判；12 月 7 日的上游修复将其移出广告列表，其他遥测域名仍受原规则约束。MagicNet 继续使用上述两个精确例外且不新增父域、通配或后缀放行。其余名称仍由实际固定规则集按原先顺序分类；若广告分类命中，广告策略优先，若没有广告命中而国内域分类明确命中，使用普通国内业务出口和引导 DNS。新旧 Hagezi 数据内容的差异不属于 MagicNet 精确例外范围的扩大。

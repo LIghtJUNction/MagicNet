@@ -13,7 +13,7 @@ proxy 与 AI 组没有合格节点默认 block，lan/cn-direct/国内类 direct�
 具体 AI 在一般 AI 前，Gemini/YouTube 在 Google 前，iCloud 在 Apple 前，Bing/开发/游戏服务在 Microsoft 前，游戏下载在游戏社区/登录前，Telegram 在一般通信前。已知外国服务域不能因解析到 CN IP 被错误直连。
 大陆教育域名分类置于既有 DNS 防护之后、后续国外学术、AI、游戏、开发和媒体分类之前；具体插入点与范围见下节。其他既有规则保持相对次序。
 业务 DNS 域分类与路由拥有相同条件/次序；IP/协议-only 不复制成 DNS 规则。以下指定域名拒绝只作用于路由，保持 DNS 捕获和解析配置。Direct 业务用本地加密 DNS，Proxy 用远端解析；手动 DNS profile 仍明确覆盖。
-不能恢复泛 analytics/tracker/github/captive 子串匹配。国内连通性探针是显式例外，不等于任意 captive 域放行。
+不能恢复泛 analytics/tracker/github/captive 子串匹配。国内连通性探针是显式例外，不等于任意 captive 域放行。 OPPO/ColorOS 的两个精确例外仍在广告分类前；外部 Hagezi 版本可改变其余名称的广告命中（见 POLICY_INVENTORY.md 的上游修复记录），未命中广告时仍需由已验证的国内域分类决定直连。分别使用真实规则快照及独立的重叠广告夹具检验内容和例外范围，不新增后缀放行。
 
 ### 默认配置的保守归一化
 
