@@ -98,3 +98,5 @@ log_read 必须脱敏 URL/凭据，redact=false 不能绕过；service/mcp logs 
 - magicnet_wifi_status
 
 `magicnet_app_inspect` 是主用户应用名、包名和可选系统应用标记 `isSystem` 的显式私密只读 named tool，不进入自动资源、汇总或诊断；generic `magicnet_cli` 的 `app inspect`（无论 --json 位置）以及人类 `app` / `app list` / `packages` / `recommendations` 拒绝执行，不能绕过私密边界。人类 `warp` / `node` / `route` / `block` 默认清单同样拒绝。named `magicnet_app_list` / `magicnet_app_packages` / `magicnet_node_list` / `magicnet_node_current` / `magicnet_block_list` 仍是显式路径。完整目录现在为 80 个工具；风险 hints 不是操作授权。
+
+magicnet_wireguard_status 与 magicnet://status/wireguard 仅返回机器状态的脱敏数据；无新的 MCP 写操作。

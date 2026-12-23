@@ -5,7 +5,7 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet-web-console"
-version = "0.2.25"
+version = "0.2.26"
 kind = "software"
 description = "MagicNet 移动网络控制界面"
 entry = "BUILD_PROMPT.md"
@@ -44,3 +44,5 @@ entry = "BUILD_PROMPT.md"
 本次增量：Play 联网卡片提供一个自动恢复开关和保存状态，三语说明逐步退避；页面可见时每分钟只读刷新，异常值不显示成功，手动确认和回滚保持。
 
 0.2.23 区分 Play 商店、服务与一般 Google 流量，保留已写反馈，补充系统联网检查指引。
+
+0.2.26 增加中英俄 WireGuard 本地文件/粘贴导入卡、显式启停及实际节点可用态。

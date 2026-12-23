@@ -4,10 +4,10 @@
 
 | 包 | 版本 | 职责 |
 | --- | --- | --- |
-| magicnet | 0.3.58 | 产品集成、M01–M101 与完整验收 |
-| magicnet-control-plane | 0.2.22 | CLI/JSON/MCP、文件状态、本地面板就绪与诊断 |
-| magicnet-network-runtime | 0.1.30 | 订阅事务、生命周期、退出后清理与低频联网检查 |
-| magicnet-web-console | 0.2.25 | 首次连接、应用分类、同作者项目推荐、日常导航与设备操作 |
+| magicnet | 0.3.59 | 产品集成、M01–M102 与完整验收 |
+| magicnet-control-plane | 0.2.23 | CLI/JSON/MCP、文件状态、本地面板就绪与诊断 |
+| magicnet-network-runtime | 0.1.31 | 订阅事务、生命周期、退出后清理与低频联网检查 |
+| magicnet-web-console | 0.2.26 | 首次连接、应用分类、同作者项目推荐、日常导航与设备操作 |
 | magicnet-packet-engine | 0.2.5 | 协议、Encryption、连接清理与原生 TUN |
 | magicnet-routing-policy | 0.2.8 | 路由次序、指定拒绝目标、教育分类与 DNS 出口 |
 | magicnet-module-delivery | 0.2.18 | 安装升级、组件、版本选择、构建和正式发布 |
@@ -106,3 +106,5 @@ M11/M24 自动恢复复用现有 Rust CLI、Java 8 反射桥、Android framework
 本次 #472/#473 使用上述新固定 testing fork，不降级到官方 1.14.x；现有 sing-tun alpha 已包含 Android netlink 路由规则事件订阅。core-to-CLI 复用已有 magicnet-cli，无新增运行库或常驻进程。
 
 正式构建固定 KAM v0.6.16 官方源码提交 `11394ce0a08d1e6c6e57a6aaf63c3fca9d1ad6a4`，使用锁定依赖安装并核对版本；缓存仅限 KAM 可执行文件，不恢复 Rustup。
+
+0.3.59 的本地 WireGuard 导入复用既有 Rust JSON、原子私密写入、jq、现有服务/配置锁和固定 sing-box；WebUI 复用私密文件桥接与三语目录。无新运行库、网络端点或常驻进程。

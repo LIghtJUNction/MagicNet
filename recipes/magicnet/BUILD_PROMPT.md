@@ -1,6 +1,6 @@
-# 重建 MagicNet（配方 0.3.58）
+# 重建 MagicNet（配方 0.3.59）
 
-为 Android root 用户实现完整网络工作台：安装、订阅、应用/Wi-Fi/热点分流、节点、DNS、诊断与自动化控制。保留 [BEHAVIOR.md](BEHAVIOR.md) 的用户流程和 [ACCEPTANCE.md](ACCEPTANCE.md) 的 M01–M101；交付可运行产品。
+为 Android root 用户实现完整网络工作台：安装、订阅、应用/Wi-Fi/热点分流、节点、DNS、诊断与自动化控制。保留 [BEHAVIOR.md](BEHAVIOR.md) 的用户流程和 [ACCEPTANCE.md](ACCEPTANCE.md) 的 M01–M102；交付可运行产品。
 
 ## 平台、材料与布局
 
@@ -217,3 +217,5 @@ control 与 delivery 采用一致的 bin-curl 许可证路径和组件归属规�
 卸载后按 delivery 合同生成可跳过的本地草稿。运行中按 webui 合同识别 Play 连接。两个入口独立，卸载页不得附带路由、设备或订阅信息。沿用现有浏览器启动器、核心和只读快照，无新增依赖。
 
 M101：在中英俄 README、WebUI 次要区域、安装欢迎页及手动新手引导内提供同作者独立开源项目 SSMCP 的简介和固定 GitHub 外链，遵循 webui 0.2.25 的 UI-OSS-001–003；项目推荐不改变 MagicNet 网络或设备控制行为。
+
+M102：工具页支持本地标准 WireGuard 配置选择与粘贴，基于现有生成配置及空白独立来源；保存与启用分离，禁用恢复已有网络或安全停服。保留订阅、WARP、现有 DNS 和用户配置所有权；遵守 runtime 0.1.31 与 control 0.2.23 的合同，无新增运行依赖。

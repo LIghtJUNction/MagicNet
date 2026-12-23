@@ -136,3 +136,5 @@ SUB-019 在默认公网 HTTPS 下载链中提供有界解析回退：先给系�
 旧式 ss:// 整段 Base64 地址批量转换为 SIP002，保留名称与认证内容。单源转换通过校验且去重后数量覆盖原始条数时，跳过逐条重复解析。数量不足时按原生解析结果核对，多源继续逐源校验。验证旧格式与 VMess 混合输入、重复项、过滤和转换失败回退。
 
 Tailscale CLI endpoint 即使无 app platform interface，也使用网络监控器的默认路由与接口快照；接口变化通知 netmon，停止时取消注册。保留 eBPF socket exemption 和既有 TUN/ebpf 模式。Android Wi-Fi/蜂窝双向切换真机验收需证明同一核心进程内 UDP 重新绑定与直连恢复。
+
+本地 WireGuard 仅支持标准一 Interface、一 Peer、IPv4 全隧道及可选 IPv6 全隧道，明确拒绝脚本、分流路由、未知字段及多 peer。DNS 信息保留但运行 DNS 由 MagicNet 策略管理。保存 0600，默认禁用；仅生成配置模式按已保存的 profile 精确验证专属标签，配置冲突前置拒绝，provider 模式保留。显式启用支持空模板独立来源；失败回滚，独立唯一来源禁用安全停止。

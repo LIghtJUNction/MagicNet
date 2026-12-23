@@ -200,3 +200,7 @@ module-update 归档预检须与 Go 安装器共同执行 delivery 的许可证�
 已启用自动恢复但无法读取本次启动的时钟时，`network-access.automatic` 返回 `enabled=true`、`phase=unknown`。`last_checked_at` 和 `next_check_seconds` 为 `null`，四项计数为零，`schedule_seconds` 保持不变。明确关闭时仍返回 `disabled`。只读查询不改写持久状态。
 
 Clash selector hook 为私有内部入口（有界 stdin JSON、复用 checked store），不增加 schema=1 公共机器命令或权限；canonical selectors 只更新有效性/计数，不披露 tag。CLI 事务的 transient 标记仅供 loopback 使用。
+
+## WireGuard 本地配置
+
+wireguard.status 通过 schema=1 和 capabilities 公告。data 包括 configured、enabled（持久意图）、source（magicnet/provider/null）、materialized（当前配置与精确自有 profile 匹配 true/false/null）、effective（仅单个模块自有活核心本地节点目录实际可用 true；确认停止或标签缺失 false；观测不足 null）。保持私钥/peer/配置正文不披露；可用态不等于握手或流量路径。

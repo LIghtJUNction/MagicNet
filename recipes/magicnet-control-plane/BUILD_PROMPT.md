@@ -111,3 +111,5 @@ C-SUB-009 的 clear 仍在原锁内写入空策略，且不触发下载或重启
 ## Clash 面板 selector 持久化（#473）
 
 受控核心启动时启用私有 core-to-CLI 持久化 hook；Clash API 的正常 selector PUT 在确认成员有效后复用 `cli api select` 的 checked/加锁/原子替换 store，再修改运行值。失败不返回成功；传入路径不得来自 HTTP，节点名称不进入 argv 或 canonical 状态。CLI 自有事务、回放和补偿的 loopback 请求标记 transient，不重写持久意图；热点由独立策略所有者维护。
+
+本地 WireGuard 导入遵守运行时单 peer/全隧道与配置所有权合同；写动作使用既有人类 CLI，--json wireguard status 只读并由 capabilities 协商。MCP 提供专用只读状态工具及资源。

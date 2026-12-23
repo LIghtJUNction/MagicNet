@@ -177,3 +177,5 @@ LIFE-A24 通过带状态的两族 xtables 夹具验证新建/已有链、旧重�
 ## Tailscale 网络切换（#472）
 
 模拟 CLI（空 platform interface）的蜂窝、Wi-Fi、蜂窝与无接口状态，核对默认路由标记及监控回调。Android 真机再分别执行两种起始网络的双向切换，使用同一 core PID、UDP socket 绑定和 Tailnet 直连恢复作为证据；宿主夹具不等同于 Android 实测。
+
+本地 WireGuard 合成夹具：启用/禁用冲突、重复 endpoint/同名 outbound/悬空 selector、WARP 独立行为及运行时策略前置拒绝，原配置字节不变；正常独立模式支持启动、禁用停服与执行失败恢复。固定核心验证配置格式；无真实账号依赖。

@@ -5,7 +5,7 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet-control-plane"
-version = "0.2.22"
+version = "0.2.23"
 kind = "software"
 description = "MagicNet 版本化 CLI、机器接口与认证 MCP"
 entry = "BUILD_PROMPT.md"
@@ -37,3 +37,5 @@ source = "../magicnet-network-runtime"
 0.2.22 在私密应用目录中返回 Android 系统应用标记，兼容旧桥缺少标记的情况。
 
 0.2.21 只读扫描共享应用包清单，缺失启动时钟时隐藏无法确认的旧结果。
+
+0.2.23 提供 WireGuard 本地导入显式写命令，以及脱敏机器/MCP 只读状态，配置态与实时节点可用态分开。

@@ -104,3 +104,5 @@ C-APP-001 用相同标签、带 Android 前缀的普通应用、预装应用、�
 ## Dashboard selector 持久化（#473）
 
 用真实本地 Clash API 选择非默认节点，验证 .config store 与 runtime 一致；无效成员与损坏 store 不成功也不改运行值。无 core cache 重启并回放，保持新选择与其他已保存意图。热点/rollback/replay 不得覆盖独立用户配置；真机重启另外留证。
+
+WireGuard 状态必须使用版本化只读机器接口，旧能力拒绝执行；空、已保存、已启用、provider 持有、核心停止/未知/可观察节点分别验证。解析和启停失败保留原始配置；私钥、节点正文不可进入状态或通用 MCP 读取。
