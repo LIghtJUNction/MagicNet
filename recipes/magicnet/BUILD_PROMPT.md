@@ -7,7 +7,7 @@
 - 生产目标为 Android root/arm64，支持 Magisk、KernelSU、APatch；WebUI 使用模块管理器的 WebView/浏览器桥。Linux 与 x86_64 模拟器用于开发验证。最低 Android/WebView 版本未知；Java 桥的 API 26 目标不构成全产品兼容承诺。
 - 语言、框架由实现者按特权边界、协议兼容和维护成本选择。WebUI 保留 zh-CN/en/ru；安装向导和菜单保留已有中、英、俄、日、韩及回退。机器 token、参数、配置和日志不翻译。
 - 项目名保持 MagicNet。`recipes/` 为主要输入；实现放在独立小写连字符源码仓库，并以同名固定子模块接入 `generated/`。跟踪 `.gitmodules` 和 gitlink，不向容器提交普通源码。
-- 当前维护实现为 `LIghtJUNction/magicnet-android@a0d2bbfd5282e8024fec707eabf647ae8e3d211a`；全部固定依赖见 [DEPENDENCIES.md](DEPENDENCIES.md)，来源归属见 [PROVENANCE.md](PROVENANCE.md)。源码和观察 checkout 不属于 Recipkg 依赖或归档负载。
+- 当前维护实现为 `LIghtJUNction/magicnet-android@51669abd8e7525fe589f5350633881aa49a29618`；全部固定依赖见 [DEPENDENCIES.md](DEPENDENCIES.md)，来源归属见 [PROVENANCE.md](PROVENANCE.md)。源码和观察 checkout 不属于 Recipkg 依赖或归档负载。
 - 完整阅读本文件、BEHAVIOR、ACCEPTANCE、FEEDBACK、SOURCE_AUDIT、PERFORMANCE、REWRITE_CONTRACT、PROVENANCE、DEPENDENCIES、LICENSE，以及四个直接依赖和所有递归依赖的全部 Markdown。归档按 alias 展开，完整闭包为八包。
 
 ## 依赖与合同入口
@@ -95,7 +95,7 @@ M71 将本地 API 正文预算和保守路由归一化纳入集成：原生后�
 
 新构建上下文只接收完整递归 Markdown 配方和明确允许的通用工具/外部资源。从空实现目录开始，不读取、复制、调用旧 MagicNet 实现、历史源码或旧测试作为产品基线。源码路径不能成为补需求的前提。
 
-允许复用经许可的固定 sing-box 协议/密码学实现、规则数据和第三方工具，范围由 engine 与 delivery/EXTERNAL_ASSETS 定义；标注复用来源。MagicNetRules 固定 `e7aa2143b841512f2009917289c29cb11549d3c9`，仅复用规则及必要描述/许可，并核实发行资产与提交对应。MagicSingBox 历史模板是观察来源；新默认配置依据 policy 完整合同生成。旧实现的六个嵌套子模块不是独立实现必须继承的结构。
+允许复用经许可的固定 sing-box 协议/密码学实现、规则数据和第三方工具，范围由 engine 与 delivery/EXTERNAL_ASSETS 定义；标注复用来源。MagicNetRules 固定 `f2ee375838bf9f05221bdf20b2dc4dfcf2191fb5`，仅复用规则及必要描述/许可，并核实发行资产与提交对应。MagicSingBox 历史模板是观察来源；新默认配置依据 policy 完整合同生成。旧实现的六个嵌套子模块不是独立实现必须继承的结构。
 
 [REWRITE_CONTRACT.md](REWRITE_CONTRACT.md) 的 M59 另定义观察原版后的跨层替换：同输入比较框架、Shell、CLI/MCP、WebUI、安装与打包的外部结果及持久化副作用，包含联网维护与诊断。该路径与无旧源码独立重建分别记录。只检查/打包配方无需初始化旧源码子模块。
 
