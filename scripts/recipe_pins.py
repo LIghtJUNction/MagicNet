@@ -1,6 +1,8 @@
 """Validate active source pins in the recipe's canonical Markdown/YAML layout."""
 
 import re
+import json
+import subprocess
 import tomllib
 
 SOFTWARE_VERSION = r"v[0-9]+\.[0-9]+\.[0-9]+"
@@ -81,6 +83,20 @@ def verify_readme_pins(read_text, gitlink, version, code):
                 raise ValueError(f"{path} does not record the published updater version")
 
 
+def workflow_anchor(read_text, gitlink):
+    """Manual releases use the source SHA; automation may reuse byte-identical gates."""
+    try:
+        binding = json.loads(read_text("dependency-release.json"))
+    except (FileNotFoundError, KeyError, subprocess.CalledProcessError):
+        return gitlink
+    if (set(binding) != {"schema", "source_sha", "workflow_sha"}
+            or binding["schema"] != 1 or binding["source_sha"] != gitlink
+            or not isinstance(binding["workflow_sha"], str)
+            or not re.fullmatch(r"[0-9a-f]{40}", binding["workflow_sha"])):
+        raise ValueError("Invalid automatic dependency workflow binding")
+    return binding["workflow_sha"]
+
+
 def verify_source_pins(read_text, gitlink):
     """Read either working files or an immutable Git tree, never historical mentions."""
     prompt = active_markdown(read_text("recipes/magicnet/BUILD_PROMPT.md"))
@@ -106,7 +122,7 @@ def verify_source_pins(read_text, gitlink):
         block = single(rf"^  {job}:[ \t]*(?:#.*)?\n((?: {{3,}}.*\n|[ \t]*\n)*)",
                        jobs, f"release.yml {job} job")[1]
         value = single(r"^    uses:[ \t]*([^\r\n]+)$", block, f"release.yml {job}.uses")[1]
-        expected = f"LIghtJUNction/magicnet-android/.github/workflows/{name}@{gitlink}"
+        expected = f"LIghtJUNction/magicnet-android/.github/workflows/{name}@{workflow_anchor(read_text, gitlink)}"
         literal = re.fullmatch(r"(?:'([^']*)'|\"([^\"]*)\"|([^\s'\"#]+))[ \t]*(?:#.*)?", value)
         if literal is None or next(group for group in literal.groups() if group is not None) != expected:
             raise ValueError(f"release.yml reusable {name} is not pinned to the current source gitlink")

@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 
 import release
-from recipe_pins import README_RELEASE_FIELDS, verify_source_pins
+from recipe_pins import README_RELEASE_FIELDS, verify_source_pins, workflow_anchor
 
 REPO = release.REPOSITORY
 SOURCE = release.SOURCE
@@ -91,6 +91,19 @@ def checkout_source(root, ref):
     git(source, "fetch", "--no-tags", "--depth=1", "origin", ref)
     git(source, "checkout", "--detach", "FETCH_HEAD")
     return git(source, "rev-parse", "HEAD")
+
+
+def verify_dependency_workflows(root, base, source_sha):
+    """A fixed reusable workflow may build new data pins only when gate code is identical."""
+    anchor = workflow_anchor(lambda name: tree_text(root, base, name), source_sha)
+    if anchor == source_sha:
+        return
+    source = root / SOURCE
+    git(source, "fetch", "--no-tags", "--depth=1", "origin", anchor)
+    require(git(source, "rev-parse", "FETCH_HEAD") == anchor, "Reusable workflow anchor checkout differs")
+    for path in (".github/workflows/exec.yml", ".github/workflows/android-kernelsu-acceptance.yml"):
+        require(git(source, "rev-parse", f"{anchor}:{path}") == git(source, "rev-parse", f"{source_sha}:{path}"),
+                "Reusable workflow changed: manually review and update workflow pins")
 
 
 def latest_published(root, fallback):
@@ -190,6 +203,7 @@ def prepare(root, mode, bump="none", version="", code="", source_ref="", prerele
             verify_source_pins(lambda path: tree_text(root, base, path), saved["source_sha"])
             verify_source_pins(lambda path: tree_text(root, existing[0], path), saved["source_sha"])
             checkout_source(root, saved["source_sha"])
+            verify_dependency_workflows(root, base, saved["source_sha"])
             git(root, "checkout", "--detach", existing[0])
             return saved, release.metadata(root)
 
@@ -201,6 +215,7 @@ def prepare(root, mode, bump="none", version="", code="", source_ref="", prerele
         require(selected_sha == current["source_sha"],
                 "Publishing alternate source requires updating the recipe gitlink and workflow pins first")
         verify_source_pins(lambda path: tree_text(root, base, path), selected_sha)
+        verify_dependency_workflows(root, base, selected_sha)
     # Read and validate the selected source independently of the stable updater.
     selected = {"schema": 1, "repository": REPO, "source_repository": release.SOURCE_REPOSITORY,
                 "base_sha": base, "source_sha": selected_sha, "version": current["version"],

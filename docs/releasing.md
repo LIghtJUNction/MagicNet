@@ -54,3 +54,15 @@ publish将固定快照保存到`release-run-<run_id>`标签，包含release-plan
 上传中断时选择原运行的 **Re-run failed jobs**。任务核对原run、artifact ID和固定快照，保留有效资产，仅补缺失项；身份一致的草稿内，零字节starter占位项按资产ID清理。重新构建改变artifact ID后不能接管旧草稿；原artifact保留30天。
 
 Release公开而索引失败时，重跑失败发布job先核对公开资产，再同步最新main的小范围提交。稳定版同时更新updater、三个README的当前发行字段和说明链接，保留历史段落、并发编辑与源码gitlink，拒绝版本/code回退；updater已更新时也修复遗漏README。预发布只同步发行说明。正式写入使用主仓库GITHUB_TOKEN，源码构建与Android任务只读。
+
+## Automatic dependency releases
+
+The workflows use only each repository's own GitHub Actions token:
+
+- MagicNetRules publishes new immutable rule archives every six hours if their contents change.
+- The sing-box fork merges the fixed upstream testing branch and reports merge/test failures separately. The source updater retains the previous core until the new exact fork commit has a successful magicnet-upstream-sync status.
+- magicnet-android's Refresh verified dependency pins workflow checks the stable rules archive against its public GitHub asset digest, archive checksum, tag/recipe commit and the pinned consumer's strict inventory verifier. It updates only the two gitlinks and corresponding locks. Its manual dispatch defaults to dry run; a no-change run does not commit.
+- MagicNet's Automatically update and release MagicNet workflow reads only a successful dependency-refresh commit from the Android source. It updates the recipe/docs, checks the complete recipe, and dispatches the existing official release workflow with a patch bump and exact source SHA. The existing build, release-quality, emulator and asset gates remain mandatory. On unchanged published source it skips release; on a build or publication failure it opens or updates one issue without overwriting previous releases.
+- No cross-repository PAT is needed. A failure in the fork sync does not prevent publishing a rules-only update with the previous verified core.
+
+Automatic source pointer advances retain the existing immutable reusable-workflow SHA and require the candidate's two workflow files to have exactly the same Git blob identities. The binding is in dependency-release.json; if gate code changes, automatic publication stops and files an issue. After manually reviewing a new source and its gate code, remove this automatic binding, update both reusable-workflow pins and the source gitlink together, and run the normal recipe/release checks. This preserves the original manual release contract. Do not force-push over a conflict or reuse an existing failed release tag; retry the original failed run.

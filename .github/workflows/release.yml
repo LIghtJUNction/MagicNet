@@ -223,3 +223,25 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/release-plan.py sync-index --directory dist
+
+  report_auto_failure:
+    needs: [plan, build, android, verify, publish]
+    if: ${{ !cancelled() && github.repository == 'LIghtJUNction/MagicNet' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.mode == 'publish' && inputs.source_ref != '' && (needs.plan.result == 'failure' || needs.build.result == 'failure' || needs.android.result == 'failure' || needs.verify.result == 'failure' || needs.publish.result == 'failure') }}
+    runs-on: ubuntu-24.04
+    permissions:
+      issues: write
+    steps:
+      - name: Report release gate failure without publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          title='[automation] MagicNet automatic release gates failed'
+          run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          body="A pinned dependency publication failed. Inspect $run and rerun the original failed job after fixing the problem. Existing published assets are preserved."
+          issue=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --limit 100 --search "\"$title\" in:title" --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+          if [[ -n "$issue" ]]; then
+            gh issue comment "$issue" -R "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh issue create -R "$GITHUB_REPOSITORY" --title "$title" --body "$body"
+          fi

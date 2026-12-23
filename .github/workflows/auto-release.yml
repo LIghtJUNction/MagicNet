@@ -1,0 +1,95 @@
+name: Automatically update and release MagicNet
+on:
+  schedule:
+    - cron: '37 4,10,16,22 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Check dependency and publication candidates without changing any remote state
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: magicnet-automatic-release
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.repository == 'LIghtJUNction/MagicNet' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/main
+          persist-credentials: true
+          fetch-depth: 0
+      - name: Initialize current pinned implementation
+        run: git submodule update --init --depth 1 -- generated/magicnet-android
+      - name: Select immutable dependency candidate
+        id: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          args=()
+          if [[ "$DRY_RUN" == true ]]; then args+=(--dry-run); fi
+          python3 scripts/auto-dependency-release.py "${args[@]}"
+      - name: Create local recipe snapshot
+        if: steps.candidate.outputs.changed == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git diff --cached --check
+          git commit -m 'chore(deps): advance verified MagicNet dependency pins'
+      - uses: ./.github/actions/recipe-check
+        if: steps.candidate.outputs.release_needed == 'true'
+      - name: Advance reviewed recipe pointer
+        if: steps.candidate.outputs.changed == 'true'
+        run: git push origin HEAD:refs/heads/main
+      - name: Dispatch existing fully gated release
+        if: steps.candidate.outputs.release_needed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ steps.candidate.outputs.source_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          head=$(git rev-parse HEAD)
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$head"
+          runs=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow release.yml --branch main --limit 100 --json status,headSha,displayTitle,conclusion)
+          if jq -e 'any(.[]; .status != "completed")' <<<"$runs" >/dev/null; then
+            echo "Release workflow already active; next scheduled run will reconcile"
+            exit 0
+          fi
+          if jq -e --arg head "$head" 'any(.[]; .headSha == $head and (.displayTitle | startswith("MagicNet publish")))' <<<"$runs" >/dev/null; then
+            echo "::error::A publication has already been attempted for this exact recipe. Rerun the original failed job if needed."
+            exit 1
+          fi
+          gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref main \
+            -f mode=publish -f bump=patch -f source_ref="$SOURCE_SHA"
+  report:
+    needs: update
+    if: ${{ !cancelled() && needs.update.result == 'failure' && github.repository == 'LIghtJUNction/MagicNet' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      issues: write
+    steps:
+      - name: Report error in one issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          title='[automation] MagicNet automatic release blocked'
+          run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          body="Automatic dependency/release coordination failed. Existing published releases were not overwritten. Inspect $run."
+          issue=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --limit 100 --search "\"$title\" in:title" --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+          if [[ -n "$issue" ]]; then
+            gh issue comment "$issue" -R "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh issue create -R "$GITHUB_REPOSITORY" --title "$title" --body "$body"
+          fi
+
