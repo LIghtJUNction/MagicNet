@@ -121,9 +121,10 @@ def latest_published(root, fallback):
     _, tag = max(published)
     git(root, "fetch", "--no-tags", "origin", f"refs/tags/{tag}:refs/tags/{tag}")
     previous = json.loads(git(root, "show", f"refs/tags/{tag}:update.json"))
-    require(previous == release.updater(tag, previous["versionCode"])
+    code = previous["versionCode"]
+    require(previous in (release.updater(tag, code), release.core_updater(tag, code))
             or (release.version_tuple(tag) <= (1, 9, 12)
-                and previous == release.legacy_updater(tag, previous["versionCode"])),
+                and previous in (release.legacy_updater(tag, code), release.legacy_core_updater(tag, code))),
             "Published tag has inconsistent update metadata")
     return previous
 

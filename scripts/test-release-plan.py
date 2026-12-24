@@ -238,9 +238,10 @@ class ReleasePlanTest(unittest.TestCase):
         self.git(self.root, "push", "origin", f"{commit}:refs/heads/main")
         return commit
 
-    def seed_published(self, version, code, *, draft=False, prerelease=False):
+    def seed_published(self, version, code, *, draft=False, prerelease=False, update=None):
+        metadata = RELEASE.updater(version, code) if update is None else update
         commit = PLANNER.snapshot_commit(self.root, self.base,
-                                        {"update.json": PLANNER.json_text(RELEASE.updater(version, code))},
+                                        {"update.json": PLANNER.json_text(metadata)},
                                         f"Published {version}")
         self.git(self.root, "push", "origin", f"{commit}:refs/tags/{version}")
         self.github.items.append({"tag_name": version, "draft": draft, "prerelease": prerelease})
@@ -340,6 +341,37 @@ class ReleasePlanTest(unittest.TestCase):
         selected, _ = self.prepare_publish(bump="patch")
         self.assertEqual((selected["version"], selected["version_code"]), ("v1.9.9", 951))
         self.assertEqual(json.loads(self.git(self.origin, "show", "main:update.json"))["version"], "v1.2.2")
+
+    def test_publish_migrates_actual_v1924_core_feed_to_next_full_package(self):
+        previous = RELEASE.core_updater("v1.9.24", 10642)
+        published = self.seed_published("v1.9.24", 10642, update=previous)
+        selected, _ = self.prepare_publish(bump="patch")
+        self.assertEqual((selected["version"], selected["version_code"]), ("v1.9.25", 10643))
+        self.assertEqual(json.loads(self.git(self.root, "show", "HEAD:update.json")),
+                         RELEASE.updater("v1.9.25", 10643))
+        self.assertEqual(json.loads(self.git(self.origin, "show", "refs/tags/v1.9.24:update.json")), previous)
+        self.assertEqual(self.git(self.origin, "rev-parse", "refs/tags/v1.9.24"), published)
+
+    def test_latest_published_accepts_exact_old_legacy_core_changelog_within_cutoff(self):
+        previous = RELEASE.legacy_core_updater("v1.9.12", 901)
+        self.seed_published("v1.9.12", 901, update=previous)
+        self.assertEqual(PLANNER.latest_published(self.root, RELEASE.updater("v1.2.2", 122)), previous)
+
+    def test_latest_published_rejects_unofficial_or_mismatched_historical_feed(self):
+        for version, modify in (
+            ("v1.9.24", lambda u: dict(u, zipUrl=u["zipUrl"].replace("github.com", "example.invalid"))),
+            ("v1.9.25", lambda u: dict(u, zipUrl=u["zipUrl"].replace("magicnet_installer.zip", "other.zip"))),
+            ("v1.9.26", lambda u: dict(u, zipUrl=u["zipUrl"].replace("v1.9.26/", "v1.9.24/"))),
+            ("v1.9.27", lambda u: dict(u, version="v1.9.24")),
+            ("v1.9.28", lambda u: RELEASE.legacy_core_updater("v1.9.28", 10642)),
+            ("v1.9.29", lambda u: dict(u, changelog=u["changelog"].replace("raw.githubusercontent.com", "example.invalid"))),
+        ):
+            with self.subTest(version=version):
+                self.seed_published(version, 10642, update=modify(RELEASE.core_updater(version, 10642)))
+                before = self.refs()
+                with self.assertRaisesRegex(ValueError, "Published tag has inconsistent update metadata"):
+                    PLANNER.latest_published(self.root, RELEASE.updater("v1.2.2", 122))
+                self.assertEqual(self.refs(), before)
 
     def test_published_prerelease_also_reserves_its_version_and_code(self):
         self.seed_published("v1.3.0", 200, prerelease=True)
