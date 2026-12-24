@@ -7,7 +7,7 @@
 | magicnet | 0.3.59 | 产品集成、M01–M102 与完整验收 |
 | magicnet-control-plane | 0.2.23 | CLI/JSON/MCP、文件状态、本地面板就绪与诊断 |
 | magicnet-network-runtime | 0.1.31 | 订阅事务、生命周期、退出后清理与低频联网检查 |
-| magicnet-web-console | 0.2.26 | 首次连接、应用分类、同作者项目推荐、日常导航与设备操作 |
+| magicnet-web-console | 0.2.27 | 首次连接、应用分类、同作者项目推荐、日常导航与设备操作 |
 | magicnet-packet-engine | 0.2.5 | 协议、Encryption、连接清理与原生 TUN |
 | magicnet-routing-policy | 0.2.8 | 路由次序、指定拒绝目标、教育分类与 DNS 出口 |
 | magicnet-module-delivery | 0.2.18 | 安装升级、组件、版本选择、构建和正式发布 |

@@ -5,11 +5,13 @@ format = "recipkg/1"
 
 [package]
 name = "magicnet-web-console"
-version = "0.2.26"
+version = "0.2.27"
 kind = "software"
 description = "MagicNet 移动网络控制界面"
 entry = "BUILD_PROMPT.md"
 ~~~
+
+0.2.27 将模块欢迎页与 WebUI 推荐统一为 SSMCP 官网，移除旧 LMM API 推广。
 
 0.2.25 在概览的次要区域与手动新手引导内提供同作者开源项目 SSMCP 的介绍及 GitHub 入口；只由用户主动点击，不新增运行依赖。
 
