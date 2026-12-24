@@ -1,6 +1,6 @@
 # 默认路由、DNS 和规则数据
 
-交付可被 engine 校验的默认配置和不可变的本地分类资产。参考模板 revision `4c0fbdec48a623bcca8219c6c118191ef537a5ef`（MagicSingBox），`config.json` SHA-256 为 `8e57dea400157bfe4a021e8286c017b7a886817b1e1c3716fc72a1ac8d44e20b`；规则集合使用 MagicNetRules revision `f2ee375838bf9f05221bdf20b2dc4dfcf2191fb5`、release `rules-20261224-9586cb90e6b5d9f8`，manifest SHA-256 为 `82a8d23875e00bbfbcfa5347ff89601ba7987ee70e2012891315f182f2dc0d5a`。
+交付可被 engine 校验的默认配置和不可变的本地分类资产。参考模板 revision `4c0fbdec48a623bcca8219c6c118191ef537a5ef`（MagicSingBox），`config.json` SHA-256 为 `8e57dea400157bfe4a021e8286c017b7a886817b1e1c3716fc72a1ac8d44e20b`；规则集合使用 MagicNetRules revision `f2ee375838bf9f05221bdf20b2dc4dfcf2191fb5`、release `rules-20261224-2f91514e00622319`，manifest SHA-256 为 `ebe47e8edd957936cd92c70e0de05c9ef63bbc31160d8c2fea49a919d42f0a22`。
 复用上游规则数据需要其许可与可获取性；数据是外部前提，配方不含 .srs 或原配置源码。没有数据时应明确缺失，不用空文件替代真实分类。
 
 先读 POLICY_INVENTORY.md 的公开标签/默认值。默认 tun-in/magicnet0 和 loopback mixed-in，本地管理 API；runtime 在显式模式切换中物化 ebpf，不能在这里加 auto/TProxy/Redirect。
