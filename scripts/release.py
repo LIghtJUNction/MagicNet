@@ -51,7 +51,21 @@ def updater(version, code):
     base = f"https://github.com/{REPOSITORY}"
     return {"changelog": f"https://raw.githubusercontent.com/{REPOSITORY}/main/docs/releases/{version}.md",
             "version": version, "versionCode": code,
-            "zipUrl": f"{base}/releases/download/{version}/magicnet_installer.zip"}
+            "zipUrl": f"{base}/releases/download/{version}/MagicNet-full.zip"}
+
+
+def core_updater(version, code):
+    """Previously published core-only feed; accepted for existing immutable metadata."""
+    return updater(version, code) | {"zipUrl": f"https://github.com/{REPOSITORY}/releases/download/{version}/magicnet_installer.zip"}
+
+
+def legacy_core_updater(version, code):
+    return core_updater(version, code) | {"changelog": legacy_updater(version, code)["changelog"]}
+
+
+def stable_updater_matches(data):
+    version, code = data["version"], data["versionCode"]
+    return data in (updater(version, code), core_updater(version, code))
 
 
 def legacy_updater(version, code):
@@ -105,11 +119,10 @@ def metadata(root, selection=None):
         require(other["version"] == version and str(other["versionCode"]) == str(code),
                 "Source version metadata differs")
     stable = json.loads((root / "update.json").read_text())
-    require(stable == updater(stable["version"], stable["versionCode"]), "Invalid stable versioned update.json")
-    base = f"https://github.com/{REPOSITORY}"
-    require(update["zipUrl"] == f"{base}/releases/download/{version}/magicnet_installer.zip",
+    require(stable_updater_matches(stable), "Invalid stable versioned update.json")
+    require(update["zipUrl"] in (updater(version, code)["zipUrl"], core_updater(version, code)["zipUrl"]),
             "Updater must use the official versioned installer")
-    require(update in (updater(version, code), legacy_updater(version, code)), "Invalid changelog URL")
+    require(update in (updater(version, code), legacy_updater(version, code), core_updater(version, code), legacy_core_updater(version, code)), "Invalid changelog URL")
     repo = kam.get("mmrl", {}).get("repo", {})
     require(repo.get("changelog") == update["changelog"], "KAM changelog URL differs from update.json")
     notes = f"docs/releases/{version}.md"
@@ -190,8 +203,8 @@ def verify(root, directory, selection=None):
                            **expected}, "Build provenance differs from selected commits")
     # The pinned Android stamper uses the same URL format as its source metadata.
     source_update = json.loads((root / SOURCE / "update.json").read_text())
-    stamp = legacy_updater if source_update == legacy_updater(
-        source_update["version"], source_update["versionCode"]) else updater
+    stamp = next(fn for fn in (updater, legacy_updater, core_updater, legacy_core_updater)
+                 if source_update == fn(source_update["version"], source_update["versionCode"]))
     require(json.loads((directory / "update.json").read_text())
             == stamp(expected["version"], int(expected["version_code"])),
             "Published updater differs from release plan")
