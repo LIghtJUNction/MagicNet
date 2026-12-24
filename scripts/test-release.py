@@ -32,7 +32,7 @@ class ReleaseTest(unittest.TestCase):
             self.git(repo, "config", "commit.gpgsign", "false")
         self.update = {
             "version": "v1.2.3", "versionCode": 123,
-            "zipUrl": f"https://github.com/{RELEASE.REPOSITORY}/releases/download/v1.2.3/magicnet_installer.zip",
+            "zipUrl": f"https://github.com/{RELEASE.REPOSITORY}/releases/download/v1.2.3/MagicNet-full.zip",
             "changelog": f"https://raw.githubusercontent.com/{RELEASE.REPOSITORY}/main/docs/releases/v1.2.3.md",
         }
         self.write(self.source / "kam.toml", '[prop]\nid="MagicNet"\nversion="v1.2.3"\nversionCode=123\n'
@@ -85,6 +85,28 @@ class ReleaseTest(unittest.TestCase):
         self.write(self.root / "update.json", json.dumps(legacy))
         with self.assertRaisesRegex(ValueError, "Invalid stable"):
             RELEASE.metadata(self.root)
+
+    def test_full_feed_keeps_older_pinned_source_and_stable_metadata_compatible(self):
+        # The next snapshot uses a full offline module-manager package, but
+        # previously published stable feeds and pinned source stampers remain valid.
+        self.assertTrue(RELEASE.updater("v1.2.3", 123)["zipUrl"].endswith("/MagicNet-full.zip"))
+        old_stable = RELEASE.core_updater("v1.2.2", 122)
+        self.write(self.root / "update.json", json.dumps(old_stable))
+        self.assertEqual(RELEASE.metadata(self.root)["version"], "v1.2.3")
+        self.assertEqual(json.loads((self.root / "update.json").read_text()), old_stable)
+        legacy_source = RELEASE.legacy_core_updater("v1.2.3", 123)
+        kam = self.source / "kam.toml"
+        self.write(kam, kam.read_text().replace(self.update["changelog"], legacy_source["changelog"]))
+        self.write(self.source / "update.json", json.dumps(legacy_source))
+        self.assets()
+        self.write(self.directory / "update.json", json.dumps(legacy_source))
+        self.checksums()
+        RELEASE.verify(self.root, self.directory)
+        # The complete package remains a mandatory asset, not merely a link.
+        (self.directory / "MagicNet-full.zip").unlink()
+        self.checksums()
+        with self.assertRaises((ValueError, FileNotFoundError, KeyError)):
+            RELEASE.verify(self.root, self.directory)
 
     def test_stale_kam_changelog_is_rejected_before_build(self):
         path = self.source / "kam.toml"

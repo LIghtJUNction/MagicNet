@@ -365,7 +365,7 @@ def sync_index(root, directory):
         git(root, "fetch", "--no-tags", "origin", "refs/heads/main")
         head = git(root, "rev-parse", "FETCH_HEAD")
         current = json.loads(git(root, "show", f"{head}:update.json"))
-        require(current == release.updater(current["version"], current["versionCode"]), "Invalid stable updater")
+        require(release.stable_updater_matches(current), "Invalid stable updater")
         if not found["prerelease"] and release.version_tuple(current["version"]) > release.version_tuple(update["version"]):
             print("A newer stable release is already indexed")
             return
