@@ -29,7 +29,7 @@ WebUI 的静态路径、简化导航和公共视觉组件沿用 schema=1 机器�
 
 ## 维护实现的固定来源
 
-`generated/magicnet-android/` 固定独立源码仓库 [LIghtJUNction/magicnet-android](https://github.com/LIghtJUNction/magicnet-android) 的实现提交 `41ca4276d0f703f24da0876b6836294fdd573107`，tree `369d156f7ed87816954879e7e9961bce51df302d`。gitlink 与三语 README 记录源码固定值；自动依赖更新仅复用内容完全一致的固定工作流；既有严格联网检查与选择补偿的验证见[连接恢复验收](../../docs/connectivity-recovery-2026-11-18.md)。历史 2026-11-15 的七次增量提交修复 watcher 生命周期、分流编辑、TUN 冲突观察、配置事务及卸载中断恢复，完整复现、七个提交和验证范围见[11-15 检查报告](../../docs/comprehensive-audit-2026-11-15.md)与 [VERIFICATION.md](VERIFICATION.md)。
+`generated/magicnet-android/` 固定独立源码仓库 [LIghtJUNction/magicnet-android](https://github.com/LIghtJUNction/magicnet-android) 的实现提交 `2cdcb60b72c965c3c1ae7b643528cb8c5d65b17f`，tree `d4a6bef412dd0bbe62e9e85c53bd1148ad5eca31`。gitlink 与三语 README 记录源码固定值；自动依赖更新仅复用内容完全一致的固定工作流；既有严格联网检查与选择补偿的验证见[连接恢复验收](../../docs/connectivity-recovery-2026-11-18.md)。历史 2026-11-15 的七次增量提交修复 watcher 生命周期、分流编辑、TUN 冲突观察、配置事务及卸载中断恢复，完整复现、七个提交和验证范围见[11-15 检查报告](../../docs/comprehensive-audit-2026-11-15.md)与 [VERIFICATION.md](VERIFICATION.md)。
 
 11-15 检查从源码 `73722038ab527c8d9926bc2ab532ba212bfab31e` 继续，保留此前已合入的可信本地订阅、克制 WebUI、规则次序、mDNS 和固定发行资产。此前 `af72e043` 及其对应 PR/构建/Android 结果继续按原始身份保存在 [VERIFICATION.md](VERIFICATION.md)，不用于替代本轮验证。
 
@@ -46,7 +46,7 @@ WebUI 的静态路径、简化导航和公共视觉组件沿用 schema=1 机器�
 | KamHooks | `13cff0dc1f30d8d0842e563008c7e2712233243f` |
 | KamModuleX | `f21050a31c33f0ebcbf429af3056ec43c1b816ef` |
 
-模板 `config.json` SHA-256 为 `8e57dea400157bfe4a021e8286c017b7a886817b1e1c3716fc72a1ac8d44e20b`。默认业务 DNS 经 proxy，节点域名使用引导解析；只迁移精确旧官方 pin，自定义 repo/ref/digest 保留。规则与完整次序由 policy/POLICY_INVENTORY 定义，历史 Voice 数据不得重新引入。`.local` 与链路本地 PTR 使用原生 mDNS；home.arpa/.lan 不在新增范围。配方 0.3.40 的 MagicNetRules 运行资产固定 `rules-20261226-6bbd8ea94b3829bd`，manifest SHA-256 为 `1cbebd1caaf0b6943bd56aeeda265e8258aa71f2d28eabaa143bfdf76ffacb3a`，下载归档与各个规则文件均按发布清单核验。
+模板 `config.json` SHA-256 为 `8e57dea400157bfe4a021e8286c017b7a886817b1e1c3716fc72a1ac8d44e20b`。默认业务 DNS 经 proxy，节点域名使用引导解析；只迁移精确旧官方 pin，自定义 repo/ref/digest 保留。规则与完整次序由 policy/POLICY_INVENTORY 定义，历史 Voice 数据不得重新引入。`.local` 与链路本地 PTR 使用原生 mDNS；home.arpa/.lan 不在新增范围。配方 0.3.40 的 MagicNetRules 运行资产固定 `rules-20261227-5ddaaf49e11e540f`，manifest SHA-256 为 `55bd6d01aca615cb2f7e1c56e84e7373340d8c1ff797a48fb97668fe0e2809df`，下载归档与各个规则文件均按发布清单核验。
 
 正式包携带 curl/OpenSSL/zlib、内嵌 CA、许可证和构建来源；这些是实际运行依赖，不能假定 Android 自带 curl。固定版本与摘要由源码 `scripts/android-curl-lock.json` 和 delivery/EXTERNAL_ASSETS 维护。安装/卸载共用固定 kamfw 的 launcher.sh，核心生命周期共用该框架；不恢复 lib/kamfw-web 或重复 overlay。
 

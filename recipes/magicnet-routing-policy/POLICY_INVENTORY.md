@@ -103,7 +103,7 @@
 
 ## 本地分类标签
 
-规则来源固定为 [MagicNetRules `f2ee375838bf9f05221bdf20b2dc4dfcf2191fb5`](https://github.com/LIghtJUNction/MagicNetRules/commit/f2ee375838bf9f05221bdf20b2dc4dfcf2191fb5)，发行资产为 [rules-20261226-6bbd8ea94b3829bd](https://github.com/LIghtJUNction/MagicNetRules/releases/tag/rules-20261226-6bbd8ea94b3829bd)。manifest SHA-256 为 `1cbebd1caaf0b6943bd56aeeda265e8258aa71f2d28eabaa143bfdf76ffacb3a`；构建须同时校验清单和被引用资产，开机不依赖上游可用性。
+规则来源固定为 [MagicNetRules `f2ee375838bf9f05221bdf20b2dc4dfcf2191fb5`](https://github.com/LIghtJUNction/MagicNetRules/commit/f2ee375838bf9f05221bdf20b2dc4dfcf2191fb5)，发行资产为 [rules-20261227-5ddaaf49e11e540f](https://github.com/LIghtJUNction/MagicNetRules/releases/tag/rules-20261227-5ddaaf49e11e540f)。manifest SHA-256 为 `55bd6d01aca615cb2f7e1c56e84e7373340d8c1ff797a48fb97668fe0e2809df`；构建须同时校验清单和被引用资产，开机不依赖上游可用性。
 
 - lyc-geosite-ads：local / binary
 - lyc-geosite-cn：local / binary
