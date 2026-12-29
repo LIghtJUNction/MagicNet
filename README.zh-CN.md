@@ -8,6 +8,19 @@
 
 [简体中文](README.zh-CN.md) · [English](README.en.md) · [Русский](README.ru.md)
 
+## 项目赞助
+
+<p align="center">
+  <a href="https://www.jtti.cc/zh?g=zzChromaOS" target="_blank" rel="sponsored noopener">
+    <img src="docs/images/jtti-banner.png" alt="Jtti.cc 港/日/美/新 CN2 云服务器" width="420" />
+  </a>
+</p>
+
+特别感谢 **[Jtti.cc](https://www.jtti.cc/zh?g=zzChromaOS)** 为 MagicNet 提供开源基础设施服务器赞助。
+
+- Jtti.cc 港/日/美/新CN2服务器40% OFF起，CN2 GIA/9929/CMIN2精品线路，无超售，建站首选
+- Jtti.cc 一手自有硬件与IP资源，高峰期稳定，终身循环优惠，支持USDT/支付宝/PayPal
+
 默认使用 **MagicNet 的配置**。进阶使用可切换为**订阅商的完整 sing-box 配置**，并通过[配置复写](https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/config-overrides.md)按需调整配置。
 
 

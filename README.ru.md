@@ -8,6 +8,19 @@
 
 [简体中文](README.zh-CN.md) · [English](README.en.md) · [Русский](README.ru.md)
 
+## Спонсоры
+
+<p align="center">
+  <a href="https://www.jtti.cc/zh?g=zzChromaOS" target="_blank" rel="sponsored noopener">
+    <img src="docs/images/jtti-banner.png" alt="Jtti.cc HK/JP/US/SG CN2 Cloud Servers" width="420" />
+  </a>
+</p>
+
+Отдельная благодарность **[Jtti.cc](https://www.jtti.cc/zh?g=zzChromaOS)** за спонсорскую поддержку серверной инфраструктуры проекта MagicNet.
+
+- Серверы Jtti.cc CN2 (Гонконг / Япония / США / Сингапур) со скидкой от 40% OFF — премиальные маршруты CN2 GIA / 9929 / CMIN2, без оверселлинга, отличный выбор для хостинга сайтов.
+- Собственное оборудование и IP-ресурсы Jtti.cc — стабильность в часы пик, пожизненная повторяющаяся скидка, поддержка USDT / Alipay / PayPal.
+
 По умолчанию используется конфигурация **MagicNet**. При необходимости можно выбрать **полную конфигурацию sing-box от провайдера** и применить [переопределения конфигурации](https://github.com/LIghtJUNction/magicnet-android/blob/main/docs/config-overrides.md).
 
 
