@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "repository": "LIghtJUNction/MagicNet",
+  "source_repository": "LIghtJUNction/magicnet-android",
+  "base_sha": "5baaacbfd8c6f9fb384a944ca98a54ffa8d741a8",
+  "source_sha": "fb0950bec3384c58f917ded17ed7de72645148cd",
+  "version": "v1.9.47",
+  "version_code": 10665,
+  "prerelease": false,
+  "run_id": "52902802156",
+  "inputs": {
+    "bump": "patch",
+    "version": "",
+    "version_code": "",
+    "source_ref": "fb0950bec3384c58f917ded17ed7de72645148cd",
+    "prerelease": false
+  }
+}
